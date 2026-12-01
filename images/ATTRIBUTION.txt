@@ -25,22 +25,9 @@ homepage preview work. They are not yet on ChabadOne media; this
 GitHub folder is their stable host.
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Event card illustrations (event-*.jpg) and tile-chanukah-2026.jpg
+-----------------------------------------------------------------
+Original flat illustrations created for jewishseacoast.com (AI-generated
+artwork, no real photographs, no people, no third-party material). Used only
+when an event has no picture of its own. Menorahs shown are Chabad style
+(straight diagonal branches). No attribution required.
