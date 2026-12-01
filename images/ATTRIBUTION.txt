@@ -1,0 +1,46 @@
+Shabbat Services tile photo (tile-shabbat-services.jpg)
+-------------------------------------------------------
+No suitable real Seacoast Chabad / jewishseacoast.com / ChabadOne
+media photo of a siddur was found (the original slider file
+Hbay11768154.png returns 404, and site galleries did not include
+a siddur still).
+
+This file is a crop of a freely licensed photograph:
+
+  Title:  Ari Ashkenazi Synagogue, prayer book
+  File:   https://commons.wikimedia.org/wiki/File:Ari_Ashkenazi_Synagogue,_prayer_book.jpg
+  Photo:  an open siddur on the amud at the Ari Ashkenazi Synagogue, Safed
+  Author: Roylindman (Wikimedia / Wikipedia user)
+  Date:   uploaded 2009 (photo of the synagogue interior)
+  License: Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)
+           https://creativecommons.org/licenses/by-sa/3.0/
+
+  Cropped and resized for the homepage tile. No other editorial
+  changes. Attribution is required by the license.
+
+The other images in this folder (program-hebrew-school.jpg,
+program-jwc.jpg, program-cteens.jpg, program-shabbat.jpg) are
+real Seacoast Chabad photographs used with the center's existing
+homepage preview work. They are not yet on ChabadOne media; this
+GitHub folder is their stable host.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
