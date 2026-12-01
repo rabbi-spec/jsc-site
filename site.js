@@ -2,7 +2,8 @@
   try {
     var VIDEO = "https://www.jewishseacoast.com/media/av/1398/rOfx13987057.mp4";
     var POSTER = "https://www.jewishseacoast.com/media/images/1398/MRxq13987059.jpg";
-    var EVENTS = window.SJCC_EVENTS_URL || "/templates/articlecco_cdo/aid/5689970/jewish/Events.htm";
+    var EVENTS = window.SJCC_EVENTS_URL || "/templates/events.asp";
+    var EVENTS_SOURCE = "/templates/articlecco_cdo/aid/5689970/jewish/Events.htm";
     var EVENTS_FALLBACK = window.SJCC_EVENTS_FALLBACK || "/templates/articlecco_cdo/aid/7418209/jewish/Upcoming-Events.htm";
     var DONATE = "/4238509";
     var TITLES = {
@@ -45,7 +46,7 @@
     }
 
     function eventsFeedUrl() {
-      return window.SJCC_EVENTS_FEED || EVENTS;
+      return window.SJCC_EVENTS_FEED || EVENTS_SOURCE;
     }
 
     function ready(fn) {
@@ -202,6 +203,10 @@
       if (isShabbat && (!item.image || BROKEN_SHABBAT.test(item.image))) {
         item.image = shabbatServicesPhoto();
       }
+      /* Never leave a blank box: Chanukah tile gets its own picture. */
+      if (!item.image && (item.aid === "5685188" || /chanukah/i.test(item.title || ""))) {
+        item.image = asset("tile-chanukah-2026.jpg");
+      }
     }
 
     function slidesFrom(slider) {
@@ -356,16 +361,52 @@
       return "";
     }
 
-    function eventPhoto(ev) {
-      if (ev && ev.image) return ev.image;
-      var t = ((ev && ev.title) || "") + " " + ((ev && ev.line) || "");
-      t = t.toLowerCase();
-      if (/women|circle|jwc|jewelry/.test(t)) return asset("program-jwc.jpg");
-      if (/teen|c-teen/.test(t)) return asset("program-cteens.jpg");
-      if (/hebrew|school/.test(t)) return asset("program-hebrew-school.jpg");
-      if (/shabbat|kiddush|siddur|service|davening|pray/.test(t)) return asset("tile-shabbat-services.jpg");
-      if (/dinner|meal|table|kiddush lunch/.test(t)) return asset("program-shabbat.jpg");
-      return asset("program-hebrew-school.jpg");
+    /* Event card pictures. Order of preference:
+       1) the event's own picture (from the source page, or the event's own
+          page once it loads; see upgradeEventPhotos),
+       2) a distinct illustration chosen by the event's name.
+       Never a program photo (Hebrew School, Women's Circle, C-Teens,
+       Shabbat), and no two cards share a picture. */
+    var EVENT_ART = [
+      [/car\s*menorah|menorah\s*parade|car\s*parade/, "event-car-menorah-parade.jpg"],
+      [/riverwood|riverwods/, "event-riverwoods-party.jpg"],
+      [/grand/, "event-grand-celebration.jpg"],
+      [/\blit\b|candle\s*light|menorah\s*light/, "event-chanukah-lit.jpg"],
+      [/pop[\s-]*up|\bshop\b|market|bazaar/, "event-popup-shop.jpg"],
+      [/jewelry|jwc|women|ladies|circle/, "event-jewelry-meaning.jpg"],
+      [/adult|singles|young professional/, "event-adult-party.jpg"],
+      [/portsmouth|parade/, "event-portsmouth-parade.jpg"]
+    ];
+    var EVENT_ART_POOL = [
+      "event-generic.jpg", "event-grand-celebration.jpg", "event-popup-shop.jpg",
+      "event-portsmouth-parade.jpg", "event-riverwoods-party.jpg", "event-adult-party.jpg",
+      "event-chanukah-lit.jpg", "event-jewelry-meaning.jpg", "event-car-menorah-parade.jpg"
+    ];
+    var PROGRAM_PHOTO = /program-(hebrew-school|jwc|cteens|shabbat)|tile-shabbat-services/i;
+
+    function eventArt(ev, used) {
+      var t = (((ev && ev.title) || "") + " " + ((ev && ev.href) || "")).toLowerCase();
+      var i, name = "";
+      for (i = 0; i < EVENT_ART.length; i++) {
+        if (EVENT_ART[i][0].test(t)) { name = EVENT_ART[i][1]; break; }
+      }
+      if (!name || (used && used[name])) {
+        for (i = 0; i < EVENT_ART_POOL.length; i++) {
+          if (!used || !used[EVENT_ART_POOL[i]]) { name = EVENT_ART_POOL[i]; break; }
+        }
+      }
+      if (!name) name = "event-generic.jpg";
+      if (used) used[name] = true;
+      return asset(name);
+    }
+
+    function eventPhoto(ev, used) {
+      if (ev && ev.image && !PROGRAM_PHOTO.test(ev.image)) {
+        ev.ownImage = true;
+        if (used) used[ev.image] = true;
+        return ev.image;
+      }
+      return eventArt(ev, used);
     }
 
     function eventPhotoAlt(ev) {
@@ -430,6 +471,7 @@
       if (!ev || !ev.title || !ev.href) return;
       ev.href = safeHref(ev.href);
       if (!ev.href) return;
+      ev.title = String(ev.title).replace(/Riverwods/gi, "Riverwoods");
       var key = (ev.title + "|" + ev.href).toLowerCase();
       if (seen[key]) return;
       seen[key] = true;
@@ -485,7 +527,7 @@
           href: href,
           title: title,
           line: "",
-          cta: textOf(node),
+          cta: /register|rsvp/i.test(blob) ? "Register" : "Learn more",
           iso: date.iso,
           time: date.time,
           dateLabel: date.label,
@@ -511,12 +553,18 @@
       var grid = el("div", "sjcc-events-grid");
       var max = Math.min(events.length, 6);
       var i, card, ev;
+      var cards = [];
+      var used = {};
+      for (i = 0; i < max; i++) {
+        if (events[i] && events[i].image && !PROGRAM_PHOTO.test(events[i].image)) used[events[i].image] = true;
+      }
       for (i = 0; i < max; i++) {
         ev = events[i];
         card = el("a", "sjcc-event-card");
         card.setAttribute("href", ev.href);
         var photo = el("img", "sjcc-event-photo");
-        photo.setAttribute("src", eventPhoto(ev));
+        photo.setAttribute("src", eventPhoto(ev, used));
+        photo.setAttribute("data-own", ev.ownImage ? "1" : "");
         photo.setAttribute("alt", eventPhotoAlt(ev));
         card.appendChild(photo);
         if (ev.dateLabel) {
@@ -526,11 +574,13 @@
         }
         card.appendChild(el("h3", "", ev.title));
         if (ev.line) card.appendChild(el("p", "", ev.line));
-        else card.appendChild(el("p", "", "\u00a0"));
+        else card.appendChild(el("p", "sjcc-empty-line", "\u00a0"));
         card.appendChild(el("span", "sjcc-action", ev.cta || "Learn more"));
         grid.appendChild(card);
+        cards.push({ card: card, photo: photo, ev: ev });
       }
       section.appendChild(grid);
+      section.sjccCards = cards;
       var more = el("p", "sjcc-events-more");
       var all = el("a", "", "See All Events");
       all.setAttribute("href", EVENTS);
@@ -568,10 +618,56 @@
       }).catch(function () { return []; });
     }
 
+    /* Try each event's own page for its flyer/thumbnail (og:image). Only
+       used when it is a real, distinct picture; otherwise the illustration
+       stays. Same-origin only, so Cloudflare/CORS never get in the way. */
+    var GENERIC_PAGE_IMG = /yuoK11321144|spacer\.gif|\/images\/1\/|logo|icon_/i;
+
+    function sameOrigin(href) {
+      if (!href) return false;
+      if (/^\//.test(href) && !/^\/\//.test(href)) return true;
+      try { return new URL(href, window.location.href).origin === window.location.origin; } catch (e) { return false; }
+    }
+
+    function pageImage(html) {
+      try {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var m = doc.querySelector('meta[property="og:image"], meta[name="twitter:image"]');
+        var u = m ? cleanUrl(m.getAttribute("content") || "") : "";
+        if (!u || GENERIC_PAGE_IMG.test(u)) return "";
+        return new URL(u, window.location.href).href;
+      } catch (e) { return ""; }
+    }
+
+    function upgradeEventPhotos(section) {
+      if (!section || !section.sjccCards || !window.fetch || window.SJCC_EVENTS_FEED) return;
+      var cards = section.sjccCards;
+      Promise.all(cards.map(function (c) {
+        if (c.ev.ownImage || !sameOrigin(c.ev.href)) return Promise.resolve("");
+        return window.fetch(c.ev.href, { credentials: "same-origin" }).then(function (r) {
+          return r.ok ? r.text() : "";
+        }).then(pageImage).catch(function () { return ""; });
+      })).then(function (urls) {
+        var count = {}, i;
+        for (i = 0; i < urls.length; i++) if (urls[i]) count[urls[i]] = (count[urls[i]] || 0) + 1;
+        urls.forEach(function (u, idx) {
+          if (!u || count[u] > 1) return; /* same picture on several pages = site default */
+          var probe = new Image();
+          probe.onload = function () {
+            if (probe.naturalWidth < 300) return;
+            cards[idx].photo.setAttribute("src", u);
+            cards[idx].photo.setAttribute("data-own", "1");
+          };
+          probe.src = u;
+        });
+      });
+    }
+
     function loadEventsThenInsert(beforeNode) {
       var insert = function (events) {
         var section = buildEventsSection(events);
         if (!section) return;
+        upgradeEventPhotos(section);
         if (beforeNode && beforeNode.parentNode) {
           beforeNode.parentNode.insertBefore(section, beforeNode);
         } else {
@@ -583,14 +679,16 @@
         return;
       }
       /* Local preview can point at a static feed. On the live site,
-         read the Events calendar first; if it has no events yet,
-         fall back to the earlier Upcoming Events article. */
+         scrape event cards from the Events article (aid 5689970),
+         then fall back to the earlier Upcoming Events article
+         (aid 7418209). Visible "Upcoming Events" / "See All Events"
+         links go to EVENTS (/templates/events.asp), not these feeds. */
       var previewFeed = window.SJCC_EVENTS_FEED;
       if (previewFeed) {
         fetchEventsFrom(previewFeed).then(insert);
         return;
       }
-      fetchEventsFrom(EVENTS).then(function (events) {
+      fetchEventsFrom(EVENTS_SOURCE).then(function (events) {
         if (events && events.length) return events;
         return fetchEventsFrom(EVENTS_FALLBACK);
       }).then(insert);
@@ -802,7 +900,7 @@
       }
       var size = function () {
         var r = header.getBoundingClientRect();
-        var h = Math.max(header.offsetHeight || 0, header.scrollHeight || 0, r && r.height || 0, 76);
+        var h = Math.max(header.offsetHeight || 0, header.scrollHeight || 0, r && r.height || 0, 48);
         spacer.style.height = h + "px";
         spacer.style.width = "100%";
       };

@@ -808,3 +808,247 @@ html.sjcc-ready .widget-4.facebook_likebox iframe.sjcc-fb-ready {
     transform: translateY(-50%);
   }
 }
+
+
+/* ===== v4 additions (not live) ===== */
+
+/* Event card title was flush to the card edge (the earlier margin rule
+   with !important wiped its side margins). Give it the same inset as the
+   date, line and button. All screen sizes. */
+.sjcc-event-card h3 {
+  margin: 0 22px 8px !important;
+}
+.sjcc-event-card .sjcc-event-date { margin: 0 22px 10px !important; }
+
+/* One button size for every card button (events, programs, tiles). */
+.sjcc-action,
+html.sjcc-ready .sjcc-tile-cta {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  min-width: 148px;
+  padding: 10px 22px !important;
+  font-family: var(--sjcc-sans) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.2;
+  text-align: center;
+  color: #fff !important;
+  background: var(--sjcc-teal) !important;
+  border: 2px solid var(--sjcc-teal) !important;
+  border-radius: 999px !important;
+  text-decoration: none !important;
+  align-self: flex-start;
+}
+html.sjcc-ready .sjcc-tile:hover .sjcc-tile-cta {
+  background: var(--sjcc-teal-dark) !important;
+  border-color: var(--sjcc-teal-dark) !important;
+}
+html.sjcc-ready .sjcc-tile-text { margin-bottom: 14px; }
+html.sjcc-ready .sjcc-tile-cta { margin-top: auto; }
+.sjcc-event-card .sjcc-action { margin-top: auto !important; }
+.sjcc-event-card .sjcc-empty-line { margin-bottom: 14px; }
+.sjcc-event-photo[data-own="1"] { object-position: center top; }
+
+/* ---- Phone (<= 700px): neat, even, readable ---- */
+@media (max-width: 700px) {
+  /* Compact sticky header: logo + title only (subtitle and phone number
+     stay on desktop). */
+  body.cco_body #header { padding: 6px 12px !important; min-height: 0 !important; }
+  body.cco_body #header_branding {
+    gap: 10px;
+    padding-right: 44px !important;
+    min-height: 0 !important;
+  }
+  body.cco_body #header_branding .site-logo-wrapper,
+  body.cco_body #header_branding .site-logo-wrapper a,
+  body.cco_body #header_branding .site-logo-wrapper img,
+  body.cco_body .site-logo-wrapper img {
+    width: 44px !important;
+    height: 44px !important;
+    flex-basis: 44px;
+  }
+  body.cco_body a.site_title {
+    font-size: 16px !important;
+    line-height: 1.15 !important;
+  }
+  body.cco_body a.site_title .site_subtitle,
+  body.cco_body .site_subtitle { display: none !important; }
+
+  /* One side margin everywhere: 16px */
+  html.sjcc-ready .sjcc-hero { padding: 6px 16px 0; margin: 4px auto 8px; }
+  html.sjcc-ready .sjcc-hero-actions {
+    flex-wrap: nowrap;
+    gap: 12px;
+    padding: 14px 0 4px;
+  }
+  html.sjcc-ready .sjcc-hero-actions a {
+    flex: 1 1 0;
+    max-width: 200px;
+    min-width: 0;
+    text-align: center;
+    padding: 12px 8px;
+    font-size: 15px;
+  }
+  html.sjcc-ready .sjcc-hero-tiles {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 16px 0 0;
+  }
+  html.sjcc-ready .sjcc-tile-body { padding: 14px 16px 18px; }
+  html.sjcc-ready .sjcc-tile-title { font-size: 20px; }
+
+  .sjcc-v2-section { margin: 20px auto 0; padding: 8px 16px 8px; }
+  .sjcc-v2-header { margin: 0 0 18px; }
+  .sjcc-v2-header h2 { font-size: 28px !important; }
+  .sjcc-v2-header p { font-size: 15px; }
+
+  .sjcc-events-grid,
+  .sjcc-programs-grid { grid-template-columns: 1fr; gap: 16px; }
+  .sjcc-event-photo,
+  .sjcc-program-photo { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .sjcc-event-card h3 { font-size: 22px !important; min-height: 2.4em; }
+  .sjcc-event-card .sjcc-empty-line { display: none; }
+  .sjcc-event-card { padding-bottom: 20px !important; }
+  .sjcc-program-card h3 { font-size: 22px !important; }
+  .sjcc-action { width: auto; }
+  .sjcc-events-more { margin-top: 20px; }
+  .sjcc-events-more a { min-height: 44px; display: inline-flex; align-items: center; }
+
+  /* Legacy homepage rows: same 16px margin, no 100px gaps, full width */
+  html.sjcc-ready .hp-table > .hp-row,
+  html.sjcc-ready .hp-table > .hp-row.hp_content_wrapper,
+  html.sjcc-ready .hp-table > .hp-row.hp_subscribe {
+    padding: 0 16px !important;
+    margin: 0 0 16px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    display: block !important;
+  }
+  html.sjcc-ready .hp-table > .hp-row:empty,
+  html.sjcc-ready .hp-table > .hp-row.sjcc-learning-hidden { margin: 0 !important; padding: 0 !important; }
+  html.sjcc-ready .hp-row .widget-4 { margin: 0 !important; width: 100% !important; max-width: none !important; float: none !important; }
+  html.sjcc-ready .hp-row .widget-4 .wrapper,
+  html.sjcc-ready .hp_content_wrapper .widget-4 .wrapper,
+  html.sjcc-ready .hp_subscribe .wrapper,
+  html.sjcc-ready .widget-4.subscribe .wrapper,
+  html.sjcc-ready .hp-table .widget-4.subscribe .wrapper {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 22px 18px 20px !important;
+    box-sizing: border-box !important;
+  }
+  html.sjcc-ready .hp-row .widget_header h5,
+  html.sjcc-ready .hp-row .widget_header .header-title {
+    font-size: 26px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    margin: 0 0 14px !important;
+  }
+
+  /* About: readable, left aligned */
+  html.sjcc-ready .widget-4.message .message_format,
+  html.sjcc-ready .widget-4.message .message_format p,
+  html.sjcc-ready .widget-4.message .message_format div {
+    text-align: left !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+  }
+  html.sjcc-ready .widget-4.message a.readMore {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin: 14px auto 0 !important;
+    max-width: 220px;
+    box-sizing: border-box;
+  }
+
+  /* "I would like to..." three icons in one tidy row */
+  html.sjcc-ready .widget-4.icon .widget_content.index_format {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    align-items: start;
+  }
+  html.sjcc-ready .widget-4.icon .item,
+  html.sjcc-ready .widget-4.icon .item.first {
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+    width: auto !important;
+    text-align: center;
+  }
+  html.sjcc-ready .widget-4.icon .item .icon { height: auto !important; margin: 0 0 8px !important; text-align: center; }
+  html.sjcc-ready .widget-4.icon .item .icon img { width: 56px !important; height: auto !important; margin: 0 auto !important; float: none !important; }
+  html.sjcc-ready .widget-4.icon .item .title { font-size: 13px !important; line-height: 1.25 !important; text-align: center !important; margin: 0 !important; }
+  html.sjcc-ready .widget-4.icon .item .title a { font-size: 13px !important; color: var(--sjcc-ink) !important; font-weight: 600 !important; }
+
+  /* Facebook, Instagram, Shabbat & Holidays, Daily Thought: one column,
+     same width as every other card */
+  html.sjcc-ready .hp-row.hp_content_wrapper > .g320,
+  html.sjcc-ready .hp-row.hp_content_wrapper > .rightColumn,
+  html.sjcc-ready .hp-row.hp_content_wrapper > .no_margin {
+    display: block !important;
+    flex: none !important;
+    float: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  html.sjcc-ready .hp_content_wrapper .widget-4 .wrapper { margin: 0 0 16px !important; }
+  html.sjcc-ready .widget-4.facebook_likebox .js-facebook-iframe { min-height: 0 !important; }
+  html.sjcc-ready .widget-4.facebook_likebox iframe { min-height: 0; }
+  .sjcc-instagram { margin: 0 0 16px; padding: 22px 18px 20px; text-align: center; }
+  .sjcc-fb-fallback { text-align: center; }
+  .sjcc-fb-fallback a.sjcc-fb-btn,
+  .sjcc-instagram a.sjcc-ig-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 200px;
+    box-sizing: border-box;
+  }
+  html.sjcc-ready .hp_content_wrapper .widget-4.candlelighting .widget_content,
+  html.sjcc-ready .hp_content_wrapper .widget-4.daily_thought .widget_content { font-size: 15px; }
+
+  /* Latest Photos: even two-up grid, standard see-more button */
+  html.sjcc-ready .widget-4.latest_photos .widget_content ul { margin: 0 -4px; }
+  html.sjcc-ready .widget-4.latest_photos a.readMore,
+  html.sjcc-ready .widget-4.latest_photos .more a {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  /* Mailing list: stacked, full-width fields and button */
+  html.sjcc-ready .hp_subscribe .wrapper,
+  html.sjcc-ready .widget-4.subscribe .wrapper { padding: 24px 18px 22px !important; }
+  html.sjcc-ready .hp_subscribe .widget_header h5,
+  html.sjcc-ready .widget-4.subscribe .widget_header h5 { font-size: 26px !important; margin-bottom: 16px !important; }
+  html.sjcc-ready form[data-sjcc-labeled] fieldset { gap: 14px !important; }
+  html.sjcc-ready .sjcc-field input[type=text],
+  html.sjcc-ready .sjcc-field input[type=email] { font-size: 16px !important; } /* 16px stops iPhone zoom-on-focus */
+  html.sjcc-ready form[data-sjcc-labeled] .sjcc-field-submit input[type=submit] { width: 100% !important; }
+
+  /* Footer text */
+  body.cco_body #footer, body.cco_body .footer { text-align: center; }
+}
+
+@media (max-width: 380px) {
+  html.sjcc-ready .sjcc-hero-actions a { font-size: 14px; }
+  .sjcc-event-card h3 { font-size: 20px !important; }
+  .sjcc-v2-header h2 { font-size: 26px !important; }
+  html.sjcc-ready .hp-row .widget_header h5,
+  html.sjcc-ready .hp-row .widget_header .header-title { font-size: 24px !important; }
+  .sjcc-action, html.sjcc-ready .sjcc-tile-cta { min-width: 132px; padding-left: 18px !important; padding-right: 18px !important; }
+}
