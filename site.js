@@ -2,7 +2,8 @@
   try {
     var VIDEO = "https://www.jewishseacoast.com/media/av/1398/rOfx13987057.mp4";
     var POSTER = "https://www.jewishseacoast.com/media/images/1398/MRxq13987059.jpg";
-    var EVENTS = "/templates/articlecco_cdo/aid/7418209/jewish/Upcoming-Events.htm";
+    var EVENTS = window.SJCC_EVENTS_URL || "/templates/articlecco_cdo/aid/5689970/jewish/Events.htm";
+    var EVENTS_FALLBACK = window.SJCC_EVENTS_FALLBACK || "/templates/articlecco_cdo/aid/7418209/jewish/Upcoming-Events.htm";
     var DONATE = "/4238509";
     var TITLES = {
       "5685188": "Chanukah 2026",
@@ -339,6 +340,39 @@
       return section;
     }
 
+
+    function imgOfNode(node) {
+      if (!node) return "";
+      var img = node.querySelector && node.querySelector("img[src]");
+      if (img) {
+        var src = cleanUrl(img.getAttribute("src") || img.src || "");
+        if (src && !/spacer\.gif/i.test(src)) return src;
+      }
+      var el = node.querySelector && node.querySelector("[style*='background-image']");
+      if (el) {
+        var bg = bgUrl(el);
+        if (bg) return bg;
+      }
+      return "";
+    }
+
+    function eventPhoto(ev) {
+      if (ev && ev.image) return ev.image;
+      var t = ((ev && ev.title) || "") + " " + ((ev && ev.line) || "");
+      t = t.toLowerCase();
+      if (/women|circle|jwc|jewelry/.test(t)) return asset("program-jwc.jpg");
+      if (/teen|c-teen/.test(t)) return asset("program-cteens.jpg");
+      if (/hebrew|school/.test(t)) return asset("program-hebrew-school.jpg");
+      if (/shabbat|kiddush|siddur|service|davening|pray/.test(t)) return asset("tile-shabbat-services.jpg");
+      if (/dinner|meal|table|kiddush lunch/.test(t)) return asset("program-shabbat.jpg");
+      return asset("program-hebrew-school.jpg");
+    }
+
+    function eventPhotoAlt(ev) {
+      var title = (ev && ev.title) || "Upcoming event";
+      return title;
+    }
+
     function formatEventDate(iso, time, fallback) {
       if (fallback) return fallback;
       if (!iso) return "";
@@ -424,7 +458,8 @@
           cta: cta,
           iso: node.getAttribute("data-date") || "",
           time: node.getAttribute("data-time") || "",
-          dateLabel: node.getAttribute("data-date-label") || ""
+          dateLabel: node.getAttribute("data-date-label") || "",
+          image: node.getAttribute("data-image") || imgOfNode(node)
         };
         if (!ev.dateLabel) ev.dateLabel = formatEventDate(ev.iso, ev.time, "");
         pushEvent(items, seen, ev);
@@ -453,7 +488,8 @@
           cta: textOf(node),
           iso: date.iso,
           time: date.time,
-          dateLabel: date.label
+          dateLabel: date.label,
+          image: imgOfNode(node.parentNode || node)
         };
         /* Skip nav-like repeats of program pages without a date */
         if (!ev.dateLabel && !isEventish) continue;
@@ -479,6 +515,10 @@
         ev = events[i];
         card = el("a", "sjcc-event-card");
         card.setAttribute("href", ev.href);
+        var photo = el("img", "sjcc-event-photo");
+        photo.setAttribute("src", eventPhoto(ev));
+        photo.setAttribute("alt", eventPhotoAlt(ev));
+        card.appendChild(photo);
         if (ev.dateLabel) {
           var timeEl = el("time", "sjcc-event-date", ev.dateLabel);
           if (ev.iso) timeEl.setAttribute("datetime", ev.iso);
@@ -511,8 +551,24 @@
       if (table && table.parentNode) table.parentNode.insertBefore(node, table);
     }
 
+    function fetchEventsFrom(url) {
+      if (!url || !window.fetch) {
+        return Promise.resolve([]);
+      }
+      return window.fetch(url, { credentials: "same-origin" }).then(function (res) {
+        if (!res.ok) return "";
+        return res.text();
+      }).then(function (html) {
+        if (!html) return [];
+        try {
+          return parseEventsDoc(new DOMParser().parseFromString(html, "text/html")) || [];
+        } catch (e) {
+          return [];
+        }
+      }).catch(function () { return []; });
+    }
+
     function loadEventsThenInsert(beforeNode) {
-      var url = eventsFeedUrl();
       var insert = function (events) {
         var section = buildEventsSection(events);
         if (!section) return;
@@ -526,16 +582,18 @@
         insert([]);
         return;
       }
-      window.fetch(url, { credentials: "same-origin" }).then(function (res) {
-        if (!res.ok) return "";
-        return res.text();
-      }).then(function (html) {
-        if (!html) { insert([]); return; }
-        var doc;
-        try { doc = new DOMParser().parseFromString(html, "text/html"); }
-        catch (e) { insert([]); return; }
-        insert(parseEventsDoc(doc));
-      }).catch(function () { insert([]); });
+      /* Local preview can point at a static feed. On the live site,
+         read the Events calendar first; if it has no events yet,
+         fall back to the earlier Upcoming Events article. */
+      var previewFeed = window.SJCC_EVENTS_FEED;
+      if (previewFeed) {
+        fetchEventsFrom(previewFeed).then(insert);
+        return;
+      }
+      fetchEventsFrom(EVENTS).then(function (events) {
+        if (events && events.length) return events;
+        return fetchEventsFrom(EVENTS_FALLBACK);
+      }).then(insert);
     }
 
     function enhanceSubscribe() {
@@ -576,6 +634,93 @@
         wrap.appendChild(submit);
       }
       form.setAttribute("data-sjcc-labeled", "1");
+    }
+
+
+    function hideLearning() {
+      var nodes = document.querySelectorAll(".header-title, .widget_header h5, .widget_header h4");
+      var i, node, row;
+      for (i = 0; i < nodes.length; i++) {
+        node = nodes[i];
+        if (!/learning\s*&\s*inspiration/i.test(textOf(node))) continue;
+        row = node.closest(".hp-row") || node.closest(".widget-4") || node.closest(".promo_slider");
+        if (row) row.classList.add("sjcc-learning-hidden");
+      }
+    }
+
+    function fixFacebookEmbed() {
+      var box = document.querySelector(".widget-4.facebook_likebox .js-facebook-iframe") ||
+        document.querySelector(".js-facebook-iframe");
+      if (!box) return;
+      var iframe = box.querySelector("iframe");
+      var page = "https://www.facebook.com/JewishSeacoast";
+      var width = Math.max(260, Math.min((box.offsetWidth || 340), 500));
+      var src = "https://www.facebook.com/plugins/page.php?href=" + encodeURIComponent(page) +
+        "&tabs=timeline&width=" + Math.floor(width) +
+        "&height=500&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=true";
+      if (!iframe) {
+        iframe = document.createElement("iframe");
+        box.appendChild(iframe);
+      }
+      iframe.setAttribute("src", src);
+      iframe.setAttribute("width", String(Math.floor(width)));
+      iframe.setAttribute("height", "500");
+      iframe.setAttribute("scrolling", "no");
+      iframe.setAttribute("frameborder", "0");
+      iframe.setAttribute("allowfullscreen", "true");
+      iframe.setAttribute("allow", "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share");
+      iframe.style.border = "none";
+      iframe.style.overflow = "hidden";
+      iframe.style.width = "100%";
+      iframe.style.height = "500px";
+      var host = "";
+      try { host = (window.location && window.location.hostname) || ""; } catch (e) {}
+      if (host === "127.0.0.1" || host === "localhost") {
+        iframe.style.display = "none";
+      }
+      var content = box.closest(".widget_content") || box.parentNode;
+      if (content && !content.querySelector(".sjcc-fb-fallback")) {
+        var fallback = el("div", "sjcc-fb-fallback");
+        fallback.appendChild(el("p", "", "Follow us on Facebook for photos, events, and updates."));
+        var fa = el("a", "sjcc-fb-btn", "Follow on Facebook");
+        fa.setAttribute("href", "https://www.facebook.com/JewishSeacoast");
+        fa.setAttribute("target", "_blank");
+        fa.setAttribute("rel", "noopener noreferrer");
+        fallback.appendChild(fa);
+        if (box.parentNode) box.parentNode.insertBefore(fallback, box);
+      }
+      iframe.addEventListener("load", function () {
+        try {
+          if (iframe.getAttribute("src") && /page\.php/.test(iframe.getAttribute("src"))) {
+            iframe.classList.add("sjcc-fb-ready");
+          }
+        } catch (e) {}
+      });
+    }
+
+    function addInstagram() {
+      if (document.querySelector(".sjcc-instagram")) return;
+      var fb = document.querySelector(".widget-4.facebook_likebox");
+      if (!fb || !fb.parentNode) return;
+      var handle = window.SJCC_INSTAGRAM_HANDLE || "jewishseacoast";
+      var href = window.SJCC_INSTAGRAM_URL || ("https://www.instagram.com/" + String(handle).replace(/^@/, "") + "/");
+      var card = el("div", "sjcc-instagram");
+      card.appendChild(el("h5", "", "Instagram"));
+      var p = el("p", "");
+      p.appendChild(document.createTextNode("Follow us at "));
+      var at = el("span", "sjcc-ig-handle", "@" + String(handle).replace(/^@/, ""));
+      p.appendChild(at);
+      p.appendChild(document.createTextNode(" for recent photos and updates."));
+      card.appendChild(p);
+      if (href && safeHref(href)) {
+        var a = el("a", "sjcc-ig-btn", "Follow on Instagram");
+        a.setAttribute("href", href);
+        a.setAttribute("target", "_blank");
+        a.setAttribute("rel", "noopener noreferrer");
+        card.appendChild(a);
+      }
+      if (fb.nextSibling) fb.parentNode.insertBefore(card, fb.nextSibling);
+      else fb.parentNode.appendChild(card);
     }
 
     function init() {
@@ -640,9 +785,46 @@
       if (programsSection) insertAfterHero(programsSection);
       loadEventsThenInsert(programsSection);
       enhanceSubscribe();
+      hideLearning();
+      fixFacebookEmbed();
+      addInstagram();
+    }
+
+
+    function pinHeader() {
+      var header = document.querySelector("#header");
+      if (!header) return;
+      var spacer = document.getElementById("sjcc-header-spacer");
+      if (!spacer) {
+        spacer = document.createElement("div");
+        spacer.id = "sjcc-header-spacer";
+        if (header.parentNode) header.parentNode.insertBefore(spacer, header);
+      }
+      var size = function () {
+        var r = header.getBoundingClientRect();
+        var h = Math.max(header.offsetHeight || 0, header.scrollHeight || 0, r && r.height || 0, 76);
+        spacer.style.height = h + "px";
+        spacer.style.width = "100%";
+      };
+      header.style.setProperty("position", "fixed", "important");
+      header.style.setProperty("top", "0", "important");
+      header.style.setProperty("left", "0", "important");
+      header.style.setProperty("right", "0", "important");
+      header.style.setProperty("width", "100%", "important");
+      header.style.setProperty("z-index", "10000", "important");
+      header.style.setProperty("background", "#fff", "important");
+      header.style.setProperty("box-shadow", "0 2px 12px rgba(18, 57, 54, 0.10)", "important");
+      size();
+      setTimeout(size, 200);
+      setTimeout(size, 800);
+      if (!header.getAttribute("data-sjcc-pinned")) {
+        header.setAttribute("data-sjcc-pinned", "1");
+        window.addEventListener("resize", size);
+      }
     }
 
     function boot() {
+      try { pinHeader(); } catch (e) {}
       try { init(); } catch (e) {}
       if (!started) {
         var tries = 0;
