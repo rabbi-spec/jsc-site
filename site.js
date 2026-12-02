@@ -1031,7 +1031,8 @@
    ============================================================ */
 window.SJCC_CONFIG = {
   /* Page URLs for the two NEW ChabadOne pages. Fill in the short link (e.g. "/7700001") right after creating each page. */
-  urls: { visitors: "/7655759", services: "/7655768" },
+  membershipTile: false, /* v5.7: true = Membership becomes its own tile in Find your place (pair with removing the "More" block on the Community page) */
+  urls: { visitors: "/7655759", services: "/7655768", dedication: "/templates/articlecco_cdo/aid/7657251/jewish/Dedication-Opportunities.htm" },
   /* ONE Chanukah card (replaces every separate Chanukah item on the homepage).
      After "until" the card hides itself, so a forgotten card never goes stale. */
   chanukah: {
@@ -1052,12 +1053,16 @@ window.SJCC_CONFIG = {
   find: [
     /* Community = the Community hub page (Hebrew School, women's circle, Chanukah, classes, forms and documents) */
     { k: "community", icon: "circle", t: "Community", s: "Programs for all ages", h: "/templates/articlecco_cdo/aid/4199141/jewish/Community.htm" },
-    /* Life events & services hub (new page in ChabadOne: Bris, Weddings, Mourning, Welcome Baby, Hospital visits...) */
-    { k: "services", icon: "heart", t: "How We Can Help", s: "Bris, weddings, support", h: "SERVICES" },
     { k: "yjp", icon: "yjp", t: "YJP", s: "Young Jewish Professionals", h: "/templates/articlecco_cdo/aid/7419772/jewish/Young-Jewish-Professionals-YJP.htm" },
     { k: "unh", icon: "cap", t: "UNH Students", s: "Your home away from home", h: "/templates/articlecco_cdo/aid/4127212/jewish/UNH.htm" },
     { k: "visitors", icon: "suitcase", t: "Visitors", s: "Hotels, kosher food, Shabbat", h: "VISITORS" },
-    { k: "cafe", icon: "cup", t: "Brooklyn Cafe", s: "Kosher café on site", h: "https://brooklyncafenh.com", ext: true }
+    { k: "cafe", icon: "cup", t: "Brooklyn Cafe", s: "Kosher café on site", h: "https://brooklyncafenh.com", ext: true },
+    /* v5.7: How We Can Help moved to the end of the row, with a helping-hands icon */
+    { k: "services", icon: "hands", t: "How We Can Help", s: "Bris, weddings, support", h: "SERVICES" },
+    /* v5.7: Dedication Opportunities is its own tile (was inside How We Can Help) */
+    { k: "dedication", icon: "tree", t: "Dedication Opportunities", s: "Tree of Life, Planned Giving", h: "DEDICATION" },
+    /* v5.7 "More" change (separable): shown only when membershipTile is true below (or window.SJCC_MEMBERSHIP_TILE = true). Default OFF. */
+    { k: "membership", icon: "member", t: "Membership", s: "Join our community", h: "/templates/articlecco_cdo/aid/4242538/jewish/Membership.htm", optional: "membership" }
   ],
   /* "Upcoming Classes" widget in the Shabbat & Holidays / Daily Thought row */
   classes: {
@@ -1074,12 +1079,12 @@ window.SJCC_CONFIG = {
   hideChanukahInStrip: false,
   events: [
     { title: "Jewelry With Meaning", line: "A women's evening: make a piece, share a thought.", iso: "2026-12-03", dateLabel: "Thu, Dec 3 · 6:00 PM", href: "/templates/articlecco_cdo/aid/4764058/jewish/Jewelry-Meaning.htm", image: "event-jewelry-meaning-v2.jpg", cta: "Register" },
-    { title: "Grand Chanukah Celebration", line: "A community-wide Chanukah party for the whole family.", iso: "2026-12-06", dateLabel: "Sun, Dec 6 · 4:00 PM", href: "/templates/articlecco_cdo/aid/5685219/jewish/Grand-Chanukah-Celebration.htm", image: "event-grand-flyer.jpg", cta: "Register", chanukah: true },
-    { title: "Chanukah Lit", line: "Light the menorah together with the community.", dateLabel: "Chanukah 2026", href: "/templates/articlecco_cdo/aid/7591341/jewish/Chanukah-Lit.htm", image: "event-chanukah-lit.jpg", cta: "Register", chanukah: true },
-    { title: "Portsmouth Holiday Parade", line: "Walk with Seacoast Chabad in downtown Portsmouth.", dateLabel: "Chanukah 2026", href: "/portsmouthparade", image: "event-portsmouth-parade.jpg", cta: "Sign up", chanukah: true },
-    { title: "Car Menorah Parade", line: "Drive along and light up the Seacoast.", dateLabel: "Chanukah 2026", href: "/templates/articlecco_cdo/aid/5685213/jewish/Car-Menorah-Parade.htm", image: "event-car-menorah-parade-v2.jpg", cta: "Register", chanukah: true },
-    { title: "Chanukah Party at the Riverwoods", line: "Chanukah joy with our friends at the Riverwoods.", dateLabel: "Chanukah 2026", href: "/templates/articlecco_cdo/aid/7616073/jewish/Chanukah-Party-at-the-Riverwods.htm", image: "event-riverwoods-party.jpg", cta: "Learn more", chanukah: true },
-    { title: "Adult Chanukah Party", line: "Food, games and an open bar, just for adults.", iso: "2026-12-10", dateLabel: "Thu, Dec 10 · 7:00 PM", href: "/6195991", image: "event-adult-flyer.jpg", cta: "Learn more", chanukah: true }
+    { title: "Portsmouth Holiday Parade", line: "Walk with Seacoast Chabad in downtown Portsmouth.", iso: "2026-12-05", dateLabel: "Sat, Dec 5 · 6:00 PM", href: "/portsmouthparade", image: "flyer-parade.jpg", cta: "Sign up", chanukah: true },
+    { title: "Grand Chanukah Celebration", line: "A community-wide Chanukah party for the whole family.", iso: "2026-12-06", dateLabel: "Sun, Dec 6 · 4:00 PM", href: "/templates/articlecco_cdo/aid/5685219/jewish/Grand-Chanukah-Celebration.htm", image: "flyer-grand.jpg", cta: "Register", chanukah: true },
+    { title: "Chanukah Party at the Riverwoods", line: "Chanukah joy with our friends at the Riverwoods.", iso: "2026-12-08", dateLabel: "Tue, Dec 8 · 6:30 PM", href: "/templates/articlecco_cdo/aid/7616073/jewish/Chanukah-Party-at-the-Riverwods.htm", image: "event-riverwoods-party.jpg", cta: "Learn more", chanukah: true },
+    { title: "Car Menorah Parade", line: "Drive along and light up the Seacoast.", iso: "2026-12-09", dateLabel: "Wed, Dec 9 · 4:00 PM", href: "/templates/articlecco_cdo/aid/5685213/jewish/Car-Menorah-Parade.htm", image: "flyer-car.jpg", cta: "Register", chanukah: true },
+    { title: "Adult Chanukah Party", line: "Food, games and an open bar, just for adults.", iso: "2026-12-10", dateLabel: "Thu, Dec 10 · 7:00 PM", href: "/6195991", image: "flyer-adult.jpg", cta: "Learn more", chanukah: true },
+    { title: "Chanukah Pop-up Shop at the Brooklyn Cafe", line: "Gifts, menorahs, dreidels and crafts. Open now at the Brooklyn Cafe.", iso: "2026-12-12", dateLabel: "Through Dec 12", href: "/6166855", image: "flyer-popup-shop.jpg", cta: "Learn more", chanukah: true }
   ],
   allEventsHref: "/templates/events.asp",
   /* Real Google reviews only (verified on the Shamash mirror of the Google listing, Dec 1 2026). */
@@ -1141,7 +1146,8 @@ window.SJCC_CONFIG = {
   })();
   function el(t, c, h) { var n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
-  function href(h) { return h === "VISITORS" ? VISITORS : (h === "SERVICES" ? SERVICES : h); }
+  var DEDICATION = window.SJCC_DEDICATION_URL || URLS.dedication || "/templates/articlecco_cdo/aid/4500735/jewish/Tree-of-Life.htm";
+  function href(h) { return h === "VISITORS" ? VISITORS : (h === "SERVICES" ? SERVICES : (h === "DEDICATION" ? DEDICATION : h)); }
   function now() {
     var m = /[?&]mockdate=(\d{4}-\d{2}-\d{2})/.exec(location.search);
     return m ? new Date(m[1] + "T12:00:00") : new Date();
@@ -1152,6 +1158,9 @@ window.SJCC_CONFIG = {
     cap: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9 3 19l21 10 21-10z" fill="#2F5F9E"/><path d="M12 25v9c0 3 5.4 6 12 6s12-3 12-6v-9l-12 6z" fill="#23497A"/><path d="M42 20v11" stroke="#C4893A" stroke-width="2.5"/><circle cx="42" cy="33" r="2.6" fill="#C4893A"/></svg>',
     circle: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="12" r="6" fill="#107878"/><circle cx="10" cy="30" r="6" fill="#5FB3A8"/><circle cx="38" cy="30" r="6" fill="#0C5E5A"/><path d="M24 20v5M17 29h14" stroke="#107878" stroke-width="3" stroke-linecap="round"/><path d="M12 38c3-4 7-4 12-4s9 0 12 4" fill="none" stroke="#C4893A" stroke-width="3" stroke-linecap="round"/></svg>',
     heart: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40S7 29.5 7 18.5A8.5 8.5 0 0 1 24 14a8.5 8.5 0 0 1 17 4.5C41 29.5 24 40 24 40z" fill="#C9506F"/><path d="M24 14v10M19 19h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+    hands: '<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 41l8-8" stroke="#C9506F" stroke-width="9"/><path d="M14 31l4-3" stroke="#C9506F" stroke-width="10"/><path d="M20 28.5h12" stroke="#C9506F" stroke-width="5.5"/><path d="M20 33h11" stroke="#C9506F" stroke-width="5"/><path d="M20 37.2h8" stroke="#C9506F" stroke-width="4.2"/><path d="M16 25l5-7" stroke="#C9506F" stroke-width="5"/><path d="M44 6l-9 9" stroke="#E58AA2" stroke-width="9"/><path d="M34 16l-5 5" stroke="#E58AA2" stroke-width="8"/><path d="M28 22l-4 2" stroke="#E58AA2" stroke-width="5"/></g></svg>',
+    tree: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 44V30c0-3-2-5-5-7M26 44V28c0-3 2-5 5-8" fill="none" stroke="#6B4630" stroke-width="3.6" stroke-linecap="round"/><path d="M22 44h4" stroke="#6B4630" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="13" r="8" fill="#3C8A4B"/><circle cx="14" cy="21" r="7" fill="#5FB36C"/><circle cx="34" cy="21" r="7" fill="#5FB36C"/><circle cx="24" cy="22" r="6" fill="#3C8A4B"/><circle cx="19" cy="14" r="1.8" fill="#C4893A"/><circle cx="30" cy="16" r="1.8" fill="#C4893A"/><circle cx="24" cy="24" r="1.8" fill="#C4893A"/><circle cx="13" cy="22" r="1.8" fill="#C4893A"/><circle cx="35" cy="23" r="1.8" fill="#C4893A"/></svg>',
+    member: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="5" fill="#107878"/><circle cx="17" cy="21" r="5" fill="#E6F3F2"/><path d="M8.500 33c1-5 5-7 8.500-7s7.500 2 8.500 7z" fill="#E6F3F2"/><path d="M29 19h10M29 25h10M29 31h6" stroke="#E6F3F2" stroke-width="2.600" stroke-linecap="round"/></svg>',
     cup: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 18h26v11a10 10 0 0 1-10 10h-6A10 10 0 0 1 9 29z" fill="#6B4630"/><path d="M35 21h3a5 5 0 0 1 0 10h-3" fill="none" stroke="#6B4630" stroke-width="3"/><path d="M16 12c-2-3 2-4 0-7M24 12c-2-3 2-4 0-7M31 12c-2-3 2-4 0-7" fill="none" stroke="#C4893A" stroke-width="2.4" stroke-linecap="round"/><rect x="6" y="41" width="32" height="3" rx="1.5" fill="#C4893A"/></svg>',
     yjp: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 11h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H19l-7 6v-6H8a4 4 0 0 1-4-4V15a4 4 0 0 1 4-4z" fill="#7B4FB0"/><path d="M18 22h22a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-3v6l-7-6H22a4 4 0 0 1-4-4z" fill="#B58DE0"/><circle cx="14" cy="20" r="1.8" fill="#fff"/><circle cx="21" cy="20" r="1.8" fill="#fff"/><circle cx="28" cy="20" r="1.8" fill="#fff"/></svg>',
     book: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12c-4-3-10-4-17-3v26c7-1 13 0 17 3z" fill="#3C8A4B"/><path d="M24 12c4-3 10-4 17-3v26c-7-1-13 0-17 3z" fill="#5FB36C"/><path d="M12 17c3-.4 6 0 8 1M12 23c3-.4 6 0 8 1M28 18c2-1 5-1.4 8-1M28 24c2-1 5-1.4 8-1" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>',
@@ -1190,6 +1199,7 @@ window.SJCC_CONFIG = {
     s.setAttribute("aria-label", "Find your place");
     var h = '<h2>Find your place</h2><div class="v51-find-grid">';
     (C.find || []).forEach(function (i) {
+      if (i.optional === "membership" && !(window.SJCC_MEMBERSHIP_TILE || C.membershipTile)) return;
       h += '<a class="v51-find-tile v51-find-' + esc(i.k) + '" href="' + esc(href(i.h)) + '"' + (i.ext ? ' target="_blank" rel="noopener"' : '') + '>' +
         '<span class="v51-find-icon">' + ICON[i.icon] + '</span>' +
         '<span class="v51-find-text"><strong>' + esc(i.t) + (i.ext ? ' <em aria-hidden="true">↗</em>' : '') + '</strong><small>' + esc(i.s) + '</small></span></a>';
@@ -1202,7 +1212,7 @@ window.SJCC_CONFIG = {
     var t = now(); t.setHours(0, 0, 0, 0);
     var list = (C.events || []).map(function (e, i) { e._i = i; return e; }).filter(function (e) {
       if (C.hideChanukahInStrip && e.chanukah) return false;
-      if (/pop[\s-]*up/i.test(e.title)) return false; /* recurring: lives in the Chanukah card */
+      if (/pop[\s-]*up/i.test(e.title) && !e.iso) return false; /* undated pop-up = recurring: lives in the Chanukah card. v5.7: dated pop-up (iso) shows until it ends */
       if (e.iso && new Date(e.iso + "T23:59:59") < t) return false; /* already happened */
       return true;
     });
@@ -1224,7 +1234,7 @@ window.SJCC_CONFIG = {
     s.setAttribute("aria-label", "Upcoming Programs");
     var h = '<div class="v51-head"><span class="v51-eyebrow">Coming up</span><h2>Upcoming Programs</h2></div><div class="v51-cards">';
     list.forEach(function (e, i) {
-      h += '<a class="v51-card' + (i >= 3 ? ' v51-more-hidden' : '') + '" href="' + esc(e.href) + '"' + (i >= 3 ? ' hidden' : '') + '>' +
+      h += '<a class="v51-card v51-card-flyer' + (i >= 3 ? ' v51-more-hidden' : '') + '" href="' + esc(e.href) + '"' + (i >= 3 ? ' hidden' : '') + '>' +
         '<img src="' + esc(base + e.image) + '" alt="' + esc(e.title) + '" '+(i>=3?' loading="lazy"':'')+'>' +
         '<div class="v51-card-body"><span class="v51-date">' + esc(e.dateLabel || "") + '</span>' +
         '<h3>' + esc(e.title) + '</h3><p>' + esc(e.line || "") + '</p>' +

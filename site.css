@@ -1544,3 +1544,115 @@ body.cco_body #footer .v51-follow-icons { display: flex; justify-content: center
 @media (max-width: 520px) {
   .hub-img-hebrew .v51-hub-title { font-size: 16px; line-height: 1.25; }
 }
+
+/* ===================================================================
+   v5.7 (Dec 2 2026) — full-flyer event boxes, 7-tile "Find your place",
+   tidy spacing around "Join our mailing list". Append-only.
+   =================================================================== */
+
+/* --- A. Home "Find your place": 7 tiles (4 + 3 centred on desktop, 3/3/1 on tablet, 2/2/2/1 on phone) --- */
+.v51-find .v51-find-grid { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 14px !important; }
+.v51-find .v51-find-grid .v51-find-tile { flex: 0 0 calc((100% - 42px) / 4) !important; max-width: calc((100% - 42px) / 4); box-sizing: border-box; grid-column: auto !important; }
+.v51-find-dedication .v51-find-icon { background: #E2F1E3; }
+@media (max-width: 1000px) {
+  .v51-find .v51-find-grid .v51-find-tile { flex-basis: calc((100% - 28px) / 3) !important; max-width: calc((100% - 28px) / 3); }
+}
+@media (max-width: 767px) {
+  .v51-find .v51-find-grid { gap: 12px !important; }
+  .v51-find .v51-find-grid .v51-find-tile { flex-basis: calc((100% - 12px) / 2) !important; max-width: calc((100% - 12px) / 2); }
+}
+
+/* --- B. Home "Upcoming Programs": show the WHOLE flyer (no crop), date + title below --- */
+.v51-card.v51-card-flyer img { aspect-ratio: auto; height: auto; object-fit: contain; background: #fff; }
+.v51-card.v51-card-flyer .v51-card-body { padding-top: 14px; }
+.v51-cards { align-items: stretch; }
+
+/* --- C. Chanukah mini site grid (ChabadOne "Mini Promo" boxes): full flyer, title underneath --- */
+.content-area-parent:has(> .sPromo-wrap) {
+  display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch;
+  padding: 0 12px; box-sizing: border-box;
+}
+.content-area-parent > .sPromo-wrap.sPromo-flex {
+  display: flex !important; flex-direction: column; flex: none !important;
+  width: 100% !important; min-width: 0 !important; max-width: none !important;
+  height: auto !important; max-height: none !important; margin: 0 !important;
+  position: relative; background: #fff; border: 1px solid #c3c1b8; border-radius: 10px; overflow: hidden;
+  box-shadow: 0 2px 10px rgba(16, 40, 40, .10); text-align: center;
+}
+.content-area-parent > .sPromo-wrap.sPromo-flex img {
+  width: 100% !important; height: auto !important; max-height: none !important;
+  object-fit: contain !important; display: block; margin: auto 0 !important; background: #fff;
+}
+.content-area-parent > .sPromo-wrap.sPromo-flex .caption {
+  position: static !important; width: 100%; height: auto !important; line-height: 1.25 !important;
+  padding: 12px 10px 14px; box-sizing: border-box; white-space: normal !important; overflow: visible !important; text-overflow: clip !important;
+  background: #fff !important; color: #123936; font-size: 16px; font-weight: 500; letter-spacing: .02em; margin-top: 0;
+  border-top: 1px solid #e6e2d6;
+}
+.content-area-parent > .sPromo-wrap.sPromo-flex:hover { box-shadow: 0 8px 22px rgba(16, 40, 40, .18); }
+@media (max-width: 700px) {
+  .content-area-parent:has(> .sPromo-wrap) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 8px; }
+  .content-area-parent > .sPromo-wrap.sPromo-flex .caption { font-size: 13px; padding: 9px 6px 11px; }
+}
+
+/* --- D. Home: tidy spacing above and below "Join our mailing list" (ChabadOne gives the row 100px top and bottom) --- */
+html.sjcc-ready .hp-table > .hp-row.hp_subscribe { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; }
+html.sjcc-ready .hp_subscribe .wrapper,
+html.sjcc-ready .widget-4.subscribe .wrapper,
+html.sjcc-ready .hp-table .widget-4.subscribe .wrapper { margin: 40px auto 0 !important; }
+html.sjcc-ready .v54-candle { margin-top: 40px !important; padding-bottom: 40px; }
+@media (max-width: 700px) {
+  html.sjcc-ready .hp_subscribe .wrapper,
+  html.sjcc-ready .widget-4.subscribe .wrapper,
+  html.sjcc-ready .hp-table .widget-4.subscribe .wrapper { margin: 28px 0 0 !important; }
+  html.sjcc-ready .v54-candle { margin-top: 28px !important; padding-bottom: 28px; }
+  html.sjcc-ready .v53-photos { margin-bottom: 0 !important; }
+}
+/* The old ChabadOne photo row (replaced by Latest Photos) must stay hidden on phones too; the 700px legacy-row rule re-showed it as a ~550px empty block above the mailing list. */
+html.v51-ready .hp-table > .hp-row.v51-photos-replaced, html.sjcc-ready.v51-ready .hp-table > .hp-row.v51-photos-replaced { display: none !important; margin: 0 !important; padding: 0 !important; height: 0 !important; }
+
+/* --- E. Community hub cards: clean title wrapping (no stray gaps / forced breaks / justified spacing) --- */
+.v51-hub-card .v51-hub-title, .v51-hub-card .v51-hub-sub {
+  text-align: left !important; text-align-last: left !important; text-justify: none !important;
+  word-spacing: normal !important; letter-spacing: normal !important;
+  hyphens: manual !important; -webkit-hyphens: manual !important;
+  white-space: normal !important; word-break: normal !important; overflow-wrap: normal !important;
+  text-wrap: balance;
+}
+.v51-hub-card .v51-hub-title { text-indent: 0 !important; }
+
+/* --- F. "Membership" tile (only appears when membershipTile is switched on in site.js) --- */
+.v51-find-membership .v51-find-icon { background: #E3F0EF; }
+
+/* --- G. About Us hub (v5.7): from /workspace/jsc/aboutus/hide-tiles.css. Inert unless #sjcc-about-hub exists in the page body; every rule is scoped to it. --- */
+/* About Us only (ChabadOne aid 4127210).
+   Hides the auto-generated child-article tiles — the gray
+   boxes with classes .article_index_container / .co_index.article_index
+   / .synopsis_icon / .title (from the Sites6 theme).
+
+   Hook: #sjcc-about-hub is the button wrapper added in the article
+   body. Saved article markup only has body class
+   "lang_en dir_ltr cco_body article" — no aid on <body> — so
+   :has(#sjcc-about-hub) is the stable, page-specific hook.
+   Do not use an unscoped .article_index_container hide; other
+   article pages still need their tiles.
+*/
+body.article:has(#sjcc-about-hub) .article_index_container,
+body.article:has(#sjcc-about-hub) .co_index.article_index {
+  display: none !important;
+}
+
+/* 5 buttons wrap 3+2 on desktop (same as the current tiles),
+   overriding the 4-column .v51-hub-mini-grid rule. Also inlined
+   in body-new.html so the paste still looks right if this file
+   has not yet been added to site.css. */
+#sjcc-about-hub .v51-hub-mini-grid {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 8px;
+}
+@media (max-width: 900px) {
+  #sjcc-about-hub .v51-hub-mini-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+  #sjcc-about-hub .v51-hub-mini-grid { grid-template-columns: 1fr; }
+}
