@@ -1510,3 +1510,6 @@ body.cco_body .cs-f-social-icons, #footer .cs-f-social-icons { display: none !im
 /* same Follow us block everywhere, including pages whose footer container is narrower or left-aligned */
 body.cco_body #footer .v51-follow { display: block; width: 100%; text-align: center; clear: both; padding: 6px 0 22px; }
 body.cco_body #footer .v51-follow-icons { display: flex; justify-content: center; gap: 18px; }
+
+/* v5.5.1: hide ChabadOne section menu strip above footer on phone */
+@media (max-width: 959px){ #co_ads_container .sidebar-local-navigation, #co_ads_container .co_local_menu{display:none !important;} }
