@@ -5,7 +5,7 @@
     var EVENTS = window.SJCC_EVENTS_URL || "/templates/events.asp";
     var EVENTS_SOURCE = "/templates/articlecco_cdo/aid/5689970/jewish/Events.htm";
     var EVENTS_FALLBACK = window.SJCC_EVENTS_FALLBACK || "/templates/articlecco_cdo/aid/7418209/jewish/Upcoming-Events.htm";
-    var DONATE = "/4238509";
+    var DONATE = "/4970020"; /* v5.4: ChabadOne built-in online donation form (was /4238509, the long Donate info page) */
     var TITLES = {
       "5685188": "Chanukah 2026",
       "5919486": "Hebrew School of the Arts",
@@ -1416,6 +1416,27 @@ window.SJCC_CONFIG = {
     host.insertBefore(d, host.firstChild);
   }
 
+
+  /* ===== v5.4 simplify: no Daily Thought, Shabbat & Holidays box becomes one small button ===== */
+  var DONATE_URL = "/4970020"; /* same built-in donation form as the hero button */
+  var CANDLE_URL = "/calendar/candlelighting.htm"; /* ChabadOne candle-lighting times page */
+  function simplifyBottom() {
+    var dt = document.querySelector(".widget-4.daily_thought");
+    if (dt) { var c1 = dt.closest(".rightColumn") || dt.closest(".g320") || dt; c1.classList.add("v54-hidden"); }
+    var cl = document.querySelector(".widget-4.candlelighting");
+    if (cl) { var c2 = cl.closest(".g320") || cl; c2.classList.add("v54-hidden"); }
+    var links = document.querySelectorAll('a[href="/4238509"]'), i;
+    for (i = 0; i < links.length; i++) links[i].setAttribute("href", DONATE_URL);
+    if (document.querySelector(".v54-candle")) return;
+    var wrap = el("div", "v54-candle");
+    wrap.innerHTML = '<a class="v54-candle-btn" href="' + CANDLE_URL + '">' +
+      '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 2c1.9 2.3 3 3.9 3 5.4A3 3 0 0 1 12 10.5 3 3 0 0 1 9 7.4C9 5.9 10.1 4.3 12 2z" fill="#C4893A"/><rect x="10.4" y="11.6" width="3.2" height="9.4" rx="1" fill="currentColor"/></svg>' +
+      '<span>Candle Lighting Times</span></a>';
+    var host = document.getElementById("footer");
+    if (host && host.parentNode) host.parentNode.insertBefore(wrap, host);
+    else document.body.appendChild(wrap);
+  }
+
   function run() {
     var hero = document.querySelector(".sjcc-hero");
     if (!hero || document.querySelector(".v51-stack")) return false;
@@ -1426,6 +1447,7 @@ window.SJCC_CONFIG = {
     stack.appendChild(reviews());
     classesWidget();
     replacePhotos();
+    simplifyBottom();
     var ue = hero.querySelector(".sjcc-hero-actions a");
     if (ue && document.getElementById("upcoming")) ue.setAttribute("href", "#upcoming"); /* hero button jumps to Upcoming Programs */
     footerFollow();

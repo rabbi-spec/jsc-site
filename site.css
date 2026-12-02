@@ -1489,3 +1489,14 @@ html.v53-lb-open { overflow: hidden; }
 .v53-lb-prev { left: 8px; }
 .v53-lb-next { right: 8px; }
 @media (max-width: 559px) { .v53-lb { padding: 56px 8px; } .v53-lb-nav { top: auto; bottom: 8px; margin-top: 0; } .v53-lb-prev { left: calc(50% - 56px); } .v53-lb-next { right: calc(50% - 56px); } }
+
+/* ===== v5.4 simplify: Daily Thought removed, Shabbat & Holidays box replaced by a small button ===== */
+html .hp_content_wrapper > .v54-hidden,
+html .v54-hidden { display: none !important; }
+html.sjcc-ready .hp_content_wrapper > .rightColumn:has(.widget-4.daily_thought),
+html.sjcc-ready .hp_content_wrapper > .g320:has(.widget-4.candlelighting) { display: none !important; }
+.v54-candle { text-align: center; margin-top: -44px; position: relative; padding: 0 16px 40px; background: transparent; font-family: var(--sjcc-sans); }
+.v54-candle-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 24px; box-sizing: border-box; border: 1.5px solid var(--sjcc-teal); border-radius: 999px; background: var(--sjcc-surface); color: var(--sjcc-teal-dark) !important; font-family: var(--sjcc-sans); font-size: 15px; font-weight: 600; letter-spacing: .01em; text-decoration: none !important; transition: background .15s, color .15s; }
+.v54-candle-btn:hover, .v54-candle-btn:focus-visible { background: var(--sjcc-teal); color: #fff !important; }
+.v54-candle-btn svg { flex: none; }
+@media (min-width: 861px) { .v54-candle { margin-top: -90px; } }
