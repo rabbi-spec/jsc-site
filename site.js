@@ -1100,8 +1100,11 @@ window.SJCC_CONFIG = {
   photos: {
     show: true,
     title: "Latest Photos",
-    embedHtml: "",      /* e.g. '<div class="elfsight-app-XXXX"></div>' or the Curator/SociableKIT embed div */
-    embedScript: "",    /* e.g. the widget provider's script URL */
+    /* Curator.io feed "Seacoast Chabad" (Waterfall). Container id and script come from Curator's published embed.
+       If the feed fails to load or returns 0 posts, ChabadOne's own Latest Photos widget stays visible. */
+    embedHtml: '<div id="curator-feed-default-feed-layout"><a href="https://curator.io" target="_blank" class="crt-logo crt-tag">Powered by Curator.io</a></div>',
+    embedScript: "https://cdn.curator.io/published/97193d86-d12f-4a91-9e67-28f13d21ce28.js",
+    feedReadyMs: 15000,  /* how long to wait for posts to appear before falling back to the ChabadOne widget */
     facebookCta: "See more on Facebook",
     instagramCta: "Follow on Instagram"
   }
@@ -1267,7 +1270,7 @@ window.SJCC_CONFIG = {
     s.innerHTML = '<div class="v51-head"><h2>' + esc(p.title) + '</h2></div>' + body +
       '<p class="v51-photos-links"><a class="v51-btn v51-btn-ghost" href="' + esc(S.facebook) + '" target="_blank" rel="noopener">' + esc(p.facebookCta) + '</a>' +
       (S.instagram ? '<a class="v51-btn v51-btn-ghost" href="' + esc(S.instagram) + '" target="_blank" rel="noopener">' + esc(p.instagramCta) + '</a>' : '') + '</p>';
-    if (embed && p.embedScript) { var sc = document.createElement("script"); sc.src = p.embedScript; sc.async = true; document.head.appendChild(sc); }
+    /* Script is started in replacePhotos after the section is in the DOM, so Curator can find the container. */
     return s;
   }
 
@@ -1276,8 +1279,28 @@ window.SJCC_CONFIG = {
     row = row && (row.closest(".hp-row") || row);
     var sec = photosSection();
     if (!row || !sec) return;
+    var p = C.photos || {};
+    if (!p.embedHtml) { /* preview placeholder only */
+      row.parentNode.insertBefore(sec, row);
+      row.classList.add("v51-photos-replaced");
+      return;
+    }
+    /* Live feed: keep the ChabadOne widget until the feed really shows posts; if it never does, drop the feed and keep the widget. */
+    sec.classList.add("v51-photos-pending");
     row.parentNode.insertBefore(sec, row);
-    row.classList.add("v51-photos-replaced");
+    if (p.embedScript) { var sc = document.createElement("script"); sc.src = p.embedScript; sc.async = true; document.head.appendChild(sc); }
+    var waited = 0, limit = p.feedReadyMs || 15000;
+    (function check() {
+      var posts = sec.querySelectorAll(".crt-post, .crt-grid-post, .crt-post-c");
+      if (posts.length) {
+        sec.classList.remove("v51-photos-pending");
+        row.classList.add("v51-photos-replaced");
+        return;
+      }
+      waited += 500;
+      if (waited >= limit) { if (sec.parentNode) sec.parentNode.removeChild(sec); return; }
+      setTimeout(check, 500);
+    })();
   }
 
   function footerFollow() {
