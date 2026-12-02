@@ -1405,8 +1405,17 @@ window.SJCC_CONFIG = {
     sec._init(row);
   }
 
+  /* ===== v5.5 one footer on every page =====
+     Before v5.5, footerFollow() was only called from run(), and run() bails out unless the homepage hero exists,
+     so inner pages never got "Follow us". The tiny Facebook icon was only hidden under html.v51-ready (homepage only). */
+  function footerHost() {
+    return document.querySelector("#footer .footer_inner_container") ||
+           document.querySelector("#footer .footer_container") ||
+           document.querySelector("#footer .wrapper") ||
+           document.getElementById("footer");
+  }
   function footerFollow() {
-    var host = document.querySelector(".footer_inner_container");
+    var host = footerHost();
     if (!host || document.querySelector(".v51-follow")) return;
     var S = C.social || {};
     var d = el("div", "v51-follow");
@@ -1416,6 +1425,47 @@ window.SJCC_CONFIG = {
     host.insertBefore(d, host.firstChild);
   }
 
+  /* Hide the stray "COMMUNITY / QUICK LINKS" strip ChabadOne stacks between the page content and the footer on inner pages.
+     Structural match (no class names needed): a short leaf heading that is a top-menu section name or "Quick links",
+     that comes AFTER the main content, is not in the header/footer/menus, and sits below the content (stacked). */
+  function hideFooterStrip() {
+    var footer = document.getElementById("footer");
+    if (!footer || document.body.classList.contains("home")) return;
+    var mainEl = document.querySelector("#BodyContainer .g960.main, .g960.main, #BodyContainer .main, #content .main");
+    if (!mainEl) return;
+    var names = { "quick links": 1, "community": 1, "about us": 1, "about": 1, "unh": 1, "brooklyn cafe": 1, "tourist info": 1, "services": 1 };
+    var tm = document.querySelectorAll("a.parent"), i;
+    for (i = 0; i < tm.length; i++) { var t0 = (tm[i].textContent || "").replace(/\s+/g, " ").trim().toLowerCase(); if (t0 && t0.length < 40) names[t0] = 1; }
+    var mainBottom = mainEl.getBoundingClientRect().bottom + window.pageYOffset;
+    var cands = document.querySelectorAll("#content h2, #content h3, #content h4, #content h5, #content h6, #content p, #content div, #content span, #content strong, #content b, #content a, #content li, body > div h2, body > div h3, body > div h4, body > div h5, body > div h6");
+    for (i = 0; i < cands.length; i++) {
+      var e = cands[i];
+      if (e.children.length || e.closest(".v55-hide, #header, #footer, #header_container, .site-menu-general, .co_menu_container, #co_menu_container_wrapper, .mobile-menu-bottom-links, .v51-stack")) continue;
+      var tx = (e.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+      if (!names[tx] || mainEl.contains(e)) continue;
+      if (!(mainEl.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
+      if (e.getBoundingClientRect().top + window.pageYOffset < mainBottom - 4) continue; /* beside the content on desktop: leave it */
+      var r = e;
+      while (r.parentElement && r.parentElement !== document.body && !r.parentElement.contains(footer) && !r.parentElement.contains(mainEl) && r.parentElement.id !== "content") r = r.parentElement;
+      if (r === footer || r.contains(footer) || r.contains(mainEl)) continue;
+      r.classList.add("v55-hide");
+    }
+  }
+
+  function footerInit() {
+    if (!document.getElementById("footer")) return false;
+    document.documentElement.classList.add("v55-footer");
+    footerFollow();
+    hideFooterStrip();
+    return true;
+  }
+  (function footerLoop(n) {
+    if (!footerInit() && n < 60) { setTimeout(function () { footerLoop(n + 1); }, 150); return; }
+    var k = 0, iv = setInterval(function () { hideFooterStrip(); if (++k >= 16) clearInterval(iv); }, 500); /* late-rendered strip */
+    window.addEventListener("load", hideFooterStrip);
+    var rt = null;
+    window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(hideFooterStrip, 200); });
+  })(0);
 
   /* ===== v5.4 simplify: no Daily Thought, Shabbat & Holidays box becomes one small button ===== */
   var DONATE_URL = "/4970020"; /* same built-in donation form as the hero button */
@@ -1450,7 +1500,6 @@ window.SJCC_CONFIG = {
     simplifyBottom();
     var ue = hero.querySelector(".sjcc-hero-actions a");
     if (ue && document.getElementById("upcoming")) ue.setAttribute("href", "#upcoming"); /* hero button jumps to Upcoming Programs */
-    footerFollow();
     return true;
   }
   var tries = 0;
