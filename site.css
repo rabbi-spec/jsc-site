@@ -1528,3 +1528,19 @@ body.cco_body #footer .v51-follow-icons { display: flex; justify-content: center
 .hub-gic-hands::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%2011V8a2%202%200%201%200-4%200v3%22%2F%3E%3Cpath%20d%3D%22M14%2010V6a2%202%200%201%200-4%200v6%22%2F%3E%3Cpath%20d%3D%22M10%2011V5a2%202%200%201%200-4%200v10%22%2F%3E%3Cpath%20d%3D%22M18%208a2%202%200%201%201%204%200v7a6%206%200%200%201-6%206h-2a6%206%200%200%201-6-6%22%2F%3E%3C%2Fsvg%3E"), var(--g); }
 .hub-ic-cradle::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%230C5E5A%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%2014V11a5%205%200%200%201%2010%200v3%22%2F%3E%3Cpath%20d%3D%22M5%2014h14%22%2F%3E%3Cpath%20d%3D%22M6%2014l-1.2%203.5h14.4L18%2014%22%2F%3E%3Cpath%20d%3D%22M4%2020c2.5%201.2%205.5%201.8%208%201.8s5.5-.6%208-1.8%22%2F%3E%3C%2Fsvg%3E"); }
 .hub-gic-cradle::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%2014V11a5%205%200%200%201%2010%200v3%22%2F%3E%3Cpath%20d%3D%22M5%2014h14%22%2F%3E%3Cpath%20d%3D%22M6%2014l-1.2%203.5h14.4L18%2014%22%2F%3E%3Cpath%20d%3D%22M4%2020c2.5%201.2%205.5%201.8%208%201.8s5.5-.6%208-1.8%22%2F%3E%3C%2Fsvg%3E"), var(--g); }
+/* v5.6-hebrew — Community page hub
+   1) program-hebrew-school.jpg is a new 1200×900 (4:3) photo of the current
+      class in front of the ark. Default .v51-hub-card::before rules already
+      use background-size: cover and background-position: center, which shows
+      every face. No background-position override is needed.
+   2) New festival card image (klezmer trio from thejewishfestival.com).
+      Also cropped to 4:3, so default center/cover is correct.
+*/
+.hub-img-festival::before { background-image: url(images/hub-festival.jpg); }
+
+/* Slightly tighter title on the long Hebrew School name so it wraps cleanly
+   in the 4-column (desktop) and 2-column (phone) grids without overflow. */
+.hub-img-hebrew .v51-hub-title { font-size: 19px; }
+@media (max-width: 520px) {
+  .hub-img-hebrew .v51-hub-title { font-size: 16px; line-height: 1.25; }
+}
