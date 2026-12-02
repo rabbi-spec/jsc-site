@@ -1024,3 +1024,288 @@
     ready(boot);
   } catch (e) {}
 })();
+
+/* ===== v5.1 homepage layer ===== */
+/* ============================================================
+   v5.1 HOMEPAGE CONFIG (preview only). Everything Berel may change lives here.
+   ============================================================ */
+window.SJCC_CONFIG = {
+  /* Page URLs for the two NEW ChabadOne pages. Fill in the short link (e.g. "/7700001") right after creating each page. */
+  urls: { visitors: "/7655759", services: "/7655768" },
+  /* ONE Chanukah card (replaces every separate Chanukah item on the homepage).
+     After "until" the card hides itself, so a forgotten card never goes stale. */
+  chanukah: {
+    show: true,
+    until: "2026-12-13",
+    eyebrow: "Chanukah 2026",
+    title: "Chanukah Events & Programs",
+    line: "Parties, parades, Chanukah Lit and more. Everything is in one place.",
+    cta: "See all Chanukah events",
+    href: "/templates/section_cdo/aid/5685188/jewish/Chanukah-Celebration.htm",
+    image: "tile-chanukah-2026.jpg",
+    imageAlt: "A Chabad-style menorah glowing in a snowy window"
+  },
+  /* Three quick "stickers" under the hero (replaces the About paragraph) */
+  stickers: ["No labels", "No membership", "Come as you are"],
+  aboutLink: { t: "About us", h: "/templates/articlecco_cdo/aid/4127210/jewish/About-Us.htm" },
+  /* Find your place: 5 general tiles, in this order */
+  find: [
+    /* Community = the Community hub page (Hebrew School, women's circle, Chanukah, classes, forms and documents) */
+    { k: "community", icon: "circle", t: "Community", s: "Programs for all ages", h: "/templates/articlecco_cdo/aid/4199141/jewish/Community.htm" },
+    /* Life events & services hub (new page in ChabadOne: Bris, Weddings, Mourning, Welcome Baby, Hospital visits...) */
+    { k: "services", icon: "heart", t: "How We Can Help", s: "Bris, weddings, support", h: "SERVICES" },
+    { k: "yjp", icon: "yjp", t: "YJP", s: "Young Jewish Professionals", h: "/templates/articlecco_cdo/aid/7419772/jewish/Young-Jewish-Professionals-YJP.htm" },
+    { k: "unh", icon: "cap", t: "UNH Students", s: "Your home away from home", h: "/templates/articlecco_cdo/aid/4127212/jewish/UNH.htm" },
+    { k: "visitors", icon: "suitcase", t: "Visitors", s: "Hotels, kosher food, Shabbat", h: "VISITORS" },
+    { k: "cafe", icon: "cup", t: "Brooklyn Cafe", s: "Kosher café on site", h: "https://brooklyncafenh.com", ext: true }
+  ],
+  /* "Upcoming Classes" widget in the Shabbat & Holidays / Daily Thought row */
+  classes: {
+    title: "Upcoming Classes",
+    items: [
+      { t: "Pizza & Kabbalah", s: "Every Wednesday · 7:00 PM", h: "/templates/articlecco_cdo/aid/4199187/jewish/Pizza-Kabbalah.htm" },
+      { t: "Rosh Chodesh Society", s: "Monthly classes for women", h: "/templates/articlecco_cdo/aid/7449138/jewish/A-New-Monthly-Series-of-Classes-from-the-Rosh-Chodesh-Society.htm" }
+    ]
+  },
+  /* Upcoming Programs strip: one card per event, sorted by date (undated last), 3 at a time.
+     The Chanukah Pop-up Shop is recurring, so it is NOT here (it lives inside the Chanukah card).
+     iso = real date, only when confirmed. No iso -> shows dateLabel and sorts after dated events.
+     hideChanukahInStrip:true would leave only non-Chanukah events here. */
+  hideChanukahInStrip: false,
+  events: [
+    { title: "Jewelry With Meaning", line: "A women's evening: make a piece, share a thought.", iso: "2026-12-03", dateLabel: "Thu, Dec 3 · 6:00 PM", href: "/templates/articlecco_cdo/aid/4764058/jewish/Jewelry-Meaning.htm", image: "event-jewelry-meaning-v2.jpg", cta: "Register" },
+    { title: "Grand Chanukah Celebration", line: "A community-wide Chanukah party for the whole family.", iso: "2026-12-06", dateLabel: "Sun, Dec 6 · 4:00 PM", href: "/templates/articlecco_cdo/aid/5685219/jewish/Grand-Chanukah-Celebration.htm", image: "event-grand-flyer.jpg", cta: "Register", chanukah: true },
+    { title: "Chanukah Lit", line: "Light the menorah together with the community.", dateLabel: "Chanukah 2026", href: "/templates/articlecco_cdo/aid/7591341/jewish/Chanukah-Lit.htm", image: "event-chanukah-lit.jpg", cta: "Register", chanukah: true },
+    { title: "Portsmouth Holiday Parade", line: "Walk with Seacoast Chabad in downtown Portsmouth.", dateLabel: "Chanukah 2026", href: "/portsmouthparade", image: "event-portsmouth-parade.jpg", cta: "Sign up", chanukah: true },
+    { title: "Car Menorah Parade", line: "Drive along and light up the Seacoast.", dateLabel: "Chanukah 2026", href: "/templates/articlecco_cdo/aid/5685213/jewish/Car-Menorah-Parade.htm", image: "event-car-menorah-parade-v2.jpg", cta: "Register", chanukah: true },
+    { title: "Chanukah Party at the Riverwoods", line: "Chanukah joy with our friends at the Riverwoods.", dateLabel: "Chanukah 2026", href: "/templates/articlecco_cdo/aid/7616073/jewish/Chanukah-Party-at-the-Riverwods.htm", image: "event-riverwoods-party.jpg", cta: "Learn more", chanukah: true },
+    { title: "Adult Chanukah Party", line: "Food, games and an open bar, just for adults.", iso: "2026-12-10", dateLabel: "Thu, Dec 10 · 7:00 PM", href: "/6195991", image: "event-adult-flyer.jpg", cta: "Learn more", chanukah: true }
+  ],
+  allEventsHref: "/templates/events.asp",
+  /* Real Google reviews only (verified on the Shamash mirror of the Google listing, Dec 1 2026). */
+  reviews: [
+    { q: "So grateful to have this wonderful Chabad in our area. Rabbi-Berel and Rochel are absolutely amazing and devoted to our beautiful Jewish community. We love them!", n: "Anna Nash" },
+    { q: "Wonderful programs and wonderful community, we were welcomed with open arms, everyone here is amazing and the events are so much fun for littles.", n: "Tammy" },
+    { q: "A great place to meet new Jewish families and connect with Judaism. ... We were welcomed with open arms to a graffiti event for Jewish teenagers. ... I highly recommend coming and we will be back soon", n: "Liat" }
+  ],
+  reviewsHref: "https://www.google.com/maps/search/?api=1&query=Seacoast+Chabad+Jewish+Community+Center+2299+Woodbury+Ave+Newington+NH",
+  social: {
+    facebook: "https://www.facebook.com/JewishSeacoast",
+    /* Confirmed by Social Media & Design (Dec 1 2026): @jewishseacoast. Do NOT use @newhampshirerabbi (Berel's personal account). */
+    instagram: "https://www.instagram.com/jewishseacoast/"
+  },
+  /* Latest Photos: when a feed widget is connected, paste its embed here and ChabadOne's gallery widget is replaced.
+     Left empty = ChabadOne's own Latest Photos widget stays (nothing breaks).
+     NOTE: Facebook's free Page Plugin does NOT render for this page (tested Dec 1 2026: redirects to Facebook login). */
+  photos: {
+    show: true,
+    title: "Latest Photos",
+    embedHtml: "",      /* e.g. '<div class="elfsight-app-XXXX"></div>' or the Curator/SociableKIT embed div */
+    embedScript: "",    /* e.g. the widget provider's script URL */
+    facebookCta: "See more on Facebook",
+    instagramCta: "Follow on Instagram"
+  }
+};
+
+/* v5.1 homepage layer (preview). Runs after site.js builds the hero. Reads config.js. */
+(function () {
+  "use strict";
+  var C = window.SJCC_CONFIG || {};
+  var URLS = C.urls || {};
+  var VISITORS = window.SJCC_VISITORS_URL || URLS.visitors || "/visitors";
+  var SERVICES = window.SJCC_SERVICES_URL || URLS.services || "/templates/articlecco_cdo/aid/4199141/jewish/Community.htm";
+  var base = (function () {
+    if (window.SJCC_ASSET_BASE) return window.SJCC_ASSET_BASE.replace(/\/?$/, "/");
+    var src = "";
+    try { if (document.currentScript && document.currentScript.src) src = document.currentScript.src; } catch (e) {}
+    if (!/\/(site|v51)\.js(\?|$)/.test(src)) {
+      var ss = document.getElementsByTagName("script");
+      for (var i = ss.length - 1; i >= 0; i--) { if (/\/(site|v51)\.js(\?|$)/.test(ss[i].src || "")) { src = ss[i].src; break; } }
+    }
+    return src ? src.replace(/\/(site|v51)\.js(\?.*)?$/, "/images/") : "images/";
+  })();
+  function el(t, c, h) { var n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+  function href(h) { return h === "VISITORS" ? VISITORS : (h === "SERVICES" ? SERVICES : h); }
+  function now() {
+    var m = /[?&]mockdate=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+    return m ? new Date(m[1] + "T12:00:00") : new Date();
+  }
+
+  var ICON = {
+    suitcase: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="15" width="36" height="24" rx="5" fill="#C4893A"/><path d="M17 15v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3" fill="none" stroke="#7A5116" stroke-width="3"/><rect x="6" y="25" width="36" height="3" fill="#A6712C"/><rect x="21" y="23" width="6" height="8" rx="1.5" fill="#F3E6C9"/></svg>',
+    cap: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9 3 19l21 10 21-10z" fill="#2F5F9E"/><path d="M12 25v9c0 3 5.4 6 12 6s12-3 12-6v-9l-12 6z" fill="#23497A"/><path d="M42 20v11" stroke="#C4893A" stroke-width="2.5"/><circle cx="42" cy="33" r="2.6" fill="#C4893A"/></svg>',
+    circle: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="12" r="6" fill="#107878"/><circle cx="10" cy="30" r="6" fill="#5FB3A8"/><circle cx="38" cy="30" r="6" fill="#0C5E5A"/><path d="M24 20v5M17 29h14" stroke="#107878" stroke-width="3" stroke-linecap="round"/><path d="M12 38c3-4 7-4 12-4s9 0 12 4" fill="none" stroke="#C4893A" stroke-width="3" stroke-linecap="round"/></svg>',
+    heart: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40S7 29.5 7 18.5A8.5 8.5 0 0 1 24 14a8.5 8.5 0 0 1 17 4.5C41 29.5 24 40 24 40z" fill="#C9506F"/><path d="M24 14v10M19 19h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+    cup: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 18h26v11a10 10 0 0 1-10 10h-6A10 10 0 0 1 9 29z" fill="#6B4630"/><path d="M35 21h3a5 5 0 0 1 0 10h-3" fill="none" stroke="#6B4630" stroke-width="3"/><path d="M16 12c-2-3 2-4 0-7M24 12c-2-3 2-4 0-7M31 12c-2-3 2-4 0-7" fill="none" stroke="#C4893A" stroke-width="2.4" stroke-linecap="round"/><rect x="6" y="41" width="32" height="3" rx="1.5" fill="#C4893A"/></svg>',
+    yjp: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 11h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H19l-7 6v-6H8a4 4 0 0 1-4-4V15a4 4 0 0 1 4-4z" fill="#7B4FB0"/><path d="M18 22h22a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-3v6l-7-6H22a4 4 0 0 1-4-4z" fill="#B58DE0"/><circle cx="14" cy="20" r="1.8" fill="#fff"/><circle cx="21" cy="20" r="1.8" fill="#fff"/><circle cx="28" cy="20" r="1.8" fill="#fff"/></svg>',
+    book: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12c-4-3-10-4-17-3v26c7-1 13 0 17 3z" fill="#3C8A4B"/><path d="M24 12c4-3 10-4 17-3v26c-7-1-13 0-17 3z" fill="#5FB36C"/><path d="M12 17c3-.4 6 0 8 1M12 23c3-.4 6 0 8 1M28 18c2-1 5-1.4 8-1M28 24c2-1 5-1.4 8-1" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>',
+    fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-1 .4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.1-2.4-.1-2.5 0-4.1 1.5-4.1 4.2v2.6H7.6v3.3h2.8V22z"/></svg>',
+    ig: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>'
+  };
+
+  function chanukahCard() {
+    var c = C.chanukah;
+    if (!c || c.show === false) return null;
+    if (c.until && now() > new Date(c.until + "T23:59:59")) return null;
+    var a = el("a", "v51-chanukah");
+    a.setAttribute("href", c.href);
+    a.setAttribute("aria-label", c.title);
+    a.innerHTML =
+      '<img class="v51-chanukah-img" src="' + esc(base + c.image) + '" alt="' + esc(c.imageAlt || "") + '">' +
+      '<div class="v51-chanukah-body"><span class="v51-eyebrow">' + esc(c.eyebrow) + '</span>' +
+      '<h2>' + esc(c.title) + '</h2><p>' + esc(c.line) + '</p>' +
+      '<span class="v51-btn v51-btn-main">' + esc(c.cta) + '</span></div>';
+    return a;
+  }
+
+  function about() {
+    var s = el("section", "v51-stickers");
+    s.setAttribute("aria-label", "Welcome");
+    var h = '<div class="v51-sticker-row">';
+    (C.stickers || []).forEach(function (t) { h += '<span class="v51-sticker">' + esc(t) + '</span>'; });
+    h += '</div>';
+    if (C.aboutLink) h += '<p class="v51-stickers-more"><a href="' + esc(C.aboutLink.h) + '">' + esc(C.aboutLink.t) + ' →</a></p>';
+    s.innerHTML = h;
+    return s;
+  }
+
+  function find() {
+    var s = el("section", "v51-find");
+    s.setAttribute("aria-label", "Find your place");
+    var h = '<h2>Find your place</h2><div class="v51-find-grid">';
+    (C.find || []).forEach(function (i) {
+      h += '<a class="v51-find-tile v51-find-' + esc(i.k) + '" href="' + esc(href(i.h)) + '"' + (i.ext ? ' target="_blank" rel="noopener"' : '') + '>' +
+        '<span class="v51-find-icon">' + ICON[i.icon] + '</span>' +
+        '<span class="v51-find-text"><strong>' + esc(i.t) + (i.ext ? ' <em aria-hidden="true">↗</em>' : '') + '</strong><small>' + esc(i.s) + '</small></span></a>';
+    });
+    s.innerHTML = h + '</div>';
+    return s;
+  }
+
+  function sortedEvents() {
+    var t = now(); t.setHours(0, 0, 0, 0);
+    var list = (C.events || []).map(function (e, i) { e._i = i; return e; }).filter(function (e) {
+      if (C.hideChanukahInStrip && e.chanukah) return false;
+      if (/pop[\s-]*up/i.test(e.title)) return false; /* recurring: lives in the Chanukah card */
+      if (e.iso && new Date(e.iso + "T23:59:59") < t) return false; /* already happened */
+      return true;
+    });
+    var seen = {};
+    list = list.filter(function (e) { var k = e.href; if (seen[k]) return false; seen[k] = 1; return true; });
+    list.sort(function (a, b) {
+      if (a.iso && b.iso) return a.iso < b.iso ? -1 : (a.iso > b.iso ? 1 : a._i - b._i);
+      if (a.iso) return -1;
+      if (b.iso) return 1;
+      return a._i - b._i;
+    });
+    return list;
+  }
+
+  function upcoming() {
+    var list = sortedEvents();
+    if (!list.length) return null;
+    var s = el("section", "v51-upcoming"); s.id = "upcoming";
+    s.setAttribute("aria-label", "Upcoming Programs");
+    var h = '<div class="v51-head"><span class="v51-eyebrow">Coming up</span><h2>Upcoming Programs</h2></div><div class="v51-cards">';
+    list.forEach(function (e, i) {
+      h += '<a class="v51-card' + (i >= 3 ? ' v51-more-hidden' : '') + '" href="' + esc(e.href) + '"' + (i >= 3 ? ' hidden' : '') + '>' +
+        '<img src="' + esc(base + e.image) + '" alt="' + esc(e.title) + '" '+(i>=3?' loading="lazy"':'')+'>' +
+        '<div class="v51-card-body"><span class="v51-date">' + esc(e.dateLabel || "") + '</span>' +
+        '<h3>' + esc(e.title) + '</h3><p>' + esc(e.line || "") + '</p>' +
+        '<span class="v51-btn v51-btn-main v51-btn-sm">' + esc(e.cta || "Learn more") + '</span></div></a>';
+    });
+    h += '</div>';
+    if (list.length > 3) h += '<p class="v51-seemore"><button type="button" class="v51-btn v51-btn-ghost" aria-expanded="false">See more</button></p>';
+    h += '<p class="v51-all"><a href="' + esc(C.allEventsHref || "/templates/events.asp") + '">Full calendar →</a></p>';
+    s.innerHTML = h;
+    var btn = s.querySelector(".v51-seemore button");
+    if (btn) btn.addEventListener("click", function () {
+      var hid = s.querySelectorAll(".v51-card[hidden]");
+      for (var k = 0; k < hid.length && k < 3; k++) hid[k].removeAttribute("hidden");
+      if (!s.querySelector(".v51-card[hidden]")) btn.parentNode.style.display = "none";
+      btn.setAttribute("aria-expanded", "true");
+    });
+    return s;
+  }
+
+  function reviews() {
+    var s = el("section", "v51-reviews");
+    s.setAttribute("aria-label", "What people say");
+    var h = '<div class="v51-head"><h2>Reviews</h2></div><div class="v51-rev-grid">';
+    (C.reviews || []).slice(0, 3).forEach(function (r) {
+      h += '<figure class="v51-rev"><div class="v51-stars" aria-label="5 stars">★★★★★</div><blockquote>“' + esc(r.q) + '”</blockquote><figcaption><strong>' + esc(r.n) + '</strong> · Google review</figcaption></figure>';
+    });
+    h += '</div><p class="v51-rev-more"><a href="' + esc(C.reviewsHref) + '" target="_blank" rel="noopener">See more reviews on Google ↗</a></p>';
+    s.innerHTML = h;
+    return s;
+  }
+
+  function classesWidget() {
+    var k = C.classes, row = document.querySelector(".hp_content_wrapper");
+    if (!k || !row || row.querySelector(".v51-classes")) return;
+    var d = el("div", "g320 v51-classes");
+    var h = '<div class="v51-classes-box"><h5>' + esc(k.title) + '</h5><ul>';
+    k.items.forEach(function (i) {
+      h += '<li><div class="v51-class-text"><strong>' + esc(i.t) + '</strong><span>' + esc(i.s) + '</span></div><a class="v51-btn v51-btn-main v51-btn-sm" href="' + esc(i.h) + '">Join</a></li>';
+    });
+    d.innerHTML = h + '</ul></div>';
+    row.insertBefore(d, row.firstChild);
+  }
+
+  function photosSection() {
+    var p = C.photos, S = C.social || {};
+    if (!p || p.show === false) return null;
+    var embed = p.embedHtml || "";
+    var mock = !embed && window.SJCC_PHOTOS_PLACEHOLDER; /* preview-only labelled placeholder */
+    if (!embed && !mock) return null; /* nothing connected yet: keep ChabadOne's own Latest Photos widget */
+    var s = el("section", "v51-photos");
+    s.setAttribute("aria-label", p.title);
+    var body = embed ? '<div class="v51-photos-slot">' + embed + '</div>' :
+      '<div class="v51-photos-slot v51-photos-mock"><div class="v51-mock-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
+      '<p class="v51-mock-note">PREVIEW PLACEHOLDER. Your newest Facebook and Instagram photos will appear here automatically once the feed is connected.</p></div>';
+    s.innerHTML = '<div class="v51-head"><h2>' + esc(p.title) + '</h2></div>' + body +
+      '<p class="v51-photos-links"><a class="v51-btn v51-btn-ghost" href="' + esc(S.facebook) + '" target="_blank" rel="noopener">' + esc(p.facebookCta) + '</a>' +
+      (S.instagram ? '<a class="v51-btn v51-btn-ghost" href="' + esc(S.instagram) + '" target="_blank" rel="noopener">' + esc(p.instagramCta) + '</a>' : '') + '</p>';
+    if (embed && p.embedScript) { var sc = document.createElement("script"); sc.src = p.embedScript; sc.async = true; document.head.appendChild(sc); }
+    return s;
+  }
+
+  function replacePhotos() {
+    var row = document.querySelector(".widget-4.latest_photos");
+    row = row && (row.closest(".hp-row") || row);
+    var sec = photosSection();
+    if (!row || !sec) return;
+    row.parentNode.insertBefore(sec, row);
+    row.classList.add("v51-photos-replaced");
+  }
+
+  function footerFollow() {
+    var host = document.querySelector(".footer_inner_container");
+    if (!host || document.querySelector(".v51-follow")) return;
+    var S = C.social || {};
+    var d = el("div", "v51-follow");
+    d.innerHTML = '<p class="v51-follow-label">Follow us</p><div class="v51-follow-icons">' +
+      '<a class="v51-soc v51-soc-fb" href="' + esc(S.facebook) + '" target="_blank" rel="noopener" aria-label="Follow us on Facebook">' + ICON.fb + '</a>' +
+      '<a class="v51-soc v51-soc-ig" href="' + esc(S.instagram) + '" target="_blank" rel="noopener" aria-label="Follow us on Instagram">' + ICON.ig + '</a></div>';
+    host.insertBefore(d, host.firstChild);
+  }
+
+  function run() {
+    var hero = document.querySelector(".sjcc-hero");
+    if (!hero || document.querySelector(".v51-stack")) return false;
+    document.documentElement.classList.add("v51-ready");
+    var stack = el("div", "v51-stack");
+    [chanukahCard(), about(), find(), upcoming()].forEach(function (n) { if (n) stack.appendChild(n); });
+    hero.parentNode.insertBefore(stack, hero.nextSibling);
+    stack.appendChild(reviews());
+    classesWidget();
+    replacePhotos();
+    var ue = hero.querySelector(".sjcc-hero-actions a");
+    if (ue && document.getElementById("upcoming")) ue.setAttribute("href", "#upcoming"); /* hero button jumps to Upcoming Programs */
+    footerFollow();
+    return true;
+  }
+  var tries = 0;
+  (function loop() { if (run() || ++tries > 60) return; setTimeout(loop, 150); })();
+})();
