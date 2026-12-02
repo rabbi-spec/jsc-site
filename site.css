@@ -1637,8 +1637,8 @@ html.v51-ready .hp-table > .hp-row.v51-photos-replaced, html.sjcc-ready.v51-read
    Do not use an unscoped .article_index_container hide; other
    article pages still need their tiles.
 */
-body.article:has(#sjcc-about-hub) .article_index_container,
-body.article:has(#sjcc-about-hub) .co_index.article_index {
+body:has(#sjcc-about-hub) .article_index_container,
+body:has(#sjcc-about-hub) .co_index.article_index {
   display: none !important;
 }
 
@@ -1672,8 +1672,8 @@ body.cco_body .site_subtitle a.jsc-tagline-phone:hover { color: var(--sjcc-teal)
 
 /* About Us only (aid 4127210): hide the auto-generated gray child-article tiles.
    Scoped to pages that contain the #sjcc-about-hub wrapper in the body. */
-body.article:has(#sjcc-about-hub) .article_index_container,
-body.article:has(#sjcc-about-hub) .co_index.article_index { display: none !important; }
+body:has(#sjcc-about-hub) .article_index_container,
+body:has(#sjcc-about-hub) .co_index.article_index { display: none !important; }
 
 /* About Us buttons: same look as the home "No labels / No membership / Come as you are" pills (.v51-sticker), as links */
 #sjcc-about-hub { margin: 22px 0 8px; }
