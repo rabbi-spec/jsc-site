@@ -1083,7 +1083,7 @@ window.SJCC_CONFIG = {
     { title: "Grand Chanukah Celebration", line: "A community-wide Chanukah party for the whole family.", iso: "2026-12-06", dateLabel: "Sun, Dec 6 · 4:00 PM", href: "/templates/articlecco_cdo/aid/5685219/jewish/Grand-Chanukah-Celebration.htm", image: "flyer-grand.jpg", cta: "Register", chanukah: true },
     { title: "Chanukah Party at the Riverwoods", line: "Chanukah joy with our friends at the Riverwoods.", iso: "2026-12-08", dateLabel: "Tue, Dec 8 · 6:30 PM", href: "/templates/articlecco_cdo/aid/7616073/jewish/Chanukah-Party-at-the-Riverwods.htm", image: "event-riverwoods-party.jpg", cta: "Learn more", chanukah: true },
     { title: "Car Menorah Parade", line: "Drive along and light up the Seacoast.", iso: "2026-12-09", dateLabel: "Wed, Dec 9 · 4:00 PM", href: "/templates/articlecco_cdo/aid/5685213/jewish/Car-Menorah-Parade.htm", image: "flyer-car.jpg", cta: "Register", chanukah: true },
-    { title: "Adult Chanukah Party", line: "Food, games and an open bar, just for adults.", iso: "2026-12-10", dateLabel: "Thu, Dec 10 · 7:00 PM", href: "/6195991", image: "flyer-adult.jpg", cta: "Learn more", chanukah: true },
+    { title: "Adult Chanukah Party", line: "Food, games and an open bar, just for adults.", iso: "2026-12-10", dateLabel: "Thu, Dec 10 · 7:00 PM", href: "/6195991", image: "flyer-adult.jpg", cta: "Learn more", chanukah: true, yjp: true },
     { title: "Chanukah Pop-up Shop at the Brooklyn Cafe", line: "Gifts, menorahs, dreidels and crafts. Open now at the Brooklyn Cafe.", iso: "2026-12-12", dateLabel: "Through Dec 12", href: "/6166855", image: "flyer-popup-shop.jpg", cta: "Learn more", chanukah: true }
   ],
   allEventsHref: "/templates/events.asp",
@@ -1514,4 +1514,100 @@ window.SJCC_CONFIG = {
   }
   var tries = 0;
   (function loop() { if (run() || ++tries > 60) return; setTimeout(loop, 150); })();
+})();
+
+/* ===== v5.8: header tagline + phone, YJP "next event" hook, anti-flash reveal ===== */
+(function () {
+  "use strict";
+  var C = window.SJCC_CONFIG || {};
+  var d = document.documentElement;
+  var PHONE = "603-584-4111", TEL = "tel:6035844111";
+
+  function now() {
+    var m = /[?&]mockdate=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+    return m ? new Date(m[1] + "T12:00:00") : new Date();
+  }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+  function assetBase() {
+    if (window.SJCC_ASSET_BASE) return window.SJCC_ASSET_BASE.replace(/\/?$/, "/");
+    var ss = document.getElementsByTagName("script");
+    for (var i = ss.length - 1; i >= 0; i--) {
+      if (/\/site\.js(\?|$)/.test(ss[i].src || "")) return ss[i].src.replace(/\/site\.js(\?.*)?$/, "/images/");
+    }
+    return "images/";
+  }
+
+  /* 1. Header tagline: "Serving the Seacoast region and UNH – 603-584-4111" (phone is a tap-to-call link) */
+  function fixTagline() {
+    var subs = document.querySelectorAll(".site_subtitle");
+    for (var i = 0; i < subs.length; i++) {
+      var s = subs[i];
+      if (s.getAttribute("data-jsc-tagline")) continue;
+      s.setAttribute("data-jsc-tagline", "1");
+      s.textContent = "Serving the Seacoast region and UNH \u2013 ";
+      var a = document.createElement("a");
+      a.className = "jsc-tagline-phone";
+      a.setAttribute("href", TEL);
+      a.textContent = PHONE;
+      /* the tagline sits inside the site-title link, so keep the tap on the phone link */
+      a.addEventListener("click", function (e) { e.stopPropagation(); });
+      s.appendChild(a);
+    }
+  }
+
+  /* 2. YJP page: fill <div id="sjcc-yjp-next"> with the next upcoming event tagged yjp:true in SJCC_CONFIG.events.
+        Past events (by iso date) drop out on their own. */
+  function nextYjpEvent() {
+    var t = now(); t.setHours(0, 0, 0, 0);
+    var list = (C.events || []).filter(function (e) {
+      return e.yjp && e.iso && new Date(e.iso + "T23:59:59") >= t;
+    });
+    list.sort(function (a, b) { return a.iso < b.iso ? -1 : (a.iso > b.iso ? 1 : 0); });
+    return list[0] || null;
+  }
+  function fillYjp() {
+    var host = document.getElementById("sjcc-yjp-next");
+    if (!host || host.getAttribute("data-jsc-filled")) return;
+    host.setAttribute("data-jsc-filled", "1");
+    var e = nextYjpEvent();
+    var h = '<h2 class="sjcc-next-h">Next event</h2>';
+    if (e) {
+      h += '<a class="sjcc-next-card" href="' + esc(e.href) + '">' +
+        (e.image ? '<img src="' + esc(assetBase() + e.image) + '" alt="' + esc(e.title) + ' flyer" loading="lazy">' : '') +
+        '<span class="sjcc-next-body"><span class="sjcc-next-date">' + esc(e.dateLabel || "") + '</span>' +
+        '<strong class="sjcc-next-title">' + esc(e.title) + '</strong>' +
+        '<span class="sjcc-next-line">' + esc(e.line || "") + '</span>' +
+        '<span class="v51-btn v51-btn-main v51-btn-sm">' + esc(e.cta || "Learn more") + '</span></span></a>';
+    } else {
+      h += '<p class="sjcc-next-none">The next get-together will be posted in our WhatsApp community.</p>';
+    }
+    host.innerHTML = h;
+  }
+
+  /* 3. Anti-flash: the header snippet adds html.jsc-loading (page hidden). Reveal once the restyle has run.
+        The header snippet also has a 3-second failsafe, so the page can never stay blank. */
+  function reveal() { d.classList.remove("jsc-loading"); }
+  function isHome() {
+    var b = document.body;
+    return !!b && (b.classList.contains("home") || b.classList.contains("section_root") || b.classList.contains("homepage"));
+  }
+
+  function go() {
+    try { fixTagline(); } catch (e) {}
+    try { fillYjp(); } catch (e) {}
+    if (!d.classList.contains("jsc-loading")) return;
+    if (isHome()) {
+      var n = 0;
+      (function wait() {
+        if (document.querySelector(".v51-stack") || ++n > 50) { setTimeout(reveal, 60); return; }
+        setTimeout(wait, 50);
+      })();
+    } else {
+      (window.requestAnimationFrame || setTimeout)(function () { setTimeout(reveal, 0); });
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go);
+  else go();
+  /* header menu / late-rendered header: one more pass */
+  setTimeout(function () { try { fixTagline(); fillYjp(); } catch (e) {} }, 800);
 })();
