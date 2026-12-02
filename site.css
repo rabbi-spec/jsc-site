@@ -1500,3 +1500,13 @@ html.sjcc-ready .hp_content_wrapper > .g320:has(.widget-4.candlelighting) { disp
 .v54-candle-btn:hover, .v54-candle-btn:focus-visible { background: var(--sjcc-teal); color: #fff !important; }
 .v54-candle-btn svg { flex: none; }
 @media (min-width: 861px) { .v54-candle { margin-top: -90px; } }
+
+
+/* ===== v5.5 one footer on every page ===== */
+/* tiny duplicate Facebook icon under the copyright line: hidden on every page (Follow us replaces it) */
+body.cco_body .cs-f-social-icons, #footer .cs-f-social-icons { display: none !important; }
+/* stray COMMUNITY / QUICK LINKS strip above the footer (tagged by site.js) */
+.v55-hide { display: none !important; }
+/* same Follow us block everywhere, including pages whose footer container is narrower or left-aligned */
+body.cco_body #footer .v51-follow { display: block; width: 100%; text-align: center; clear: both; padding: 6px 0 22px; }
+body.cco_body #footer .v51-follow-icons { display: flex; justify-content: center; gap: 18px; }
