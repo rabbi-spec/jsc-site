@@ -1461,17 +1461,31 @@ html.v51-ready .v51-photos { background: transparent !important; }
 .hub-ic-pin::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%230C5E5A%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2022s7-6.500%207-12a7%207%200%200%200-14%200c0%205.500%207%2012%207%2012z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2210%22%20r%3D%222.500%22%2F%3E%3C%2Fsvg%3E"); }
 .hub-gic-pin::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2022s7-6.500%207-12a7%207%200%200%200-14%200c0%205.500%207%2012%207%2012z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2210%22%20r%3D%222.500%22%2F%3E%3C%2Fsvg%3E"), var(--g); }
 
-/* Curator feed (v5.2): Latest Photos uses the Curator Waterfall embed; ChabadOne widget is the fallback */
-.v51-photos-pending { position: absolute !important; left: -9999px !important; width: 1000px !important; visibility: hidden !important; }
-.v51-photos-slot .crt-feed, .v51-photos-slot .crt-widget { text-align: left; }
-/* Show every post (do not clip mid-card). Clamp captions so the gallery stays compact and Curator measures the clamped height. */
-.v51-photos-slot { max-height: none; overflow: visible; position: relative; }
-.v51-photos-slot .crt-post-title { display: none; }
-.v51-photos-slot .crt-post-text {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  overflow: hidden;
-}
-.v51-photos-slot .crt-logo { display: inline-block; font-size: 11px; color: var(--sjcc-muted) !important; margin-top: 6px; }
+/* ===== v5.3 Latest Photos: plain photo grid (no post cards, captions, dates or icons) ===== */
+.v53-photos { max-width: 1100px; }
+.v53-grid { display: flex; flex-direction: column; gap: 12px; text-align: left; }
+.v53-row { display: flex; gap: 12px; align-items: flex-start; }
+.v53-row-short { justify-content: center; }
+.v53-tile { min-width: 0; }
+.v53-tile { display: block; position: relative; overflow: hidden; border-radius: 14px; background: var(--sjcc-teal-soft); box-shadow: 0 2px 10px rgba(16, 40, 40, .12); cursor: zoom-in; transition: transform .25s ease, box-shadow .25s ease; text-decoration: none !important; }
+.v53-tile img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; display: block; border: 0 !important; margin: 0 !important; padding: 0 !important; transition: transform .45s ease; }
+.v53-tile:hover, .v53-tile:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(16, 40, 40, .22); }
+.v53-tile:hover img, .v53-tile:focus-visible img { transform: scale(1.04); }
+.v53-tile:focus-visible { outline: 3px solid var(--sjcc-teal); outline-offset: 2px; }
+.v53-more { margin: 18px 0 0; text-align: center; font-size: 14px; }
+.v53-more a { color: var(--sjcc-teal) !important; font-weight: 600; text-decoration: none !important; border-bottom: 1px solid transparent; }
+.v53-more a:hover { border-bottom-color: var(--sjcc-teal); }
+@media (max-width: 559px) { .v53-grid, .v53-row { gap: 8px; } .v53-tile { border-radius: 10px; } }
+@media (prefers-reduced-motion: reduce) { .v53-tile, .v53-tile img { transition: none; } .v53-tile:hover img { transform: none; } }
+
+/* lightbox */
+html.v53-lb-open { overflow: hidden; }
+.v53-lb { position: fixed; inset: 0; z-index: 2147483000; background: rgba(8, 18, 18, .92); display: flex; align-items: center; justify-content: center; padding: 20px 56px; box-sizing: border-box; }
+.v53-lb-img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, .5); background: #111; }
+.v53-lb button { position: absolute; border: 0; background: rgba(255, 255, 255, .14); color: #fff; cursor: pointer; border-radius: 999px; font-family: Arial, sans-serif; line-height: 1; transition: background .2s; }
+.v53-lb button:hover, .v53-lb button:focus-visible { background: rgba(255, 255, 255, .3); outline: none; }
+.v53-lb-x { top: 14px; right: 14px; width: 44px; height: 44px; font-size: 30px; }
+.v53-lb-nav { top: 50%; width: 44px; height: 44px; margin-top: -22px; font-size: 34px; padding-bottom: 4px; }
+.v53-lb-prev { left: 8px; }
+.v53-lb-next { right: 8px; }
+@media (max-width: 559px) { .v53-lb { padding: 56px 8px; } .v53-lb-nav { top: auto; bottom: 8px; margin-top: 0; } .v53-lb-prev { left: calc(50% - 56px); } .v53-lb-next { right: calc(50% - 56px); } }

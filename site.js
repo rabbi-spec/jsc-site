@@ -1094,19 +1094,31 @@ window.SJCC_CONFIG = {
     /* Confirmed by Social Media & Design (Dec 1 2026): @jewishseacoast. Do NOT use @newhampshirerabbi (Berel's personal account). */
     instagram: "https://www.instagram.com/jewishseacoast/"
   },
-  /* Latest Photos: when a feed widget is connected, paste its embed here and ChabadOne's gallery widget is replaced.
-     Left empty = ChabadOne's own Latest Photos widget stays (nothing breaks).
-     NOTE: Facebook's free Page Plugin does NOT render for this page (tested Dec 1 2026: redirects to Facebook login). */
+  /* Latest Photos (v5.3): a plain, hand-picked photo grid. No post text, captions, dates or social icons.
+     TO SWAP PHOTOS LATER: upload new files to the photos/ folder of the GitHub repo and edit ONLY the list below.
+     Each entry: f = file name in photos/, w and h = pixel size of that file, alt = short plain description.
+     Order here = order in the lightbox. The grid arranges the tiles by itself. */
   photos: {
     show: true,
     title: "Latest Photos",
-    /* Curator.io feed "Seacoast Chabad" (Waterfall). Container id and script come from Curator's published embed.
-       If the feed fails to load or returns 0 posts, ChabadOne's own Latest Photos widget stays visible. */
-    embedHtml: '<div id="curator-feed-default-feed-layout"><a href="https://curator.io" target="_blank" class="crt-logo crt-tag">Powered by Curator.io</a></div>',
-    embedScript: "https://cdn.curator.io/published/97193d86-d12f-4a91-9e67-28f13d21ce28.js",
-    feedReadyMs: 15000,  /* how long to wait for posts to appear before falling back to the ChabadOne widget */
-    facebookCta: "See more on Facebook",
-    instagramCta: "Follow on Instagram"
+    /* Fallback only. Normally the folder is found from this script's own address (same commit as site.js). */
+    baseFallback: "https://cdn.jsdelivr.net/gh/rabbi-spec/jsc-site@COMMIT_SHA/photos/",
+    items: [
+      { f: "p01.jpg", w: 1200, h: 900,  alt: "Women smiling with their clay bowls at Pottery and Purpose" },
+      { f: "p02.jpg", w: 900,  h: 1200, alt: "Smiling Hebrew School boy playing with dominoes" },
+      { f: "p03.jpg", w: 1200, h: 900,  alt: "Hebrew School students working at their desks" },
+      { f: "p04.jpg", w: 768,  h: 1024, alt: "Two women laughing on a camel in Israel" },
+      { f: "p05.jpg", w: 900,  h: 1200, alt: "Hebrew School girl holding her Kiddush cup kit" },
+      { f: "p06.jpg", w: 1200, h: 900,  alt: "Two women with clay bowls at Pottery and Purpose" },
+      { f: "p07.jpg", w: 1200, h: 900,  alt: "Two Hebrew School girls smiling at their table" },
+      { f: "p08.jpg", w: 900,  h: 1200, alt: "Hebrew School boy holding his Torah Is My Guide set" },
+      { f: "p09.jpg", w: 1200, h: 900,  alt: "Two smiling women at a pottery table" },
+      { f: "p10.jpg", w: 900,  h: 1200, alt: "Hebrew School girl holding her Torah Is My Guide set" },
+      { f: "p11.jpg", w: 1200, h: 900,  alt: "Women at a long table making clay bowls" },
+      { f: "p12.jpg", w: 1200, h: 1136, alt: "Hebrew School boy holding his Kiddush cup kit" }
+    ],
+    facebookUrl: "https://www.facebook.com/JewishSeacoast/photos",
+    facebookCta: "More photos on Facebook"
   }
 };
 
@@ -1256,21 +1268,130 @@ window.SJCC_CONFIG = {
     row.insertBefore(d, row.firstChild);
   }
 
+  /* ===== v5.3 Latest Photos: plain photo grid + lightbox ===== */
+  function photosBase() {
+    var p = C.photos || {};
+    if (window.SJCC_PHOTOS_BASE) return window.SJCC_PHOTOS_BASE;
+    if (SCRIPT_SRC) return SCRIPT_SRC.replace(/\/site\.js(?:\?.*)?$/, "/photos/");
+    return p.baseFallback || "";
+  }
+
+  var SCRIPT_SRC = (function () {
+    var src = "";
+    try { if (document.currentScript && document.currentScript.src) src = document.currentScript.src; } catch (e) {}
+    if (!src) {
+      var ss = document.getElementsByTagName("script"), i;
+      for (i = ss.length - 1; i >= 0; i--) { if (/\/site\.js(?:\?|$)/.test(ss[i].src || "")) { src = ss[i].src; break; } }
+    }
+    return /\/site\.js(?:\?|$)/.test(src) ? src : "";
+  })();
+
+  function photoUrl(base, f) { return base.replace(/\/?$/, "/") + f; }
+
+  function openLightbox(items, base, start) {
+    var idx = start, lb = el("div", "v53-lb");
+    lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Photo viewer");
+    lb.innerHTML = '<button type="button" class="v53-lb-x" aria-label="Close">&times;</button>' +
+      '<button type="button" class="v53-lb-nav v53-lb-prev" aria-label="Previous photo">&#8249;</button>' +
+      '<img class="v53-lb-img" alt="">' +
+      '<button type="button" class="v53-lb-nav v53-lb-next" aria-label="Next photo">&#8250;</button>';
+    var img = lb.querySelector(".v53-lb-img");
+    function show(i) {
+      idx = (i + items.length) % items.length;
+      img.src = photoUrl(base, items[idx].f); img.alt = items[idx].alt || "";
+    }
+    function close() {
+      document.removeEventListener("keydown", onKey);
+      document.documentElement.classList.remove("v53-lb-open");
+      if (lb.parentNode) lb.parentNode.removeChild(lb);
+      if (opener && opener.focus) opener.focus();
+    }
+    function onKey(e) {
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft") show(idx - 1);
+      else if (e.key === "ArrowRight") show(idx + 1);
+    }
+    var opener = document.activeElement, sx = null;
+    lb.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t.classList.contains("v53-lb-prev")) show(idx - 1);
+      else if (t.classList.contains("v53-lb-next")) show(idx + 1);
+      else if (t !== img) close();
+    });
+    lb.addEventListener("touchstart", function (e) { sx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    lb.addEventListener("touchend", function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    document.addEventListener("keydown", onKey);
+    document.documentElement.classList.add("v53-lb-open");
+    document.body.appendChild(lb);
+    show(idx);
+    lb.querySelector(".v53-lb-x").focus();
+  }
+
   function photosSection() {
-    var p = C.photos, S = C.social || {};
-    if (!p || p.show === false) return null;
-    var embed = p.embedHtml || "";
-    var mock = !embed && window.SJCC_PHOTOS_PLACEHOLDER; /* preview-only labelled placeholder */
-    if (!embed && !mock) return null; /* nothing connected yet: keep ChabadOne's own Latest Photos widget */
-    var s = el("section", "v51-photos");
+    var p = C.photos || {};
+    var items = p.items || [], base = photosBase();
+    if (p.show === false || !items.length || !base || /COMMIT_SHA/.test(base)) return null; /* nothing usable: keep ChabadOne's own widget */
+    var s = el("section", "v51-photos v53-photos");
     s.setAttribute("aria-label", p.title);
-    var body = embed ? '<div class="v51-photos-slot">' + embed + '</div>' :
-      '<div class="v51-photos-slot v51-photos-mock"><div class="v51-mock-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
-      '<p class="v51-mock-note">PREVIEW PLACEHOLDER. Your newest Facebook and Instagram photos will appear here automatically once the feed is connected.</p></div>';
-    s.innerHTML = '<div class="v51-head"><h2>' + esc(p.title) + '</h2></div>' + body +
-      '<p class="v51-photos-links"><a class="v51-btn v51-btn-ghost" href="' + esc(S.facebook) + '" target="_blank" rel="noopener">' + esc(p.facebookCta) + '</a>' +
-      (S.instagram ? '<a class="v51-btn v51-btn-ghost" href="' + esc(S.instagram) + '" target="_blank" rel="noopener">' + esc(p.instagramCta) + '</a>' : '') + '</p>';
-    /* Script is started in replacePhotos after the section is in the DOM, so Curator can find the container. */
+    s.innerHTML = '<div class="v51-head"><h2>' + esc(p.title) + '</h2></div><div class="v53-grid"></div>' +
+      '<p class="v53-more"><a href="' + esc(p.facebookUrl) + '" target="_blank" rel="noopener">' + esc(p.facebookCta) + '</a></p>';
+    var grid = s.querySelector(".v53-grid"), lastKey = "", errors = 0;
+    /* Tidy justified rows: every row is scaled to the full width, so the left and right edges line up. */
+    function rowTarget(w) { return w < 560 ? 190 : (w < 860 ? 230 : 270); }
+    function layout(force) {
+      var W = Math.floor(grid.clientWidth || (window.innerWidth - 32)), gap = W < 560 ? 8 : 12, T = rowTarget(W);
+      var key = W + "|" + gap;
+      if (key === lastKey && !force) return;
+      lastKey = key; grid.innerHTML = "";
+      function rh(from, to) { var sum = 0, i; for (i = from; i < to; i++) sum += items[i].w / items[i].h; return (W - (to - from - 1) * gap) / sum; }
+      /* Best row breaks: pick the split where every row ends up closest to the target height. */
+      var n = items.length, best = [0], from = [0], i, j;
+      for (j = 1; j <= n; j++) {
+        best[j] = Infinity;
+        for (i = Math.max(0, j - 5); i < j; i++) {
+          var d = rh(i, j) - T, c = best[i] + d * d;
+          if (c < best[j]) { best[j] = c; from[j] = i; }
+        }
+      }
+      var rows = [];
+      for (j = n; j > 0; j = from[j]) rows.unshift([from[j], j]);
+      rows.forEach(function (r, ri) {
+        var rowEl = el("div", "v53-row"), last = ri === rows.length - 1;
+        var h = rh(r[0], r[1]);
+        if (last && h > T * 1.35) rowEl.classList.add("v53-row-short");    /* a short last row keeps normal tile size, centred */
+        for (var k = r[0]; k < r[1]; k++) (function (k) {
+          var it = items[k], ratio = it.w / it.h;
+          var a = el("a", "v53-tile");
+          a.href = photoUrl(base, it.f); a.setAttribute("role", "button");
+          a.setAttribute("aria-label", "View photo " + (k + 1) + ": " + (it.alt || ""));
+          a.style.aspectRatio = it.w + " / " + it.h;
+          if (rowEl.classList.contains("v53-row-short")) a.style.flex = "0 0 " + Math.round(ratio * T) + "px";
+          else a.style.flex = ratio.toFixed(4) + " 1 0px";
+          var im = document.createElement("img");
+          im.src = photoUrl(base, it.f); im.alt = it.alt || ""; im.loading = "lazy"; im.decoding = "async";
+          im.width = it.w; im.height = it.h;
+          im.addEventListener("error", function () { if (++errors >= 3) revert(); });
+          a.appendChild(im);
+          a.addEventListener("click", function (e) { e.preventDefault(); openLightbox(items, base, k); });
+          rowEl.appendChild(a);
+        })(k);
+        grid.appendChild(rowEl);
+      });
+    }
+    var row = null;
+    function revert() { /* images will not load: put the ChabadOne widget back */
+      if (s.parentNode) s.parentNode.removeChild(s);
+      if (row) row.classList.remove("v51-photos-replaced");
+    }
+    s._init = function (r) {
+      row = r; layout(true);
+      var t = null;
+      window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(function () { layout(false); }, 120); });
+    };
     return s;
   }
 
@@ -1279,28 +1400,9 @@ window.SJCC_CONFIG = {
     row = row && (row.closest(".hp-row") || row);
     var sec = photosSection();
     if (!row || !sec) return;
-    var p = C.photos || {};
-    if (!p.embedHtml) { /* preview placeholder only */
-      row.parentNode.insertBefore(sec, row);
-      row.classList.add("v51-photos-replaced");
-      return;
-    }
-    /* Live feed: keep the ChabadOne widget until the feed really shows posts; if it never does, drop the feed and keep the widget. */
-    sec.classList.add("v51-photos-pending");
     row.parentNode.insertBefore(sec, row);
-    if (p.embedScript) { var sc = document.createElement("script"); sc.src = p.embedScript; sc.async = true; document.head.appendChild(sc); }
-    var waited = 0, limit = p.feedReadyMs || 15000;
-    (function check() {
-      var posts = sec.querySelectorAll(".crt-post, .crt-grid-post, .crt-post-c");
-      if (posts.length) {
-        sec.classList.remove("v51-photos-pending");
-        row.classList.add("v51-photos-replaced");
-        return;
-      }
-      waited += 500;
-      if (waited >= limit) { if (sec.parentNode) sec.parentNode.removeChild(sec); return; }
-      setTimeout(check, 500);
-    })();
+    row.classList.add("v51-photos-replaced");
+    sec._init(row);
   }
 
   function footerFollow() {
