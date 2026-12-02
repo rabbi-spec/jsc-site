@@ -467,6 +467,31 @@
       return { iso: iso, time: time, label: label };
     }
 
+
+    /* Skip the events listing page itself, its heading, and other
+       non-event links the calendar/article pages always include. */
+    function isEventListingHref(href) {
+      var h = String(href || "").toLowerCase();
+      if (!h) return true;
+      if (/templates\/events\.asp(\?|#|$|\/)/i.test(h)) return true;
+      if (/\/centers\/events(\/|\?|$)/i.test(h)) return true;
+      if (/upcoming-events(?:\.htm)?/i.test(h)) return true;
+      if (/\/jewish\/events\.htm/i.test(h)) return true;
+      if (/(?:aid\/|=)5689970\b/i.test(h)) return true;
+      if (/(?:aid\/|=)7418209\b/i.test(h)) return true;
+      return false;
+    }
+
+    function isNonEventTitle(title) {
+      var s = String(title || "").replace(/\s+/g, " ").trim();
+      if (!s) return true;
+      if (/^(events|upcoming events|upcoming event|event calendar|events calendar|calendar of events|calendar|all events|see all events|event listings?)$/i.test(s)) return true;
+      if (/^(home|sponsorship|privacy policy|contact us|about us|donate|subscribe|sign in|search|click here|learn more|read more|see all)$/i.test(s)) return true;
+      if (/^chanukah fund$/i.test(s)) return true;
+      if (/^«?\s*back to\b/i.test(s)) return true;
+      return false;
+    }
+
     function pushEvent(items, seen, ev) {
       if (!ev || !ev.title || !ev.href) return;
       ev.href = safeHref(ev.href);
@@ -493,6 +518,7 @@
         line = node.getAttribute("data-line") || textOf(node.querySelector("p, .teaser"));
         if (line && title && line.indexOf(title) !== -1) line = line.replace(title, "").trim();
         cta = node.getAttribute("data-cta") || textOf(node.querySelector(".cta, a.readMore, a"));
+        if (isNonEventTitle(title) || isEventListingHref(href)) continue;
         ev = {
           href: href,
           title: title,
@@ -513,13 +539,16 @@
         node = links[i];
         href = safeHref(node.getAttribute("href"));
         if (!href) continue;
-        if (/Upcoming-Events|javascript:|tools\/|login|search|templates\/section/i.test(href) && !/aid\/\d{7}/i.test(href)) continue;
+        if (isEventListingHref(href)) continue;
+        if (/javascript:|tools\/|login|search|templates\/section/i.test(href) && !/aid\/\d{6,}/i.test(href)) continue;
         title = textOf(node);
         if (!title || title.length < 4 || title.length > 80) continue;
-        if (/^(home|about|contact|donate|register|click here|learn more|read more|see all|subscribe|sign in)$/i.test(title)) continue;
+        if (isNonEventTitle(title)) continue;
         var aid = aidOf(href);
-        var isEventish = /event|chanukah|parade|circle|kiddush|shabbat|teen|mommy|celebration|party|shop|menorah|jewelry|lit|riverwoods|workshop|class/i.test(title + " " + href);
+        var isEventish = /chanukah|parade|circle|kiddush|shabbat|teen|mommy|celebration|party|shop|menorah|jewelry|lit|riverwoods|workshop|class|popup|pop-up|sign\s*up/i.test(title + " " + href);
+        /* A bare "event" in a heading or /events.asp path is not enough. */
         if (!aid && !isEventish) continue;
+        if (aid && isEventListingHref(href)) continue;
         var parent = node.parentNode;
         var blob = textOf(parent) + " " + textOf(parent && parent.parentNode);
         date = parseDateNear(blob);
@@ -889,6 +918,63 @@
     }
 
 
+
+    function enhanceMobileMenu() {
+      var drawer = document.getElementById("co_menu_container") ||
+        document.querySelector("#co_menu_container, .co_menu_container");
+      var wrapper = document.getElementById("co_menu_container_wrapper") ||
+        document.querySelector(".site-nav-wrapper");
+      if (!drawer && !wrapper) return;
+
+      var closeBtn = document.querySelector("#co_menu_container > button.cs-mobile-menu-close, button.cs-mobile-menu-close.js-mobile-menu-close");
+      if (closeBtn) {
+        closeBtn.setAttribute("aria-label", "Close menu");
+        closeBtn.setAttribute("title", "Close menu");
+        if (!closeBtn.getAttribute("type")) closeBtn.setAttribute("type", "button");
+      } else if (drawer && !document.querySelector(".sjcc-menu-close")) {
+        closeBtn = el("button", "sjcc-menu-close");
+        closeBtn.setAttribute("type", "button");
+        closeBtn.setAttribute("aria-label", "Close menu");
+        closeBtn.setAttribute("title", "Close menu");
+        closeBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          var native = document.querySelector(".js-mobile-menu-close, .cs-mobile-menu-close-back, .js-mobile-menu-open");
+          if (native) native.click();
+          else document.body.classList.remove("menu-open");
+        });
+        drawer.insertBefore(closeBtn, drawer.firstChild);
+      }
+
+      if (!document.querySelector(".sjcc-menu-contact")) {
+        var host = drawer || wrapper;
+        var box = el("div", "sjcc-menu-contact");
+        box.setAttribute("aria-label", "Contact");
+        var addr = el("p", "sjcc-menu-address");
+        addr.appendChild(document.createTextNode("2299 Woodbury Avenue Suite 5"));
+        addr.appendChild(document.createElement("br"));
+        addr.appendChild(document.createTextNode("Newington, NH 03801"));
+        var phone = el("a", "sjcc-menu-phone", "603-584-4111");
+        phone.setAttribute("href", "tel:6035844111");
+        box.appendChild(addr);
+        box.appendChild(phone);
+        host.appendChild(box);
+      }
+
+      var openBtn = document.querySelector(".js-mobile-menu-open, .cs-mobile-menu-open");
+      if (openBtn && !openBtn.getAttribute("data-sjcc-menu-enhanced")) {
+        openBtn.setAttribute("data-sjcc-menu-enhanced", "1");
+        openBtn.addEventListener("click", function () {
+          setTimeout(function () {
+            var btn = document.querySelector("#co_menu_container > button.cs-mobile-menu-close, button.cs-mobile-menu-close.js-mobile-menu-close, button.sjcc-menu-close");
+            if (btn) {
+              btn.setAttribute("aria-label", "Close menu");
+              btn.setAttribute("title", "Close menu");
+            }
+          }, 0);
+        });
+      }
+    }
+
     function pinHeader() {
       var header = document.querySelector("#header");
       if (!header) return;
@@ -923,6 +1009,7 @@
 
     function boot() {
       try { pinHeader(); } catch (e) {}
+      try { enhanceMobileMenu(); } catch (e) {}
       try { init(); } catch (e) {}
       if (!started) {
         var tries = 0;

@@ -1052,3 +1052,105 @@ html.sjcc-ready .sjcc-tile-cta { margin-top: auto; }
   html.sjcc-ready .hp-row .widget_header .header-title { font-size: 24px !important; }
   .sjcc-action, html.sjcc-ready .sjcc-tile-cta { min-width: 132px; padding-left: 18px !important; padding-right: 18px !important; }
 }
+
+
+/* ===== v4.1 additions ===== */
+
+/* Phone slide-out: Chabad's native close control is a white "X"
+   (styled for their blue drawer). On our white drawer it is invisible.
+   Restyle that same button so a tap still runs ChabadOne's close handler. */
+@media (max-width: 1024px) {
+  body.cco_body #co_menu_container {
+    position: relative !important;
+    padding-top: 56px !important;
+  }
+
+  body.cco_body button.cs-mobile-menu-close.js-mobile-menu-close,
+  body.cco_body #co_menu_container > button.cs-mobile-menu-close,
+  body.cco_body button.sjcc-menu-close {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box !important;
+    position: absolute !important;
+    top: 8px !important;
+    right: 8px !important;
+    left: auto !important;
+    z-index: 10002 !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: var(--sjcc-teal) !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    font-size: 0 !important;
+    line-height: 1 !important;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  body.cco_body button.cs-mobile-menu-close .fa,
+  body.cco_body button.cs-mobile-menu-close .fa:before,
+  body.cco_body button.cs-mobile-menu-close i {
+    display: none !important;
+    color: transparent !important;
+    font-size: 0 !important;
+  }
+  body.cco_body button.cs-mobile-menu-close.js-mobile-menu-close::after,
+  body.cco_body #co_menu_container > button.cs-mobile-menu-close::after,
+  body.cco_body button.sjcc-menu-close::after {
+    content: "\00d7";
+    font-family: var(--sjcc-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 1;
+    color: var(--sjcc-teal);
+    pointer-events: none;
+  }
+
+  /* Overlay/back tap target stays an invisible full-area closer, not a second X. */
+  body.cco_body button.cs-mobile-menu-close-back,
+  body.cco_body button.cs-mobile-menu-close-back::after {
+    content: none !important;
+    width: auto;
+    height: auto;
+    font-size: 0 !important;
+    color: transparent !important;
+    background: none !important;
+  }
+
+  /* Light divider + address/phone under Donate, to fill the empty drawer. */
+  body.cco_body .sjcc-menu-contact {
+    display: block !important;
+    box-sizing: border-box;
+    margin: 28px 20px 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--sjcc-line);
+    color: var(--sjcc-muted);
+    font-family: var(--sjcc-sans);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: left;
+  }
+  body.cco_body .sjcc-menu-contact .sjcc-menu-address {
+    margin: 0 0 8px;
+    color: var(--sjcc-muted);
+  }
+  body.cco_body .sjcc-menu-contact .sjcc-menu-phone {
+    color: var(--sjcc-teal) !important;
+    font-weight: 600;
+    text-decoration: none !important;
+  }
+}
+
+@media (min-width: 1025px) {
+  body.cco_body button.cs-mobile-menu-close,
+  body.cco_body button.sjcc-menu-close,
+  body.cco_body .sjcc-menu-contact {
+    display: none !important;
+  }
+}
