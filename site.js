@@ -1040,7 +1040,7 @@ window.SJCC_CONFIG = {
     until: "2026-12-13",
     eyebrow: "Chanukah 2026",
     title: "Chanukah Events & Programs",
-    line: "Parties, parades, Chanukah Lit and more. Everything is in one place.",
+    line: "Parties, parades, menorah lightings and more. Everything is in one place.",
     cta: "See all Chanukah events",
     href: "/templates/section_cdo/aid/5685188/jewish/Chanukah-Celebration.htm",
     image: "tile-chanukah-2026.jpg",
