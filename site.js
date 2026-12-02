@@ -1031,7 +1031,7 @@
    ============================================================ */
 window.SJCC_CONFIG = {
   /* Page URLs for the two NEW ChabadOne pages. Fill in the short link (e.g. "/7700001") right after creating each page. */
-  membershipTile: false, /* v5.7: true = Membership becomes its own tile in Find your place (pair with removing the "More" block on the Community page) */
+  membershipTile: true, /* v5.7: true = Membership becomes its own tile in Find your place (pair with removing the "More" block on the Community page) */
   urls: { visitors: "/7655759", services: "/7655768", dedication: "/templates/articlecco_cdo/aid/7657251/jewish/Dedication-Opportunities.htm" },
   /* ONE Chanukah card (replaces every separate Chanukah item on the homepage).
      After "until" the card hides itself, so a forgotten card never goes stale. */
