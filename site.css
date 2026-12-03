@@ -1703,3 +1703,18 @@ a.v51-sticker.v51-sticker-link:nth-child(5) { color: #7A5116 !important; }
 #sjcc-yjp-next .sjcc-next-line { color: var(--sjcc-muted); font-size: 16px; line-height: 1.45; }
 #sjcc-yjp-next .sjcc-next-none { text-align: center; color: var(--sjcc-muted); }
 @media (max-width: 520px) { #sjcc-yjp-next .sjcc-next-card { flex-direction: column; text-align: center; } #sjcc-yjp-next .sjcc-next-card img { max-width: 80%; width: 260px; } #sjcc-yjp-next .sjcc-next-body { align-items: center; } }
+
+/* ===== v5.8.2 donate extra amounts ===== */
+/* Phone uses a 2-column amount grid. With 9 buttons the last ($1,800) would
+   sit alone on the left; span the row and center it at the usual button width. */
+@media (max-width: 767px) {
+  #js-donate-form .amounts > .js-amounts-button:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    flex: 0 0 calc(50% - 8px);
+    width: calc(50% - 8px);
+    max-width: calc(50% - 8px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
