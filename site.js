@@ -1516,7 +1516,7 @@ window.SJCC_CONFIG = {
   (function loop() { if (run() || ++tries > 60) return; setTimeout(loop, 150); })();
 })();
 
-/* ===== v5.8.2: Jewelry and Riverwoods full portrait flyers; donate page extra amounts $720, $1,000, $1,800 ===== */
+/* ===== v5.8.3: Jewelry and Riverwoods full portrait flyers ===== */
 /* ===== v5.8: header tagline + phone, YJP "next event" hook, anti-flash reveal ===== */
 (function () {
   "use strict";
@@ -1611,107 +1611,4 @@ window.SJCC_CONFIG = {
   else go();
   /* header menu / late-rendered header: one more pass */
   setTimeout(function () { try { fixTagline(); fillYjp(); } catch (e) {} }, 800);
-})();
-
-/* ===== v5.8.2: donate page only — extra amount buttons $720, $1,000, $1,800 =====
-   Based on /workspace/jsc/donate/extra-amounts.js. Clone the last native
-   .js-amounts-button with jQuery .clone(true,true) so main.js's click handler
-   comes along. Idempotent. Retries up to ~5s for jQuery and the buttons.
-   Fallback (no jQuery, or if the cloned handler does not set the value):
-   fill .js-custom-amount, fire input/change, click .js-next-button. */
-(function () {
-  var EXTRA = [720, 1000, 1800];
-  var WAIT_MS = 5000;
-  var STEP_MS = 100;
-  var started = false;
-
-  function path() { return (location && location.pathname) || ""; }
-  function isDonatePage() {
-    var p = path();
-    if (/\/aid\/4970020(?:\/|$)/.test(p) || /(?:^|\/)4970020(?:\/|$)/.test(p)) return true;
-    return !!document.getElementById("js-donate-form");
-  }
-  function jq() { return window.$j || window.jQuery; }
-  function nativeButtons() {
-    return document.querySelectorAll(".js-amounts-button:not([data-extra])");
-  }
-  function alreadyDone() {
-    return !!document.querySelector(".js-amounts-button[data-extra]");
-  }
-  function formatAmount(n) {
-    return "$" + n.toLocaleString("en-US");
-  }
-  function fillCustomAndNext(btn) {
-    var i = document.querySelector(".js-custom-amount");
-    if (!i) return;
-    var val = btn.getAttribute("data-value") || (btn.dataset && btn.dataset.value) || "";
-    i.value = val;
-    ["input", "change"].forEach(function (x) {
-      i.dispatchEvent(new Event(x, { bubbles: true }));
-    });
-    var nx = document.querySelector(".js-next-button");
-    if (nx) nx.click();
-  }
-  function bindFallback(parent) {
-    if (!parent || parent.getAttribute("data-jsc-extra-fallback")) return;
-    parent.setAttribute("data-jsc-extra-fallback", "1");
-    parent.addEventListener("click", function (e) {
-      var t = e.target;
-      var b = t && t.closest ? t.closest(".js-amounts-button[data-extra]") : null;
-      if (!b) return;
-      var i = document.querySelector(".js-custom-amount");
-      setTimeout(function () {
-        var val = b.getAttribute("data-value") || (b.dataset && b.dataset.value) || "";
-        if (i && i.value === val) return;
-        fillCustomAndNext(b);
-      }, 0);
-    });
-  }
-  function addButtons() {
-    if (alreadyDone()) return true;
-    var natives = nativeButtons();
-    if (!natives.length) return false;
-    var last = natives[natives.length - 1];
-    var parent = last.parentNode;
-    if (!parent) return false;
-    var $ = jq();
-    var i, n, b, d;
-    for (i = 0; i < EXTRA.length; i++) {
-      n = EXTRA[i];
-      if ($ && $.fn && typeof $.fn.clone === "function") {
-        b = $(last).clone(true, true)[0];
-      } else {
-        b = last.cloneNode(true);
-      }
-      b.setAttribute("data-value", String(n));
-      if (b.dataset) {
-        b.dataset.value = String(n);
-        b.dataset.extra = "1";
-      }
-      b.setAttribute("data-extra", "1");
-      d = b.querySelector("bdi");
-      (d || b).textContent = formatAmount(n);
-      parent.appendChild(b);
-    }
-    bindFallback(parent);
-    return true;
-  }
-  function run() {
-    if (started || !isDonatePage()) return;
-    var t0 = Date.now();
-    (function tick() {
-      if (alreadyDone()) { started = true; return; }
-      var hasBtns = nativeButtons().length > 0;
-      var hasJq = !!jq();
-      if (hasBtns && hasJq && addButtons()) { started = true; return; }
-      if (Date.now() - t0 >= WAIT_MS) {
-        if (hasBtns) addButtons();
-        started = true;
-        return;
-      }
-      setTimeout(tick, STEP_MS);
-    })();
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
-  else run();
 })();
