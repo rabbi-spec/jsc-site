@@ -1,3 +1,4 @@
+/* jsc-site v5.9.0: post-Chanukah homepage. Featured card = Schnur Family Hebrew School of the Arts (no expiry); upcoming = BLT, Next Genesis, Pizza & Kabbalah, JWC Perfume Making, Teen Shabbaton (each auto-hides after its date). */
 (function () {
   try {
     var VIDEO = "https://www.jewishseacoast.com/media/av/1398/rOfx13987057.mp4";
@@ -1033,18 +1034,17 @@ window.SJCC_CONFIG = {
   /* Page URLs for the two NEW ChabadOne pages. Fill in the short link (e.g. "/7700001") right after creating each page. */
   membershipTile: true, /* v5.7: true = Membership becomes its own tile in Find your place (pair with removing the "More" block on the Community page) */
   urls: { visitors: "/7655759", services: "/7655768", dedication: "/templates/articlecco_cdo/aid/7657251/jewish/Dedication-Opportunities.htm" },
-  /* ONE Chanukah card (replaces every separate Chanukah item on the homepage).
-     After "until" the card hides itself, so a forgotten card never goes stale. */
+  /* v5.9.0: featured card = the Schnur Family Hebrew School of the Arts (Berel's default whenever no holiday is on).
+     No "until": the card does not expire. Image is the home slider Hebrew School banner (hosted on ChabadOne). */
   chanukah: {
     show: true,
-    until: "2026-12-13",
-    eyebrow: "Chanukah 2026",
-    title: "Chanukah Events & Programs",
-    line: "Parties, parades, menorah lightings and more. Everything is in one place.",
-    cta: "See all Chanukah events",
-    href: "/templates/section_cdo/aid/5685188/jewish/Chanukah-Celebration.htm",
-    image: "tile-chanukah-2026.jpg",
-    imageAlt: "A Chabad-style menorah glowing in a snowy window"
+    eyebrow: "Sundays \u00b7 10:00 AM\u201312:00 PM \u00b7 Ages 3\u201313",
+    title: "The Schnur Family Hebrew School of the Arts",
+    line: "Where Judaism comes alive! Registration is open for 2026\u20132027, and full scholarships are available.",
+    cta: "Visit the Hebrew School",
+    href: "/5561554",
+    image: "https://w2.chabad.org/media/images/1378/VasK13788190.png",
+    imageAlt: "The Schnur Family Hebrew School of the Arts"
   },
   /* Three quick "stickers" under the hero (replaces the About paragraph) */
   stickers: ["No labels", "No membership", "Come as you are"],
@@ -1078,13 +1078,12 @@ window.SJCC_CONFIG = {
      hideChanukahInStrip:true would leave only non-Chanukah events here. */
   hideChanukahInStrip: false,
   events: [
-    { title: "Jewelry With Meaning", line: "A women's evening: make a piece, share a thought.", iso: "2026-12-03", dateLabel: "Thu, Dec 3 · 6:00 PM", href: "/templates/articlecco_cdo/aid/4764058/jewish/Jewelry-Meaning.htm", image: "flyer-jewelry-meaning.jpg", cta: "Register" },
-    { title: "Portsmouth Holiday Parade", line: "Walk with Seacoast Chabad in downtown Portsmouth.", iso: "2026-12-05", dateLabel: "Sat, Dec 5 · 6:00 PM", href: "/portsmouthparade", image: "flyer-parade.jpg", cta: "Sign up", chanukah: true },
-    { title: "Grand Chanukah Celebration", line: "A community-wide Chanukah party for the whole family.", iso: "2026-12-06", dateLabel: "Sun, Dec 6 · 4:00 PM", href: "/templates/articlecco_cdo/aid/5685219/jewish/Grand-Chanukah-Celebration.htm", image: "flyer-grand.jpg", cta: "Register", chanukah: true },
-    { title: "Chanukah Party at the Riverwoods", line: "Chanukah joy with our friends at the Riverwoods.", iso: "2026-12-08", dateLabel: "Tue, Dec 8 · 6:30 PM", href: "/templates/articlecco_cdo/aid/7616073/jewish/Chanukah-Party-at-the-Riverwods.htm", image: "flyer-riverwoods.jpg", cta: "Learn more", chanukah: true },
-    { title: "Car Menorah Parade", line: "Drive along and light up the Seacoast.", iso: "2026-12-09", dateLabel: "Wed, Dec 9 · 4:00 PM", href: "/templates/articlecco_cdo/aid/5685213/jewish/Car-Menorah-Parade.htm", image: "flyer-car.jpg", cta: "Register", chanukah: true },
-    { title: "Adult Chanukah Party", line: "Food, games and an open bar, just for adults.", iso: "2026-12-10", dateLabel: "Thu, Dec 10 · 7:00 PM", href: "/6195991", image: "flyer-adult.jpg", cta: "Learn more", chanukah: true, yjp: true },
-    { title: "Chanukah Pop-up Shop at the Brooklyn Cafe", line: "Gifts, menorahs, dreidels and crafts. Open now at the Brooklyn Cafe.", iso: "2026-12-12", dateLabel: "Through Dec 12", href: "/6166855", image: "flyer-popup-shop.jpg", cta: "Learn more", chanukah: true }
+    /* v5.9.0 post-Chanukah list. Each card hides itself after its iso date (end of that day). Images hosted on ChabadOne. */
+    { title: "B.L.T. \u2013 Bagels, Lox & Tefillin", line: "Every Sunday morning at the Jewish Center. Everyone is welcome!", iso: "2026-12-13", dateLabel: "Sun, Dec 13 \u00b7 9:00 AM", href: "/templates/events.asp", image: "https://www.jewishseacoast.com/media/images/1396/LIDN13969204.jpg", cta: "Learn more" },
+    { title: "Next Genesis \u2013 Class 2: Engendering Evil", line: "A monthly series of classes for women from the Rosh Chodesh Society.", iso: "2026-12-14", dateLabel: "Mon, Dec 14 \u00b7 7:00 PM", href: "/7449138", image: "https://www.jewishseacoast.com/media/images/1401/Cugj14010876.jpg", cta: "Register" },
+    { title: "Pizza & Kabbalah", line: "Delicious pizza, meaningful conversations. Every Wednesday, live on Facebook.", iso: "2026-12-16", dateLabel: "Wed, Dec 16 \u00b7 7:00 PM", href: "/templates/articlecco_cdo/aid/4199187/jewish/Pizza-Kabbalah.htm", image: "https://www.jewishseacoast.com/media/images/1367/VIOu13676032.jpeg", cta: "Learn more" },
+    { title: "JWC \u2013 Perfume Making", line: "Craft your own signature scent with the Jewish Women\u2019s Circle. $36 per woman.", iso: "2027-01-07", dateLabel: "Thu, Jan 7 \u00b7 6:00 PM", href: "/JWC", image: "https://www.jewishseacoast.com/media/images/1401/Rvhv14010887.jpg", cta: "Register" },
+    { title: "NH Jewish Teen Winter Shabbaton", line: "A winter Shabbaton for teens in grades 7\u201311. Only $200.", iso: "2027-01-24", dateLabel: "Jan 22\u201324, 2027 \u00b7 Vermont", href: "/shabbaton", image: "https://www.jewishseacoast.com/media/images/1396/cQip13963807.jpg", cta: "Register" }
   ],
   allEventsHref: "/templates/events.asp",
   /* Real Google reviews only (verified on the Shamash mirror of the Google listing, Dec 1 2026). */
@@ -1168,6 +1167,9 @@ window.SJCC_CONFIG = {
     ig: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>'
   };
 
+  /* v5.9.0: an image may be a full URL (hosted on ChabadOne) or a file name inside the repo's images/ folder. */
+  function imgSrc(name) { name = String(name || ""); return /^(https?:)?\/\//i.test(name) ? name : base + name; }
+
   function chanukahCard() {
     var c = C.chanukah;
     if (!c || c.show === false) return null;
@@ -1176,7 +1178,7 @@ window.SJCC_CONFIG = {
     a.setAttribute("href", c.href);
     a.setAttribute("aria-label", c.title);
     a.innerHTML =
-      '<img class="v51-chanukah-img" src="' + esc(base + c.image) + '" alt="' + esc(c.imageAlt || "") + '">' +
+      '<img class="v51-chanukah-img" src="' + esc(imgSrc(c.image)) + '" alt="' + esc(c.imageAlt || "") + '">' +
       '<div class="v51-chanukah-body"><span class="v51-eyebrow">' + esc(c.eyebrow) + '</span>' +
       '<h2>' + esc(c.title) + '</h2><p>' + esc(c.line) + '</p>' +
       '<span class="v51-btn v51-btn-main">' + esc(c.cta) + '</span></div>';
@@ -1235,7 +1237,7 @@ window.SJCC_CONFIG = {
     var h = '<div class="v51-head"><span class="v51-eyebrow">Coming up</span><h2>Upcoming Programs</h2></div><div class="v51-cards">';
     list.forEach(function (e, i) {
       h += '<a class="v51-card v51-card-flyer' + (i >= 3 ? ' v51-more-hidden' : '') + '" href="' + esc(e.href) + '"' + (i >= 3 ? ' hidden' : '') + '>' +
-        '<img src="' + esc(base + e.image) + '" alt="' + esc(e.title) + '" '+(i>=3?' loading="lazy"':'')+'>' +
+        '<img src="' + esc(imgSrc(e.image)) + '" alt="' + esc(e.title) + '" '+(i>=3?' loading="lazy"':'')+'>' +
         '<div class="v51-card-body"><span class="v51-date">' + esc(e.dateLabel || "") + '</span>' +
         '<h3>' + esc(e.title) + '</h3><p>' + esc(e.line || "") + '</p>' +
         '<span class="v51-btn v51-btn-main v51-btn-sm">' + esc(e.cta || "Learn more") + '</span></div></a>';
@@ -1510,6 +1512,7 @@ window.SJCC_CONFIG = {
     simplifyBottom();
     var ue = hero.querySelector(".sjcc-hero-actions a");
     if (ue && document.getElementById("upcoming")) ue.setAttribute("href", "#upcoming"); /* hero button jumps to Upcoming Programs */
+    else if (ue) ue.setAttribute("href", "/templates/events.asp"); /* v5.9.0: no upcoming cards left -> open the calendar instead of a missing #upcoming */
     return true;
   }
   var tries = 0;
