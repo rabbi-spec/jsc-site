@@ -1108,18 +1108,18 @@ window.SJCC_CONFIG = {
     /* Fallback only. Normally the folder is found from this script's own address (same commit as site.js). */
     baseFallback: "https://cdn.jsdelivr.net/gh/rabbi-spec/jsc-site@COMMIT_SHA/photos/",
     items: [
+      { f: "n01.jpg", w: 1200, h: 932, alt: "Little boy laughing in the ball pit at Hebrew School" },
+      { f: "n02.jpg", w: 1080, h: 806, alt: "Three women smiling together at the Adult Chanukah Party" },
       { f: "p01.jpg", w: 1200, h: 900,  alt: "Women smiling with their clay bowls at Pottery and Purpose" },
+      { f: "n03.jpg", w: 1024, h: 768, alt: "Hebrew School kids doing a hands-on science project" },
+      { f: "n04.jpg", w: 1080, h: 806, alt: "Three friends smiling at the Adult Chanukah Party" },
       { f: "p02.jpg", w: 900,  h: 1200, alt: "Smiling Hebrew School boy playing with dominoes" },
-      { f: "p03.jpg", w: 1200, h: 900,  alt: "Hebrew School students working at their desks" },
+      { f: "n05.jpg", w: 768, h: 1024, alt: "Hebrew School girl holding her balloon craft" },
       { f: "p04.jpg", w: 768,  h: 1024, alt: "Two women laughing on a camel in Israel" },
-      { f: "p05.jpg", w: 900,  h: 1200, alt: "Hebrew School girl holding her Kiddush cup kit" },
-      { f: "p06.jpg", w: 1200, h: 900,  alt: "Two women with clay bowls at Pottery and Purpose" },
+      { f: "n06.jpg", w: 1080, h: 806, alt: "Friends together at the Adult Chanukah Party" },
       { f: "p07.jpg", w: 1200, h: 900,  alt: "Two Hebrew School girls smiling at their table" },
-      { f: "p08.jpg", w: 900,  h: 1200, alt: "Hebrew School boy holding his Torah Is My Guide set" },
-      { f: "p09.jpg", w: 1200, h: 900,  alt: "Two smiling women at a pottery table" },
-      { f: "p10.jpg", w: 900,  h: 1200, alt: "Hebrew School girl holding her Torah Is My Guide set" },
-      { f: "p11.jpg", w: 1200, h: 900,  alt: "Women at a long table making clay bowls" },
-      { f: "p12.jpg", w: 1200, h: 1136, alt: "Hebrew School boy holding his Kiddush cup kit" }
+      { f: "n07.jpg", w: 1080, h: 806, alt: "Guests around a candlelit table at the Adult Chanukah Party" },
+      { f: "p10.jpg", w: 900,  h: 1200, alt: "Hebrew School girl holding her Torah Is My Guide set" }
     ],
     facebookUrl: "https://www.facebook.com/JewishSeacoast/photos",
     facebookCta: "More photos on Facebook"
