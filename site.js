@@ -1692,7 +1692,16 @@ window.SJCC_CONFIG = {
           rail.style.removeProperty("--dur");
           rail.innerHTML = chips(false);
           var one = rail.scrollWidth, view = track.clientWidth;
-          if (view > 0 && one >= view + maxChip() + 24) {
+          /* v6.4 (Berel Dec 16, 1:12 PM + 5:03 PM): on phones, Gold/Silver/Bronze (2+ names) repeat their own names in order
+             so the row is one line, fills the screen and keeps rotating. A level with one name (Platinum) never repeats and stays still.
+             Desktop keeps the earlier behaviour. */
+          if (names.length >= 2 && view > 0 && window.innerWidth <= 760) {
+            var set64 = chips(true), g64 = 0;
+            while (rail.scrollWidth < view + maxChip() + 24 && g64 < 20) { rail.insertAdjacentHTML("beforeend", set64); g64++; }
+            var half64 = rail.innerHTML;
+            rail.innerHTML = half64 + half64.replace(/class="mdc-chip"/g, 'aria-hidden="true" class="mdc-chip mdc-dup"');
+            rail.style.setProperty("--dur", Math.max(30, Math.round(rail.scrollWidth / 2 / 28)) + "s");
+          } else if (view > 0 && one >= view + maxChip() + 24) {
             rail.innerHTML = chips(false) + chips(true); /* one copy only, so the loop has no gap */
             rail.style.setProperty("--dur", Math.max(30, Math.round(rail.scrollWidth / 2 / 28)) + "s");
           } else {
@@ -2090,7 +2099,7 @@ window.SJCC_CONFIG = {
   "use strict";
   try {
     var AID = "7762056";
-    if (!(location.pathname.indexOf("/aid/" + AID + "/") > -1 || document.querySelector('form[name="form_' + AID + '"]'))) return;
+    if (!(location.pathname.indexOf("/aid/" + AID + "/") > -1 || document.querySelector('form[name="form_' + AID + '"]') || document.querySelector('form.jcc-form'))) return;
     function fire(elm, type) { var ev; try { ev = new Event(type, { bubbles: true }); } catch (e) { ev = document.createEvent("HTMLEvents"); ev.initEvent(type, true, false); } elm.dispatchEvent(ev); }
     function setVal(elm, v) { if (!elm || elm.value === v) return; elm.value = v; fire(elm, "input"); fire(elm, "change"); if (window.jQuery) { try { jQuery(elm).trigger("change"); } catch (e) {} } }
 
@@ -2142,5 +2151,53 @@ window.SJCC_CONFIG = {
       return !!document.getElementById("jcc-stage");
     }
     var k = 0; (function wait() { tidy(); if (++k < 60) setTimeout(wait, 200); })();
+  } catch (e) {}
+})();
+
+
+/* ===== v6.4 Chai Club preview (Berel, Dec 16 2026 5:03-5:13 PM) — PUBLISHED Dec 16 2026 =====
+   Form 7762056:
+   - Phone: the white ChabadOne title band (.master-content-wrapper, background #fbfbfb, bottom border) painted over the top of the
+     white form card on iPhone Safari, hiding the card's top edge, step 1 and the tops of the Bronze/Silver cards. Made transparent
+     and sent behind the card on this form only.
+   - The monthly recurring checkbox (#id_21) is hidden visually only; it stays checked and is still submitted (v6.1 lock unchanged).
+   - Visual order: amount -> In Honor/memory of -> Your details (Full Name, E-mail, Phone, Address) -> Payment -> summary -> news opt-in -> Join.
+     Done with flex order on the existing <li> elements; DOM order and field names are unchanged, so the same fields are saved.
+   Homepage + form bottom rows: initials circles removed from name pills (CSS). Homepage phone Gold rotation: see v6.0 layout above. */
+(function () {
+  "use strict";
+  try {
+    var AID = "7762056";
+    if (!(location.pathname.indexOf("/aid/" + AID + "/") > -1 || document.querySelector('form[name="form_' + AID + '"]') || document.querySelector('form.jcc-form'))) return;
+    function order() {
+      var form = document.querySelector('form[name="form_' + AID + '"]') || document.getElementById(AID);
+      if (!form) return false;
+      var ul = form.querySelector("ul.form-section"); if (!ul) return false;
+      ul.classList.add("jcc64-order");
+      var steps = [].filter.call(ul.children, function (li) { return li.classList.contains("jcc-step-li"); });
+      function set(el, n) { if (el) el.style.order = String(n); }
+      set(document.getElementById("id_12"), 0);
+      set(steps[0], 1);
+      set(document.getElementById("id_8"), 2);
+      set(document.getElementById("id_20"), 3);
+      set(document.getElementById("id_21"), 3);
+      set(document.getElementById("id_13"), 4);   /* In Honor/memory of */
+      set(steps[1], 5);                               /* 2 Your details */
+      set(document.getElementById("id_3"), 6);    /* Full Name */
+      set(document.getElementById("id_4"), 7);    /* E-mail */
+      set(document.getElementById("id_6"), 9);    /* Phone */
+      set(document.getElementById("id_10"), 10);  /* Address */
+      set(steps[2], 11);                              /* 3 Payment */
+      set(document.getElementById("id_7"), 12);
+      var sum = ul.querySelector(".jcc-sum-li"); set(sum, 13);
+      set(document.getElementById("id_15"), 14);  /* news opt-in: v6.4 Berel 5:58 PM, at the bottom just above Join */
+      set(document.getElementById("id_2"), 15);   /* Join the Chai Club */
+      [].forEach.call(ul.children, function (li) { if (!li.style.order) li.style.order = "16"; });
+      /* keep monthly recurrence checked (never disabled) */
+      var cb = document.getElementById("input_21"); if (cb && !cb.checked) cb.checked = true;
+      return true;
+    }
+    var k = 0; (function wait() { order(); if (++k < 60) setTimeout(wait, 200); })();
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", order);
   } catch (e) {}
 })();

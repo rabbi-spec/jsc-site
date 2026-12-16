@@ -2065,3 +2065,29 @@ html.jsc-cc input.jcc-phone-one{width:100%!important;max-width:100%!important;he
 html.jsc-cc input.jcc-phone-one.jcc-invalid{border-color:#c0392b!important}
 /* shorter honor box */
 html.jsc-cc textarea#input_13.jcc-honor-short{height:58px!important;min-height:0!important}
+
+
+/* ===== v6.4 Chai Club (Berel, Dec 16 2026 5:03-5:58 PM) ===== */
+/* initials circles off the donor name pills (homepage .mdc-chip and form bottom rows .jcc-chip); level medals P/G/S/B stay */
+.mdc-chip .mdc-av, .jcc-chip .jcc-av { display: none !important; }
+.mdc-chip { padding-left: 20px; padding-right: 20px; }
+.jcc-chip { padding-left: 20px; padding-right: 20px; }
+@media (max-width:760px) {
+  .mdc-chip { padding-left: 18px; padding-right: 18px; }
+  .jcc-chip { padding-left: 16px; padding-right: 16px; }
+  /* phone: a little less empty space below the Chai Club section before Follow us (48px -> 12px, plus footer top trims) */
+  .jsc-mdc .mdc { padding-bottom: 12px; }
+  /* homepage phone only (Berel 5:58 PM): trim the footer top space above Follow us */
+  body:has(#chai-club.jsc-mdc) #footer { padding-top: 16px !important; }
+  body:has(#chai-club.jsc-mdc) #footer .wrapper.body_container { padding-top: 16px !important; }
+}
+/* form 7762056: white title band must not cover the top of the form card (iPhone) */
+html.jsc-cc #BodyContainer .no-hero-image #co_content_container .master-content-wrapper.master-content-wrapper, html.jsc-cc #BodyContainer .master-content-wrapper.master-content-wrapper { background: transparent !important; border-bottom-color: transparent !important; position: relative; z-index: 0 !important; }
+html.jsc-cc .jcc-card { z-index: 5 !important; }
+/* form 7762056: hide the monthly recurring checkbox section visually; input stays checked and submitted */
+html.jsc-cc li#id_21.jcc-monthly-cb { position: absolute !important; width: 1px !important; height: 1px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; opacity: 0 !important; pointer-events: none !important; background: transparent !important; }
+/* form 7762056: visual order (flex order set by site.js v6.4) */
+html.jsc-cc form.jcc-form ul.form-section.jcc64-order { display: flex !important; flex-direction: column !important; }
+html.jsc-cc form.jcc-form ul.form-section.jcc64-order > li { width: 100% !important; }
+/* honor now sits between the amount and "2 Your details": give it the divider spacing the details step had */
+html.jsc-cc li#id_13.jcc-f-honor { margin-top: 6px !important; }
