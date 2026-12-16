@@ -2034,3 +2034,34 @@ html.jsc-cc .jcc-stage h1{color:#fbf7ee!important}
 html.jsc-cc #co_content_container.content,html.jsc-cc #co_content_container.no_overflow{overflow:visible!important}
 html.jsc-cc .jcc-stage h1 em{padding-right:.12em;margin-right:-.06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 html.jsc-cc .jcc-submit-li .form-buttons-wrapper{display:flex!important;justify-content:center!important}
+
+/* ===== v6.3 Chai Club form page: donor rows moved to the bottom (aid 7762056) ===== */
+html.jsc-cc .jcc-stage.jcc-stage-short{padding-bottom:118px}
+html.jsc-cc .jcc-thanks{margin-top:44px;padding:58px 20px 64px;background:radial-gradient(70% 60% at 85% 100%,rgba(196,137,58,.34) 0%,rgba(196,137,58,0) 60%),radial-gradient(60% 60% at 10% 90%,rgba(38,160,150,.38) 0%,rgba(38,160,150,0) 60%),radial-gradient(120% 100% at 50% 100%,#1a524c 0%,#123936 50%,#0b2724 100%)}
+html.jsc-cc .jcc-thanks .jcc-thanks-title{font-family:var(--jserif)!important;font-weight:400!important;font-size:44px!important;line-height:1.1!important;margin:14px 0 0!important;color:#fbf7ee!important;text-transform:none!important;text-align:center;letter-spacing:-.005em}
+html.jsc-cc .jcc-thanks .jcc-thanks-title em{font-style:italic;background:linear-gradient(90deg,#f3d68a,#e3b455 55%,#f6e2ad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.12em;margin-right:-.06em}
+html.jsc-cc .jcc-thanks .jcc-lanes{margin-top:36px}
+html.jsc-cc .jcc-thanks .jcc-track{margin:0 -20px}
+@media (max-width:760px){
+  html.jsc-cc .jcc-stage.jcc-stage-short{padding-bottom:92px}
+  html.jsc-cc .jcc-thanks{margin-top:30px;padding:40px 12px 46px}
+  html.jsc-cc .jcc-thanks .jcc-thanks-title{font-size:32px!important}
+  html.jsc-cc .jcc-thanks .jcc-lanes{margin-top:28px}
+  html.jsc-cc .jcc-thanks .jcc-track{margin:0 -12px}
+}
+
+/* ===== v6.3c ===== */
+/* shine sweep on all four level cards, same as Platinum */
+html.jsc-cc .jcc-level:not(.jcc-t-platinum):after{content:"";position:absolute;top:-40%;left:-60%;width:45%;height:180%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.75) 50%,rgba(255,255,255,0));transform:skewX(-18deg);animation:jccShine 5.5s ease-in-out infinite;pointer-events:none}
+html.jsc-cc .jcc-level.jcc-t-bronze:after{animation-delay:.4s;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,244,236,.85) 50%,rgba(255,255,255,0))}
+html.jsc-cc .jcc-level.jcc-t-silver:after{animation-delay:.8s}
+html.jsc-cc .jcc-level.jcc-t-gold:after{animation-delay:1.2s;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,250,232,.9) 50%,rgba(255,255,255,0))}
+@media (prefers-reduced-motion:reduce){html.jsc-cc .jcc-level:after{animation:none;display:none}}
+/* one email field */
+html.jsc-cc .jcc-email-one #input_4_confirm{display:none!important}
+/* one phone box */
+html.jsc-cc .jcc-phone-split{display:none!important}
+html.jsc-cc input.jcc-phone-one{width:100%!important;max-width:100%!important;height:48px;border:1.5px solid #d9d4c9!important;border-radius:12px!important;padding:0 14px!important;font:500 16px/1.2 var(--jsans)!important;color:var(--ji)!important;background:#fff!important;box-shadow:none!important;outline:0;margin:0!important;display:block}
+html.jsc-cc input.jcc-phone-one.jcc-invalid{border-color:#c0392b!important}
+/* shorter honor box */
+html.jsc-cc textarea#input_13.jcc-honor-short{height:58px!important;min-height:0!important}

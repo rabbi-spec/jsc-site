@@ -1982,3 +1982,165 @@ window.SJCC_CONFIG = {
     }
   } catch (e) {}
 })();
+
+/* ===== v6.3 Chai Club form page: donor rows moved to the bottom (aid 7762056, /chaiclub) =====
+   Berel, Dec 16 2026 2:36 PM: on the form page, the Platinum/Gold/Silver/Bronze name rows go to the very bottom, after the form,
+   before the site footer (people already saw the names on the homepage). The green header keeps the title, paragraph and pills.
+   2:38 PM: remove "Join them - your name could be moving here too."
+   Fourth Gold placeholder name added on the form page only: Talia Rosenberg. The homepage section has its own DONORS list and is unchanged.
+   Runs after the v6.2 block has built the page. Rotation rules unchanged: Platinum (one name) still, never repeated;
+   Gold/Silver/Bronze repeat their own names in order and keep rotating. */
+(function () {
+  "use strict";
+  try {
+    var AID = "7762056";
+    var DONORS = {
+      platinum: ["Ari & Leah Weinstock"],
+      gold:     ["Akiva Silberstein", "Eitan Hirsch", "Dalia Rubinfeld", "Talia Rosenberg"],
+      silver:   ["Menachem & Mushky Goldberg", "David & Rena Kaplowitz", "Pamela & Stephen Giguere", "Ilana Sternberg"],
+      bronze:   ["Lola Combs", "Kim Tremblay", "Yisroel Lerman", "Shmuel Tewel"]
+    };
+    var LEVELS = [["platinum", "Platinum", "P"], ["gold", "Gold", "G"], ["silver", "Silver", "S"], ["bronze", "Bronze", "B"]];
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function ini(n) { var ws = n.replace(/\./g, "").split(/\s+/).filter(function (w) { return w && w !== "&"; }); return (ws[0].charAt(0) + (ws.length > 1 ? ws[ws.length - 1].charAt(0) : "")).toUpperCase(); }
+    function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+    function lanes(host) {
+      LEVELS.forEach(function (L, idx) {
+        var key = L[0], names = (DONORS[key] || []).filter(function (n, i, a) { return n && a.indexOf(n) === i; });
+        if (!names.length) return;
+        var lane = el("div", "jcc-lane jcc-" + key);
+        lane.appendChild(el("div", "jcc-lvl", '<span class="jcc-medal" aria-hidden="true">' + L[2] + '</span><span class="jcc-lname">' + L[1] + '</span>'));
+        var track = el("div", "jcc-track"), rail = el("div", "jcc-rail" + (idx % 2 === 0 ? " jcc-rev" : ""));
+        function chips(dup) { return names.map(function (n) { return '<span class="jcc-chip' + (dup ? ' jcc-dup' : '') + '"' + (dup ? ' aria-hidden="true"' : '') + '><span class="jcc-av">' + esc(ini(n)) + '</span>' + esc(n) + '</span>'; }).join(""); }
+        track.appendChild(rail); lane.appendChild(track); host.appendChild(lane);
+        function maxChip() { var m = 0; [].forEach.call(rail.querySelectorAll(".jcc-chip"), function (c) { m = Math.max(m, c.getBoundingClientRect().width); }); return m; }
+        function layout() {
+          rail.classList.remove("jcc-still"); track.classList.remove("jcc-still"); rail.style.removeProperty("--dur");
+          rail.innerHTML = chips(false);
+          var view = track.clientWidth;
+          if (names.length < 2 || view <= 0) { rail.classList.add("jcc-still"); track.classList.add("jcc-still"); return; }
+          var set = chips(true), g = 0;
+          while (rail.scrollWidth < view + maxChip() + 24 && g < 20) { rail.insertAdjacentHTML("beforeend", set); g++; }
+          var half = rail.innerHTML;
+          rail.innerHTML = half + half.replace(/class="jcc-chip"/g, 'aria-hidden="true" class="jcc-chip jcc-dup"');
+          rail.style.setProperty("--dur", Math.max(30, Math.round(rail.scrollWidth / 2 / 28)) + "s");
+        }
+        layout();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+        var rt, lw = window.innerWidth; window.addEventListener("resize", function () { if (window.innerWidth === lw) return; lw = window.innerWidth; clearTimeout(rt); rt = setTimeout(layout, 150); });
+      });
+    }
+
+    function move() {
+      var st = document.getElementById("jcc-stage");
+      if (!st || document.getElementById("jcc-thanks")) return !!st;
+      var foot = document.getElementById("footer");
+      if (!foot || !foot.parentNode) return false;
+      /* header: drop the name rows and the "Join them" line */
+      var topLanes = st.querySelector(".jcc-lanes"); if (topLanes) topLanes.parentNode.removeChild(topLanes);
+      [].forEach.call(st.querySelectorAll(".jcc-join"), function (j) { j.parentNode.removeChild(j); });
+      st.classList.add("jcc-stage-short");
+      /* bottom band */
+      var band = el("div", "jcc-stage jcc-thanks");
+      band.id = "jcc-thanks";
+      band.innerHTML = '<div class="jcc-in"><div class="jcc-eyebrow">Chai Club &middot; Monthly Donors</div>' +
+        '<h2 class="jcc-thanks-title">Thank you to our <em>monthly partners</em></h2>' +
+        '<div class="jcc-lanes" aria-label="Our monthly partners"></div></div>';
+      foot.parentNode.insertBefore(band, foot);
+      lanes(band.querySelector(".jcc-lanes"));
+      return true;
+    }
+    function start() {
+      var n = 0;
+      (function wait() { if (move() || ++n > 60) return; setTimeout(wait, 150); })();
+    }
+    if (location.pathname.indexOf("/aid/" + AID + "/") > -1 || document.querySelector('form[name="form_' + AID + '"]')) {
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+    }
+  } catch (e) {}
+})();
+
+/* ===== v6.3b Chai Club form: "Other amount" number box clickable directly (aid 7762056) =====
+   Berel, Dec 16 2026 2:40 PM: clicking straight into the small Other amount number box did nothing, because ChabadOne keeps that
+   input disabled until the Other option is picked, and a disabled input swallows the click. Fix: while disabled, the input ignores
+   pointer events, so the click/tap lands on the Other amount row, whose existing handler selects Other, enables the input and
+   focuses it. Once enabled, the input behaves normally. Display/interaction only; the real input and radio are unchanged. */
+(function () {
+  "use strict";
+  try {
+    var css = document.createElement("style");
+    css.id = "jcc-other-direct";
+    css.textContent = "html.jsc-cc .jcc-inp input.form-radio-other-input:disabled{pointer-events:none!important}" +
+      "html.jsc-cc .jcc-inp input.form-radio-other-input,html.jsc-cc .jcc-inp input.form-radio-other-input:disabled{cursor:text!important;opacity:1!important;-webkit-text-fill-color:var(--ji)}" +
+      "html.jsc-cc .jcc-other .jcc-inp,html.jsc-cc .jcc-other .jcc-inp>span{cursor:text}";
+    (document.head || document.documentElement).appendChild(css);
+  } catch (e) {}
+})();
+
+/* ===== v6.3c Chai Club form: Berel 2:42-2:45 PM cleanups (aid 7762056) =====
+   - "All amounts are per month" hint removed.
+   - Platinum shine sweep applied to Bronze, Silver and Gold cards too (CSS v63.css).
+   - Monthly note text (#id_20) hidden.
+   - Confirm Email hidden; its value is kept equal to the E-mail so ChabadOne's match check passes.
+   - Phone: the two boxes (Area Code + Phone Number) shown as one box; the typed number is split back into the two real inputs.
+   - "In Honor/memory of" box made shorter.
+   The recurring checkbox (#id_21) is left as is: ChabadOne has no 6/12-month limit on the form (see report). */
+(function () {
+  "use strict";
+  try {
+    var AID = "7762056";
+    if (!(location.pathname.indexOf("/aid/" + AID + "/") > -1 || document.querySelector('form[name="form_' + AID + '"]'))) return;
+    function fire(elm, type) { var ev; try { ev = new Event(type, { bubbles: true }); } catch (e) { ev = document.createEvent("HTMLEvents"); ev.initEvent(type, true, false); } elm.dispatchEvent(ev); }
+    function setVal(elm, v) { if (!elm || elm.value === v) return; elm.value = v; fire(elm, "input"); fire(elm, "change"); if (window.jQuery) { try { jQuery(elm).trigger("change"); } catch (e) {} } }
+
+    function email() {
+      var e = document.getElementById("input_4"), c = document.getElementById("input_4_confirm");
+      if (!e || !c || c.getAttribute("data-jcc-sync")) return;
+      c.setAttribute("data-jcc-sync", "1");
+      var li = c.closest("li.form-line"); if (li) li.classList.add("jcc-email-one");
+      c.setAttribute("tabindex", "-1"); c.setAttribute("aria-hidden", "true");
+      var sync = function () { setVal(c, e.value); };
+      ["input", "change", "blur", "keyup", "paste"].forEach(function (t) { e.addEventListener(t, function () { setTimeout(sync, 0); }); });
+      var f = e.form; if (f) f.addEventListener("submit", sync, true);
+      sync();
+    }
+
+    function phone() {
+      var a = document.getElementById("input_6_area"), n = document.getElementById("input_6_phone");
+      if (!a || !n || document.getElementById("jcc_phone_one")) return;
+      var one = document.createElement("input");
+      one.type = "tel"; one.id = "jcc_phone_one"; one.className = "form-textbox jcc-phone-one"; one.autocomplete = "tel";
+      one.setAttribute("aria-label", "Phone Number"); one.placeholder = "Phone number";
+      var wrap = a.closest(".dir_ltr") || a.parentNode.parentNode;
+      wrap.parentNode.insertBefore(one, wrap);
+      wrap.classList.add("jcc-phone-split");
+      var lab = document.querySelector('#label_6 label'); if (lab) lab.setAttribute("for", "jcc_phone_one");
+      function split() {
+        var raw = one.value.trim(), d = raw.replace(/\D/g, "");
+        if (d.length === 11 && d.charAt(0) === "1") d = d.slice(1);
+        if (d.length >= 10) { setVal(a, d.slice(0, 3)); setVal(n, d.slice(3)); }
+        else if (d.length > 0 && raw.charAt(0) === "+") { setVal(a, d.slice(0, 3)); setVal(n, d.slice(3)); }
+        else { setVal(a, ""); setVal(n, d); } /* too short: let ChabadOne's required check on Area Code ask for the full number */
+      }
+      function join() { var v = (a.value || "") + (n.value || ""); if (one.value.replace(/\D/g, "") !== v) one.value = v; }
+      ["input", "change", "blur"].forEach(function (t) { one.addEventListener(t, split); });
+      var f = one.form || a.form; if (f) f.addEventListener("submit", split, true);
+      /* if ChabadOne flags the hidden parts, show it on the single box */
+      if (window.MutationObserver) new MutationObserver(function () {
+        var bad = /form-validation-error|errored/.test(a.className + " " + n.className) || !!wrap.parentNode.querySelector(".form-error-message, .form-validation-error");
+        one.classList.toggle("jcc-invalid", bad && !(a.value && n.value));
+      }).observe(wrap.parentNode, { attributes: true, childList: true, subtree: true });
+      join();
+    }
+
+    function tidy() {
+      [].forEach.call(document.querySelectorAll(".jcc-step .jcc-hint"), function (h) { if (/per month/i.test(h.textContent)) h.parentNode.removeChild(h); });
+      var note = document.getElementById("id_20"); if (note) note.classList.add("jcc-hide");
+      var hon = document.getElementById("input_13"); if (hon) { hon.rows = 2; hon.classList.add("jcc-honor-short"); }
+      email(); phone();
+      return !!document.getElementById("jcc-stage");
+    }
+    var k = 0; (function wait() { tidy(); if (++k < 60) setTimeout(wait, 200); })();
+  } catch (e) {}
+})();
