@@ -1,8 +1,8 @@
 /* jsc-site v5.9.0: post-Chanukah homepage. Featured card = Schnur Family Hebrew School of the Arts (no expiry); upcoming = BLT, Next Genesis, Pizza & Kabbalah, JWC Perfume Making, Teen Shabbaton (each auto-hides after its date). */
 (function () {
   try {
-    var VIDEO = "https://www.jewishseacoast.com/media/av/1398/rOfx13987057.mp4";
-    var POSTER = "https://www.jewishseacoast.com/media/images/1398/MRxq13987059.jpg";
+    var VIDEO = "https://cdn.jsdelivr.net/gh/rabbi-spec/jsc-site@fa790f3feb7a0099bee3c7c353f712ebb1861bf0/hero/hero_v4.mp4";
+    var POSTER = "https://cdn.jsdelivr.net/gh/rabbi-spec/jsc-site@fa790f3feb7a0099bee3c7c353f712ebb1861bf0/hero/hero_v4_poster.jpg";
     var EVENTS = window.SJCC_EVENTS_URL || "/templates/events.asp";
     var EVENTS_SOURCE = "/templates/articlecco_cdo/aid/5689970/jewish/Events.htm";
     var EVENTS_FALLBACK = window.SJCC_EVENTS_FALLBACK || "/templates/articlecco_cdo/aid/7418209/jewish/Upcoming-Events.htm";
