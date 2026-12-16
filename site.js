@@ -1634,7 +1634,7 @@ window.SJCC_CONFIG = {
     };
     var EMPTY = { platinum: "Be the first <b>Platinum</b> partner &mdash; your name could be here" };
     var LEVELS = [["platinum", "Platinum", "P"], ["gold", "Gold", "G"], ["silver", "Silver", "S"], ["bronze", "Bronze", "B"]];
-    var JOIN_URL = "/4970020";
+    var JOIN_URL = "/chaiclub";
 
     function isHome() {
       var b = document.body;
@@ -1725,6 +1725,64 @@ window.SJCC_CONFIG = {
         if (document.querySelector(".v54-candle") || ++n > 60) { place(); return; }
         setTimeout(wait, 150);
       })();
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+    else start();
+  } catch (e) {}
+})();
+
+/* ===== v6.1 Chai Club form (aid 7762056, short link /chaiclub) =====
+   1) The form builder's "Payment Recurrence" field is an optional checkbox (value "Monthly").
+      Chai Club is monthly-only, so on this form it is pre-checked and locked (still submitted, never disabled).
+      Amount choices get a small "/mo · Level" tag (display only; values unchanged).
+   2) Menu links to the old Chai Club form (aid 4249917) go to /chaiclub (the new form). The old form page itself is unchanged. */
+(function () {
+  "use strict";
+  try {
+    var NEW_AID = "7762056", OLD_AID = "4249917";
+    function onNewForm() {
+      return location.pathname.indexOf("/aid/" + NEW_AID + "/") > -1 ||
+        !!document.querySelector('meta[name="scope-aid"][content="' + NEW_AID + '"]');
+    }
+    function lockMonthly() {
+      var boxes = document.querySelectorAll('input[type="checkbox"][name*="paymentrecurrence"]');
+      [].forEach.call(boxes, function (cb) {
+        cb.checked = true;
+        if (cb.getAttribute("data-jsc-locked")) return;
+        cb.setAttribute("data-jsc-locked", "1");
+        cb.setAttribute("aria-readonly", "true");
+        cb.addEventListener("click", function (e) { e.preventDefault(); cb.checked = true; });
+        cb.addEventListener("change", function () { cb.checked = true; });
+        var item = cb.closest ? cb.closest(".form-checkbox-item") : null;
+        if (item) item.style.cursor = "default";
+        var lab = document.querySelector('label[for="' + cb.id + '"]');
+        if (lab) lab.textContent = "This is a monthly recurring gift (charged each month until you cancel).";
+        var f = cb.form;
+        if (f) f.addEventListener("submit", function () { cb.checked = true; }, true);
+      });
+      return boxes.length > 0;
+    }
+    var LVL = { "18": "Bronze", "36": "Bronze", "54": "Bronze", "72": "Bronze", "108": "Silver", "144": "Silver", "180": "Silver",
+      "360": "Gold", "540": "Gold", "1008": "Gold", "1800": "Platinum", "3600": "Platinum" };
+    function levelTags() {
+      [].forEach.call(document.querySelectorAll('input[type="radio"][name$="monthlyContribution"]'), function (r) {
+        var lv = LVL[r.value], lab = document.querySelector('label[for="' + r.id + '"]');
+        if (!lv || !lab || lab.querySelector(".jsc-lvl")) return;
+        var s = document.createElement("span"); s.className = "jsc-lvl";
+        s.style.cssText = "margin-left:6px;font-size:.85em;opacity:.75";
+        s.textContent = "/mo · " + lv;
+        lab.appendChild(s);
+      });
+    }
+    function relink() {
+      var links = document.querySelectorAll('a[data-aid="' + OLD_AID + '"], a[href*="/aid/' + OLD_AID + '/"]');
+      [].forEach.call(links, function (a) { a.setAttribute("href", "/chaiclub"); });
+    }
+    function start() {
+      relink();
+      if (!onNewForm()) return;
+      var n = 0;
+      (function wait() { lockMonthly(); levelTags(); if (++n < 40) setTimeout(wait, 250); })();
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
     else start();
