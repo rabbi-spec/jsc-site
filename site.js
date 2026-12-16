@@ -1788,3 +1788,197 @@ window.SJCC_CONFIG = {
     else start();
   } catch (e) {}
 })();
+
+/* ===== v6.2 Chai Club form design (aid 7762056, /chaiclub) =====
+   Berel, Dec 16 2026: make the real form look like the design he liked (mockup v7).
+   Display only: the real ChabadOne inputs stay in the form and are what submits. Amount cards click the real radios.
+   The form's own text block (title, paragraph, "Our Chai Club partners" list) is hidden and replaced by the green header with moving rows,
+   so the title shows once. Rows: Berel Dec 16 1:12 PM: a level with 2+ names repeats its own names in order to fill the row and keeps rotating;
+   a level with one name (Platinum) never repeats and stays still. */
+(function () {
+  "use strict";
+  try {
+    var AID = "7762056";
+    var DONORS = {
+      platinum: ["Ari & Leah Weinstock"],
+      gold:     ["Akiva Silberstein", "Eitan Hirsch", "Dalia Rubinfeld"],
+      silver:   ["Menachem & Mushky Goldberg", "David & Rena Kaplowitz", "Pamela & Stephen Giguere", "Ilana Sternberg"],
+      bronze:   ["Lola Combs", "Kim Tremblay", "Yisroel Lerman", "Shmuel Tewel"]
+    };
+    var LEVELS = [["platinum", "Platinum", "P"], ["gold", "Gold", "G"], ["silver", "Silver", "S"], ["bronze", "Bronze", "B"]];
+    var TIERS = [
+      ["bronze", "Bronze", "B", "$18 &ndash; $72 / month", ["18", "36", "54", "72"]],
+      ["silver", "Silver", "S", "$108 &ndash; $180 / month", ["108", "144", "180"]],
+      ["gold", "Gold", "G", "$360 &ndash; $1,008 / month", ["360", "540", "1008"]],
+      ["platinum", "Platinum", "P", "$1,800+ / month", ["1800", "3600"]]
+    ];
+    function lvlOf(v) { v = String(v); for (var i = 0; i < TIERS.length; i++) if (TIERS[i][4].indexOf(v) > -1) return TIERS[i]; var n = parseFloat(v); if (!(n > 0)) return null; return n >= 1800 ? TIERS[3] : n >= 360 ? TIERS[2] : n >= 108 ? TIERS[1] : TIERS[0]; }
+    function money(v) { var n = Math.round(parseFloat(v) * 100) / 100; if (!(n > 0)) return ""; return "$" + n.toLocaleString("en-US", { maximumFractionDigits: 2 }); }
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function ini(n) { var ws = n.replace(/\./g, "").split(/\s+/).filter(function (w) { return w && w !== "&"; }); return (ws[0].charAt(0) + (ws.length > 1 ? ws[ws.length - 1].charAt(0) : "")).toUpperCase(); }
+    function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+    function getForm() { return document.querySelector('form#\\3' + AID.charAt(0) + ' ' + AID.slice(1) + ', form[name="form_' + AID + '"]'); }
+
+    function hero() {
+      var h = el("div", "jcc-stage");
+      h.id = "jcc-stage";
+      h.innerHTML = '<div class="jcc-in"><div class="jcc-hero">' +
+        '<div class="jcc-eyebrow">Chai Club &middot; Monthly Donors</div>' +
+        '<h1>Become a <em>Chai Club</em> Partner</h1>' +
+        '<p>Give monthly. Strengthen Jewish life on the Seacoast every day. Steady support helps us plan ahead for programs, holiday celebrations, and care for our community all year long.</p>' +
+        '<div class="jcc-pills"><span><i></i>Monthly gift</span><span><i></i>Platinum &middot; Gold &middot; Silver &middot; Bronze</span><span><i></i>Change or cancel anytime</span></div>' +
+        '</div><div class="jcc-lanes" aria-label="Our monthly partners"></div>' +
+        '<p class="jcc-join">Join them &mdash; your name could be moving here too.</p></div>';
+      return h;
+    }
+
+    function lanes(host) {
+      LEVELS.forEach(function (L, idx) {
+        var key = L[0], names = (DONORS[key] || []).filter(function (n, i, a) { return n && a.indexOf(n) === i; });
+        if (!names.length) return;
+        var lane = el("div", "jcc-lane jcc-" + key);
+        lane.appendChild(el("div", "jcc-lvl", '<span class="jcc-medal" aria-hidden="true">' + L[2] + '</span><span class="jcc-lname">' + L[1] + '</span>'));
+        var track = el("div", "jcc-track"), rail = el("div", "jcc-rail" + (idx % 2 === 0 ? " jcc-rev" : ""));
+        function chips(dup) { return names.map(function (n) { return '<span class="jcc-chip' + (dup ? ' jcc-dup' : '') + '"' + (dup ? ' aria-hidden="true"' : '') + '><span class="jcc-av">' + esc(ini(n)) + '</span>' + esc(n) + '</span>'; }).join(""); }
+        track.appendChild(rail); lane.appendChild(track); host.appendChild(lane);
+        function maxChip() { var m = 0; [].forEach.call(rail.querySelectorAll(".jcc-chip"), function (c) { m = Math.max(m, c.getBoundingClientRect().width); }); return m; }
+        function layout() {
+          rail.classList.remove("jcc-still"); track.classList.remove("jcc-still"); rail.style.removeProperty("--dur");
+          rail.innerHTML = chips(false);
+          var view = track.clientWidth;
+          if (names.length < 2 || view <= 0) { rail.classList.add("jcc-still"); track.classList.add("jcc-still"); return; }
+          var set = chips(true), g = 0;
+          while (rail.scrollWidth < view + maxChip() + 24 && g < 20) { rail.insertAdjacentHTML("beforeend", set); g++; }
+          var half = rail.innerHTML;
+          rail.innerHTML = half + half.replace(/class="jcc-chip"/g, 'aria-hidden="true" class="jcc-chip jcc-dup"');
+          rail.style.setProperty("--dur", Math.max(30, Math.round(rail.scrollWidth / 2 / 28)) + "s");
+        }
+        layout();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+        var rt, lw = window.innerWidth; window.addEventListener("resize", function () { if (window.innerWidth === lw) return; lw = window.innerWidth; clearTimeout(rt); rt = setTimeout(layout, 150); });
+      });
+    }
+
+    function step(n, title, hint) {
+      var li = el("li", "form-line jcc-step-li");
+      li.innerHTML = '<div class="jcc-step"><span class="jcc-n">' + n + '</span><h2>' + title + '</h2>' + (hint ? '<span class="jcc-hint">' + hint + '</span>' : '') + '</div>';
+      return li;
+    }
+
+    function amounts(form) {
+      var li = form.querySelector("#id_8"); if (!li || li.querySelector(".jcc-levels")) return;
+      var radios = [].slice.call(li.querySelectorAll('input[type="radio"][name="q8_monthlyContribution"]'));
+      var byVal = {}; radios.forEach(function (r) { if (r.value) byVal[r.value] = r; });
+      var other = li.querySelector("#other_8"), otherIn = li.querySelector("#input_8");
+      var box = el("div", "jcc-levels");
+      TIERS.forEach(function (T) {
+        var card = el("div", "jcc-level jcc-t-" + T[0]);
+        card.innerHTML = (T[0] === "platinum" ? '<span class="jcc-toptag">Top tier</span>' : '') +
+          '<div class="jcc-lab"><span class="jcc-medal">' + T[2] + '</span><span><span class="jcc-tname">' + T[1] + '</span><span class="jcc-tsub">' + T[3] + '</span></span></div>';
+        var amts = el("div", "jcc-amts");
+        T[4].forEach(function (v) {
+          var r = byVal[v]; if (!r) return;
+          var b = el("button", "jcc-amt", money(v) + '<span class="jcc-per">/mo</span>');
+          b.type = "button"; b.setAttribute("data-v", v); b.setAttribute("aria-pressed", "false");
+          b.addEventListener("click", function () { r.click(); if (!r.checked) { r.checked = true; } try { r.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {} sync(); });
+          amts.appendChild(b);
+        });
+        card.appendChild(amts); box.appendChild(card);
+      });
+      var wrap = li.querySelector(".form-multiple-column") || li.querySelector("#cid_8");
+      wrap.parentNode.insertBefore(box, wrap);
+      li.classList.add("jcc-amount-li");
+      if (other) {
+        var item = other.closest(".form-radio-item"); if (item) item.classList.add("jcc-other-item");
+        var row = el("div", "jcc-other", '<div class="jcc-ol">Other amount<small>Any monthly amount</small></div>');
+        var inp = el("div", "jcc-inp", '<span>$</span>');
+        if (item) { row.appendChild(inp); inp.appendChild(item); }
+        box.parentNode.insertBefore(row, box.nextSibling);
+        row.addEventListener("click", function (e) { if (e.target === otherIn && !otherIn.disabled) return; if (!other.checked) other.click(); if (!other.checked) other.checked = true; otherIn.disabled = false; setTimeout(function () { otherIn.focus(); }, 0); sync(); });
+        if (otherIn) ["input", "change", "keyup"].forEach(function (t) { otherIn.addEventListener(t, sync); });
+      }
+      radios.forEach(function (r) { r.addEventListener("change", sync); });
+      function sync() {
+        var cur = radios.filter(function (r) { return r.checked; })[0];
+        [].forEach.call(box.querySelectorAll(".jcc-amt"), function (b) { var on = !!cur && cur.value === b.getAttribute("data-v"); b.classList.toggle("jcc-sel", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+        var rowEl = li.querySelector(".jcc-other"); if (rowEl) rowEl.classList.toggle("jcc-sel", !!cur && cur === other);
+        var v = cur ? (cur === other ? (otherIn ? otherIn.value : "") : cur.value) : "";
+        var s = document.getElementById("jcc-summary"); if (!s) return;
+        var T = lvlOf(v), m = money(v);
+        s.querySelector(".jcc-v").innerHTML = m ? m + '<small>/ month</small>' : '<small>Choose an amount</small>';
+        var c = s.querySelector(".jcc-lvlchip"); c.className = "jcc-lvlchip" + (T ? " jcc-t-" + T[0] : ""); c.innerHTML = T ? '<i></i>' + T[1] : "";
+      }
+      window.jccSync = sync;
+    }
+
+    function payment(form) {
+      var li = form.querySelector("#id_7"); if (!li) return;
+      li.classList.add("jcc-pay-li");
+      [].forEach.call(li.querySelectorAll(".form-payment-methods .form-radio-item"), function (it) {
+        var r = it.querySelector("input"); it.classList.add("jcc-opt");
+        if (r && r.value === "creditCard" && !it.querySelector(".jcc-ic")) it.insertAdjacentHTML("beforeend", '<span class="jcc-ic"><b>VISA</b><b>MC</b><b>AMEX</b><b>DISC</b></span>');
+        if (r) r.addEventListener("change", markPay);
+        it.addEventListener("click", function (e) { if (r && e.target !== r && e.target.tagName !== "LABEL") r.click(); setTimeout(markPay, 0); });
+      });
+      function markPay() { [].forEach.call(li.querySelectorAll(".jcc-opt"), function (it) { var r = it.querySelector("input"); it.classList.toggle("jcc-on", !!(r && r.checked)); }); }
+      markPay(); setInterval(markPay, 800);
+    }
+
+    function build() {
+      var form = getForm(); if (!form) return false;
+      if (document.getElementById("jcc-stage")) return true;
+      var d = document.documentElement; d.classList.add("jsc-cc");
+      /* green header goes above the page content, full width */
+      var anchor = document.querySelector(".body_wrapper.no-hero-image") || document.querySelector("#co_content_container.local_content") || form.closest("article");
+      var st = hero();
+      anchor.parentNode.insertBefore(st, anchor);
+      lanes(st.querySelector(".jcc-lanes"));
+      /* pull the green header up under the site's fixed header (the hidden page title leaves an empty gap) */
+      function snug() {
+        st.style.marginTop = "0px";
+        var hb = 0, all = document.querySelectorAll("body *"), vw = window.innerWidth;
+        for (var i = 0; i < all.length; i++) { var cs = getComputedStyle(all[i]); if (cs.position !== "fixed" && cs.position !== "sticky") continue; var r = all[i].getBoundingClientRect(); if (r.top <= 1 && r.width > vw * 0.8 && r.height < 260 && r.bottom > hb) hb = r.bottom; }
+        var top = st.getBoundingClientRect().top + (window.scrollY || 0) - (window.scrollY ? 0 : 0);
+        var gap = st.getBoundingClientRect().top - hb;
+        if (!window.scrollY && gap > 0 && gap < 400) st.style.marginTop = (-gap) + "px";
+        /* white card overlaps the bottom of the green header, like the design */
+        var cd = document.querySelector(".jcc-card");
+        if (cd) { cd.style.setProperty("margin-top", "0px", "important"); var want = st.getBoundingClientRect().bottom - (vw <= 760 ? 52 : 66); var d = cd.getBoundingClientRect().top - want; if (d > 0 && d < 600) cd.style.setProperty("margin-top", (-d) + "px", "important"); }
+      }
+      form.classList.add("jcc-form");
+      var cont0 = form.closest("#formContainer") || form.parentNode; cont0.classList.add("jcc-card");
+      snug(); setTimeout(snug, 600); setTimeout(snug, 2000);
+      var sw = window.innerWidth; window.addEventListener("resize", function () { if (window.innerWidth !== sw) { sw = window.innerWidth; if (!window.scrollY) snug(); } });
+      form.classList.add("jcc-form");
+      var cont = form.closest("#formContainer") || form.parentNode; cont.classList.add("jcc-card");
+      /* hide the form's own intro text (duplicate title + "Our Chai Club partners" list) */
+      var intro = form.querySelector("#id_12"); if (intro) intro.classList.add("jcc-hide");
+      var ul = form.querySelector("ul.form-section");
+      var a = form.querySelector("#id_8"), dt = form.querySelector("#id_3"), pay = form.querySelector("#id_7"), sub = form.querySelector("#id_2");
+      if (ul && a) ul.insertBefore(step(1, "Choose your monthly gift", "All amounts are per month"), a);
+      if (ul && dt) ul.insertBefore(step(2, "Your details"), dt);
+      if (ul && pay) ul.insertBefore(step(3, "Payment", "Secure payment"), pay);
+      var mn = form.querySelector("#id_20"), mc = form.querySelector("#id_21");
+      if (mn) mn.classList.add("jcc-monthly"); if (mc) mc.classList.add("jcc-monthly-cb");
+      [["#id_3", "jcc-f-name"], ["#id_4", "jcc-f-email"], ["#id_15", "jcc-f-optin"], ["#id_13", "jcc-f-honor"], ["#id_10", "jcc-f-addr"], ["#id_6", "jcc-f-phone"]].forEach(function (p) { var e = form.querySelector(p[0]); if (e) e.classList.add("jcc-field", p[1]); });
+      amounts(form); payment(form);
+      if (ul && sub && !document.getElementById("jcc-summary")) {
+        var s = el("li", "form-line jcc-sum-li", '<div id="jcc-summary" class="jcc-summary"><div><div class="jcc-k">Your monthly gift</div><div class="jcc-v"></div></div><span class="jcc-lvlchip"></span></div>');
+        ul.insertBefore(s, sub);
+        sub.classList.add("jcc-submit-li");
+        var btn = sub.querySelector("button"); if (btn) btn.innerHTML = 'Join the Chai Club <span aria-hidden="true">&rarr;</span>';
+        sub.insertAdjacentHTML("beforeend", '<p class="jcc-fine">Charged monthly until you cancel. Questions? Call <a href="tel:6035844111">603-584-4111</a> or email <a href="mailto:office@jewishseacoast.com">office@jewishseacoast.com</a>.</p>');
+      }
+      if (window.jccSync) window.jccSync();
+      return true;
+    }
+    function start() {
+      var n = 0;
+      (function wait() { if (build() || ++n > 40) return; setTimeout(wait, 150); })();
+    }
+    if (location.pathname.indexOf("/aid/" + AID + "/") > -1 || document.querySelector('form[name="form_' + AID + '"]')) {
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+    }
+  } catch (e) {}
+})();
