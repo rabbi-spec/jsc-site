@@ -1616,3 +1616,117 @@ window.SJCC_CONFIG = {
   /* header menu / late-rendered header: one more pass */
   setTimeout(function () { try { fixTagline(); fillYjp(); } catch (e) {} }, 800);
 })();
+
+
+/* ===== v6.0 Chai Club monthly donors section (home page only, between Candle Lighting Times and the footer) =====
+   Rule (Berel, Dec 16 2026): never repeat a name to fill a row. A row slides only when its names, shown once each,
+   are wide enough that the looping copy never shows the same name twice on screen; otherwise each name is shown once, still, centered.
+   PLACEHOLDER names (not real donors; remove or replace as real donors join): Platinum Ari & Leah Weinstock;
+   Gold Eitan Hirsch, Dalia Rubinfeld; Silver David & Rena Kaplowitz, Ilana Sternberg. */
+(function () {
+  "use strict";
+  try {
+    var DONORS = {
+      platinum: ["Ari & Leah Weinstock"],
+      gold:     ["Akiva Silberstein", "Eitan Hirsch", "Dalia Rubinfeld"],
+      silver:   ["Menachem & Mushky Goldberg", "David & Rena Kaplowitz", "Pamela & Stephen Giguere", "Ilana Sternberg"],
+      bronze:   ["Lola Combs", "Kim Tremblay", "Yisroel Lerman", "Shmuel Tewel"]
+    };
+    var EMPTY = { platinum: "Be the first <b>Platinum</b> partner &mdash; your name could be here" };
+    var LEVELS = [["platinum", "Platinum", "P"], ["gold", "Gold", "G"], ["silver", "Silver", "S"], ["bronze", "Bronze", "B"]];
+    var JOIN_URL = "/4970020";
+
+    function isHome() {
+      var b = document.body;
+      return !!b && (b.classList.contains("home") || b.classList.contains("section_root") || b.classList.contains("homepage"));
+    }
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function ini(n) {
+      var ws = n.replace(/\./g, "").split(/\s+/).filter(function (w) { return w && w !== "&"; });
+      return (ws[0].charAt(0) + (ws.length > 1 ? ws[ws.length - 1].charAt(0) : "")).toUpperCase();
+    }
+
+    function build() {
+      var wrap = document.createElement("div");
+      wrap.className = "jsc-mdc";
+      wrap.id = "chai-club";
+      wrap.innerHTML =
+        '<div class="mdc-spacer" aria-hidden="true"></div>' +
+        '<section class="mdc" aria-labelledby="mdc-title"><div class="mdc-inner">' +
+          '<div class="mdc-badge-wrap"><div class="mdc-badge"><div class="mdc-num">18</div>' +
+          '<h2 id="mdc-title">Chai Club</h2><div class="mdc-sub">Monthly Donors</div></div></div>' +
+          '<div class="mdc-lead"><h3>Thank you to our monthly partners</h3>' +
+          '<p>Give monthly. Strengthen Jewish life on the Seacoast every day. Steady support helps us plan ahead for programs, holiday celebrations, and care for our community all year long.</p></div>' +
+          '<div class="mdc-lanes"></div>' +
+          '<div class="mdc-cta"><p class="mdc-q">Ready to join them?</p>' +
+          '<a class="mdc-btn" href="' + JOIN_URL + '">Become a monthly donor ' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' +
+          '<p class="mdc-fine">A monthly gift of any size makes a lasting difference.</p></div>' +
+        '</div></section>';
+      return wrap;
+    }
+
+    function lanes(host) {
+      LEVELS.forEach(function (L, idx) {
+        var key = L[0], names = (DONORS[key] || []).filter(function (n, i, a) { return n && a.indexOf(n) === i; }); /* no duplicates, ever */
+        var lane = document.createElement("div"); lane.className = "mdc-lane mdc-" + key;
+        var lvl = document.createElement("div"); lvl.className = "mdc-lvl";
+        lvl.innerHTML = '<span class="mdc-medal" aria-hidden="true">' + L[2] + '</span><span class="mdc-name">' + L[1] + '</span>';
+        lane.appendChild(lvl);
+        if (!names.length) {
+          var em = document.createElement("div"); em.className = "mdc-empty";
+          em.innerHTML = '<span>' + (EMPTY[key] || "Your name could be here") + '</span>';
+          lane.appendChild(em); host.appendChild(lane); return;
+        }
+        var track = document.createElement("div"); track.className = "mdc-track";
+        var rail = document.createElement("div"); rail.className = "mdc-rail" + (idx % 2 === 0 ? " mdc-rev" : "");
+        function chips(dup) {
+          return names.map(function (n) {
+            return '<span class="mdc-chip' + (dup ? ' mdc-dup' : '') + '"' + (dup ? ' aria-hidden="true"' : '') + '><span class="mdc-av">' + esc(ini(n)) + '</span>' + esc(n) + '</span>';
+          }).join("");
+        }
+        track.appendChild(rail); lane.appendChild(track); host.appendChild(lane);
+        function maxChip() { var m = 0; [].forEach.call(rail.querySelectorAll(".mdc-chip"), function (c) { m = Math.max(m, c.getBoundingClientRect().width); }); return m; }
+        function layout() {
+          rail.classList.remove("mdc-still"); track.classList.remove("mdc-still");
+          rail.style.removeProperty("--dur");
+          rail.innerHTML = chips(false);
+          var one = rail.scrollWidth, view = track.clientWidth;
+          if (view > 0 && one >= view + maxChip() + 24) {
+            rail.innerHTML = chips(false) + chips(true); /* one copy only, so the loop has no gap */
+            rail.style.setProperty("--dur", Math.max(30, Math.round(rail.scrollWidth / 2 / 28)) + "s");
+          } else {
+            rail.classList.add("mdc-still"); track.classList.add("mdc-still");
+          }
+        }
+        layout();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+        var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(layout, 150); });
+      });
+    }
+
+    function place() {
+      if (document.getElementById("chai-club")) return true;
+      var candle = document.querySelector(".v54-candle");
+      var footer = document.getElementById("footer");
+      if (!candle && !footer) return false;
+      var w = build();
+      if (candle && candle.parentNode) candle.parentNode.insertBefore(w, candle.nextSibling);
+      else footer.parentNode.insertBefore(w, footer);
+      lanes(w.querySelector(".mdc-lanes"));
+      return true;
+    }
+
+    function start() {
+      if (!isHome()) return;
+      var n = 0;
+      (function wait() {
+        /* prefer the Candle Lighting Times button (built by the v5.4 layer); fall back to just above the footer after ~9s */
+        if (document.querySelector(".v54-candle") || ++n > 60) { place(); return; }
+        setTimeout(wait, 150);
+      })();
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+    else start();
+  } catch (e) {}
+})();

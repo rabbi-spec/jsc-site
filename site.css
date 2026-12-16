@@ -1720,3 +1720,115 @@ a.v51-sticker.v51-sticker-link:nth-child(5) { color: #7A5116 !important; }
 }
 
 /* jsc-site v5.9.0: no CSS changes (version marker only) */
+
+/* ===== v6.0 Chai Club monthly donors section (home page, between Candle Lighting Times and the footer) ===== */
+.jsc-mdc{--teal:#107878;--teal-dark:#0C5E5A;--teal-soft:#E6F3F2;--ink:#123936;--gold:#C4893A;--gold-dark:#A6712C;--bg:#F6F4EF;--line:#E4E0D8;--muted:#5C6B6A;--serif:"DM Serif Display",Georgia,"Times New Roman",serif;--sans:"DM Sans","Helvetica Neue",Helvetica,Arial,sans-serif;font-family:var(--sans);clear:both}
+.jsc-mdc *{box-sizing:border-box}
+/* ===== Monthly donor club section ===== */
+.mdc{position:relative;overflow:visible;background:radial-gradient(120% 90% at 50% 0%,#174843 0%,#123936 55%,#0e2e2b 100%);color:#eef3f1;padding:0 0 64px;overflow:visible}
+.mdc:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background-image:radial-gradient(#f3e3bf 1px,transparent 1.4px);background-size:26px 26px}
+.mdc-inner{position:relative;max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* Title badge (option A) */
+.mdc-badge-wrap{display:flex;justify-content:center;margin-top:-0px;padding-top:0}
+.mdc-spacer{height:64px;background:var(--bg)}
+@media (max-width:760px){.mdc-spacer{height:44px}}
+.mdc-badge{position:relative;margin-top:-46px;background:linear-gradient(180deg,#fffdf8,#f8f1e2);border:1px solid #e3c98f;border-radius:22px;padding:22px 54px 20px;text-align:center;box-shadow:0 18px 40px rgba(6,25,23,.28),0 2px 0 #fff inset;min-width:330px}
+.mdc-badge:before{content:"";position:absolute;inset:7px;border:1px solid rgba(196,137,58,.45);border-radius:16px;pointer-events:none}
+.mdc-badge .mdc-num{font-family:var(--serif);font-size:54px;line-height:.95;color:var(--gold);letter-spacing:.01em}
+.mdc-badge .mdc-heb{font-family:var(--serif);font-size:15px;color:var(--gold-dark);letter-spacing:.08em;margin-top:2px}
+.mdc-badge h2{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.05;margin:6px 0 10px;color:var(--ink)}
+.mdc-badge .mdc-sub{display:flex;align-items:center;justify-content:center;gap:12px;font:600 13px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--teal-dark)}
+.mdc-badge .mdc-sub:before,.mdc-badge .mdc-sub:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.mdc-badge .mdc-sub:after{background:linear-gradient(90deg,var(--gold),transparent)}
+
+/* Title badge (option B): gold ribbon pill */
+
+.mdc-lead{ text-align:center;margin:34px auto 8px;max-width:720px}
+.mdc-lead h3{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.2;margin:0 0 10px;color:#fbf7ee}
+.mdc-lead p{margin:0;font-size:17px;line-height:1.6;color:#c9d8d5}
+
+/* Level lanes */
+.mdc-lanes{margin-top:40px;display:flex;flex-direction:column;gap:26px}
+.mdc-lane{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.mdc-lvl{display:flex;align-items:center;gap:14px;justify-content:center}
+.mdc-lvl:before,.mdc-lvl:after{content:"";height:1px;width:120px}
+.mdc-lvl:before{background:linear-gradient(90deg,transparent,var(--lc))}
+.mdc-lvl:after{background:linear-gradient(90deg,var(--lc),transparent)}
+.mdc-lvl .mdc-medal{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:18px;color:#1d2a28;box-shadow:0 4px 12px rgba(0,0,0,.25),0 0 0 3px rgba(255,255,255,.08)}
+.mdc-lvl .mdc-name{font:700 14px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase}
+.mdc-gold{--lc:rgba(236,201,120,.55)}
+.mdc-silver{--lc:rgba(214,221,225,.5)}
+.mdc-bronze{--lc:rgba(226,169,130,.55)}
+.mdc-gold .mdc-medal{background:radial-gradient(circle at 35% 30%,#f7e2a8,#d4a744 60%,#a87b22)}
+.mdc-gold .mdc-name{color:#ecc978}
+.mdc-silver .mdc-medal{background:radial-gradient(circle at 35% 30%,#ffffff,#cfd5da 60%,#9aa3ab)}
+.mdc-silver .mdc-name{color:#d6dde1}
+.mdc-bronze .mdc-medal{background:radial-gradient(circle at 35% 30%,#f0c3a0,#c9835a 60%,#95552f);color:#2a160b}
+.mdc-bronze .mdc-name{color:#e2a982}
+
+.mdc-track{position:relative;overflow:hidden;height:64px;margin:0 -20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mdc-rail{position:absolute;top:0;left:0;display:flex;align-items:center;height:100%;width:max-content;animation:jscMdcScroll var(--dur,40s) linear infinite}
+.mdc-rail.mdc-rev{animation-direction:reverse}
+.mdc-track:hover .mdc-rail{animation-play-state:paused}
+/* still rows: too few names to slide, so each name appears once, centered */
+.mdc-track.mdc-still{overflow:visible;-webkit-mask-image:none;mask-image:none;height:auto;min-height:60px}
+.mdc-rail.mdc-still{position:static;animation:none;width:auto;flex-wrap:wrap;justify-content:center;padding:0 20px}
+.mdc-rail.mdc-still .mdc-chip{margin:5px 7px}
+@keyframes jscMdcScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mdc-chip{flex:0 0 auto;display:flex;align-items:center;gap:10px;margin-right:14px;padding:9px 22px 9px 10px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.16);color:#f7f5ef;box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:17px;white-space:nowrap;backdrop-filter:blur(2px)}
+.mdc-chip .mdc-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 12px/1 var(--sans);color:#123936}
+.mdc-gold .mdc-chip{border-color:rgba(236,201,120,.45)} .mdc-gold .mdc-chip .mdc-av{background:linear-gradient(135deg,#f3dfa5,#d9ad4c)}
+.mdc-silver .mdc-chip{border-color:rgba(214,221,225,.4)} .mdc-silver .mdc-chip .mdc-av{background:linear-gradient(135deg,#f4f6f7,#c3cacf)}
+.mdc-bronze .mdc-chip{border-color:rgba(226,169,130,.45)} .mdc-bronze .mdc-chip .mdc-av{background:linear-gradient(135deg,#f0c8ab,#cf8d63)}
+.mdc-chip.mdc-anon .mdc-av{font-family:var(--serif);font-size:15px}
+
+
+.mdc-cta{text-align:center;margin-top:40px}
+.mdc-cta .mdc-q{font-family:var(--serif);font-style:italic;font-size:22px;color:#f3e6c8;margin:0 0 16px}
+.mdc-btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#C4893A,#D9A353);color:#fff;text-decoration:none;font:700 15px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:18px 38px;border-radius:999px;box-shadow:0 12px 26px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.18) inset;transition:transform .18s ease,box-shadow .18s ease}
+.mdc-btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(0,0,0,.32)}
+.mdc-btn svg{width:16px;height:16px}
+.mdc-cta .mdc-fine{margin:14px 0 0;font-size:13.5px;color:#a9bfbb}
+
+@media (prefers-reduced-motion:reduce){.mdc-rail{animation:none;position:static;flex-wrap:wrap;justify-content:center;width:auto}.mdc-track{height:auto;-webkit-mask:none;mask:none}.mdc-rail .mdc-dup{display:none}.mdc-chip{margin:5px 6px}}
+
+@media (max-width:760px){
+  .mdc{padding-bottom:48px}
+  .mdc-badge{margin-top:-36px;padding:18px 30px 16px;min-width:270px;border-radius:18px}
+  .mdc-badge .mdc-num{font-size:44px}.mdc-badge h2{font-size:32px}
+  .mdc-lead{margin-top:26px}.mdc-lead h3{font-size:25px}.mdc-lead p{font-size:15.5px}
+  .mdc-lanes{gap:24px;margin-top:30px}
+  .mdc-lane{gap:10px}
+  .mdc-lvl{justify-content:center;padding:0}
+  .mdc-lvl:before,.mdc-lvl:after{width:60px}
+  .mdc-lvl .mdc-medal{width:32px;height:32px;font-size:15px}
+  .mdc-track{height:58px}
+  .mdc-chip{font-size:16px;padding:8px 18px 8px 8px}
+  .mdc-btn{padding:16px 28px;font-size:14px}
+}
+
+/* ===== v5: Platinum top lane, full names ===== */
+.mdc-platinum{--lc:rgba(205,222,240,.6)}
+.mdc-platinum .mdc-medal{background:radial-gradient(circle at 32% 28%,#ffffff 0%,#dbe5ef 40%,#a9bcd0 75%,#7f97b3 100%);color:#23364a}
+.mdc-platinum .mdc-name{color:#d5e3f2}
+.mdc-platinum .mdc-chip{border-color:rgba(205,222,240,.5)} .mdc-platinum .mdc-chip .mdc-av{background:linear-gradient(135deg,#ffffff,#b9c9db)}
+.mdc-lanes{gap:22px}
+.mdc-empty{display:flex;justify-content:center;align-items:center;height:64px;margin:0 20px}
+.mdc-empty span{display:inline-flex;align-items:center;gap:10px;border:1px dashed var(--lc);border-radius:999px;padding:11px 26px;font:500 17px/1.2 var(--sans);font-style:italic;color:#e6eef0;background:rgba(255,255,255,.04)}
+.mdc-empty span b{font-style:normal;font-weight:600}
+@media (max-width:760px){
+  .mdc-empty{height:auto;min-height:58px;margin:0 12px}
+  .mdc-empty span{display:block;text-align:center;max-width:330px;border-radius:18px;line-height:1.45;font-size:15px;padding:8px 16px}
+}
+
+/* guard against site-wide heading/paragraph/link styles */
+.jsc-mdc .mdc-badge h2{font-family:var(--serif)!important;font-weight:400!important;font-size:40px!important;line-height:1.05!important;margin:6px 0 10px!important;color:var(--ink)!important;text-transform:none!important;letter-spacing:normal!important;padding:0!important;border:0!important;background:none!important}
+.jsc-mdc .mdc-lead h3{font-family:var(--serif)!important;font-weight:400!important;font-size:32px!important;line-height:1.2!important;margin:0 0 10px!important;color:#fbf7ee!important;text-transform:none!important;padding:0!important;border:0!important;background:none!important}
+.jsc-mdc .mdc-lead p{margin:0!important;font-size:17px!important;line-height:1.6!important;color:#c9d8d5!important;font-family:var(--sans)!important}
+.jsc-mdc a.mdc-btn,.jsc-mdc a.mdc-btn:hover,.jsc-mdc a.mdc-btn:visited{color:#fff!important;text-decoration:none!important}
+.jsc-mdc .mdc-cta .mdc-q{color:#f3e6c8!important;font-family:var(--serif)!important}
+.jsc-mdc .mdc-cta .mdc-fine{color:#a9bfbb!important}
+@media (max-width:760px){.jsc-mdc .mdc-badge h2{font-size:32px!important}.jsc-mdc .mdc-lead h3{font-size:25px!important}.jsc-mdc .mdc-lead p{font-size:15.5px!important}}
+
+.jsc-mdc .mdc-spacer{background:transparent}
