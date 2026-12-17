@@ -1042,7 +1042,7 @@ window.SJCC_CONFIG = {
     title: "The Schnur Family Hebrew School of the Arts",
     line: "Where Judaism comes alive! Registration is open for 2026\u20132027, and full scholarships are available.",
     cta: "Visit the Hebrew School",
-    href: "/5561554",
+    href: "/5919486",
     image: "https://w2.chabad.org/media/images/1378/VasK13788190.png",
     imageAlt: "The Schnur Family Hebrew School of the Arts"
   },
