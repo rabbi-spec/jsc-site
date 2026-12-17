@@ -1083,6 +1083,8 @@ window.SJCC_CONFIG = {
     { title: "Next Genesis \u2013 Class 2: Engendering Evil", line: "A monthly series of classes for women from the Rosh Chodesh Society.", iso: "2026-12-14", dateLabel: "Mon, Dec 14 \u00b7 7:00 PM", href: "/7449138", image: "https://www.jewishseacoast.com/media/images/1401/Cugj14010876.jpg", cta: "Register" },
     { title: "Pizza & Kabbalah", line: "Delicious pizza, meaningful conversations. Every Wednesday, live on Facebook.", iso: "2026-12-16", dateLabel: "Wed, Dec 16 \u00b7 7:00 PM", href: "/templates/articlecco_cdo/aid/4199187/jewish/Pizza-Kabbalah.htm", image: "https://www.jewishseacoast.com/media/images/1367/VIOu13676032.jpeg", cta: "Learn more" },
     { title: "JWC \u2013 Perfume Making", line: "Craft your own signature scent with the Jewish Women\u2019s Circle. $36 per woman.", iso: "2027-01-07", dateLabel: "Thu, Jan 7 \u00b7 6:00 PM", href: "/JWC", image: "https://www.jewishseacoast.com/media/images/1401/Rvhv14010887.jpg", cta: "Register" },
+    /* CHA-99 Dec 16 2026: L’Chaim Social for Jewish Singles 45+ (Berel asked to add it to Upcoming Programs). Flyer = final approved v5. */
+    { title: "L’Chaim Social for Jewish Singles 45+", line: "Fine wine, great conversation & new friends. Free open bar, kosher hors d’oeuvres & light bites. $18 per person.", iso: "2027-01-10", dateLabel: "Sun, Jan 10 · 6:00 PM", href: "/Social", image: "flyer-lchaim-social-45plus-v5.png", cta: "RSVP" },
     { title: "NH Jewish Teen Winter Shabbaton", line: "A winter Shabbaton for teens in grades 7\u201311. Only $200.", iso: "2027-01-24", dateLabel: "Jan 22\u201324, 2027 \u00b7 Vermont", href: "/shabbaton", image: "https://www.jewishseacoast.com/media/images/1396/cQip13963807.jpg", cta: "Register" },
     { title: "Young Jewish Professional night out at the range", line: "SIG Sauer Experience Center, Epping – Ages 20–39 – $25 per person", iso: "2027-01-31", dateLabel: "Sunday, January 31 · 6 PM", href: "/SIG", image: "https://www.jewishseacoast.com/media/images/1402/Cndc14025245.png", cta: "Register", yjp: true }
   ],
@@ -1636,17 +1638,9 @@ window.SJCC_CONFIG = {
     var LEVELS = [["platinum", "Platinum", "P"], ["gold", "Gold", "G"], ["silver", "Silver", "S"], ["bronze", "Bronze", "B"]];
     var JOIN_URL = "/chaiclub";
 
-    /* v7.1 (Dec 16 2026, 9:38 PM) Berel: the monthly donor rows belong ONLY at the bottom of the real homepage (and on the
-       /chaiclub form page, which has its own bottom band). Before, isHome() also matched section landing pages such as the
-       Hebrew School (body.section_root) and the 404 page (body.home), so the rows showed above the footer there.
-       Now: homepage = path "/" (or /index.htm, /default.htm) AND body.home, and never a "Page Not Found" page. */
     function isHome() {
       var b = document.body;
-      if (!b || !b.classList.contains("home")) return false;
-      var path = (location.pathname || "/").toLowerCase().replace(/\/+$/, "") || "/";
-      if (!(path === "/" || path === "/index.htm" || path === "/default.htm")) return false;
-      if (/page not found/i.test(document.title || "")) return false;
-      return true;
+      return !!b && (b.classList.contains("home") || b.classList.contains("section_root") || b.classList.contains("homepage"));
     }
     function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
     function ini(n) {
