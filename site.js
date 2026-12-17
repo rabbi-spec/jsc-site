@@ -2612,3 +2612,140 @@ window.SJCC_CONFIG = {
     } catch (e) {}
   });
 })();
+
+/* ===== v7.8 Dec 17 2026: Google Ads conversion events (AW-18640029659). Berel approved Dec 17. =====
+   The global site tag is in the ChabadOne Custom Header Code. This block only reports conversions:
+   - Form conversions fire on the thank-you page: a valid submit (the form's own validation did not cancel it)
+     stores the conversion for this tab; the next page fires it only if that form is no longer shown.
+     If the form comes back (for example after an error), nothing is sent.
+   - Newsletter sign-up (header Subscribe box and homepage "Join our mailing list") is sent by AJAX, so it
+     fires when the "Thank you for subscribing." message appears. The Subscribe page fires on valid submit.
+   - tel: / mailto: clicks and Google Maps / Apple Maps / directions link clicks fire right away (beacon).
+   Nothing here cancels, delays or changes any submit or click. */
+(function () {
+  "use strict";
+  try {
+    var AW = "AW-18640029659";
+    var L = {
+      hs: "ojR8CJPqqc4dENuPobhF",
+      event: "LutLCJbqqc4dENuPobhF",
+      contact: "WQeWCJnqqc4dENuPobhF",
+      newsletter: "hs1TCJzqqc4dENuPobhF",
+      donate: "f49yCJ_qqc4dENuPobhF",
+      call: "khIgCKLqqc4dENuPobhF",
+      directions: "g617CKXqqc4dENuPobhF"
+    };
+    var FORMS = {
+      "5142290": "hs", "5142293": "hs",
+      "7744083": "event", "7739495": "event", "4764058": "event", "7420261": "event", "7449138": "event",
+      "7625464": "event", "6956217": "event", "7417973": "event", "7417970": "event",
+      "5685219": "event", "5685213": "event", "6195991": "event",
+      "7420066": "contact", "7420045": "contact", "7420054": "contact", "7420078": "contact", "7420087": "contact", "7420026": "contact", "7419823": "contact",
+      "7762056": "donate"
+    };
+    var KEY = "jscAdsPending";
+    var MAX_AGE = 2 * 60 * 60 * 1000;
+
+    function send(label) {
+      try {
+        if (typeof window.gtag !== "function") {
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+        }
+        window.gtag("event", "conversion", { send_to: AW + "/" + label, transport_type: "beacon" });
+      } catch (e) {}
+    }
+    function ss(action, value) {
+      try {
+        if (action === "get") return window.sessionStorage.getItem(KEY);
+        if (action === "set") window.sessionStorage.setItem(KEY, value);
+        if (action === "del") window.sessionStorage.removeItem(KEY);
+      } catch (e) {}
+      return null;
+    }
+    /* Identify a tracked form. Returns {kind, key} or null. key says how to recognise the same form on the next page. */
+    function identify(form) {
+      if (!form || !form.tagName || form.tagName !== "FORM") return null;
+      if (form.id === "js-donate-form") return { kind: "donate", key: "donate" };
+      if ((form.getAttribute("name") || "") === "feedback") return { kind: "contact", key: "feedback" };
+      if ((form.getAttribute("name") || "") === "subscribe" && /\/tools\/subscribe/i.test(location.pathname)) return { kind: "newsletter", key: "subscribe" };
+      var fid = form.querySelector('input[name="formID"]');
+      fid = fid ? String(fid.value) : "";
+      if (fid && FORMS[fid]) return { kind: FORMS[fid], key: "uf:" + fid };
+      return null;
+    }
+    function present(key) {
+      if (key === "donate") return !!document.getElementById("js-donate-form");
+      if (key === "feedback") return !!document.querySelector('form[name="feedback"]');
+      if (key === "subscribe") return !!document.querySelector('form[name="subscribe"]');
+      if (key.indexOf("uf:") === 0) {
+        var id = key.slice(3);
+        var f = document.querySelector('input[name="formID"][value="' + id + '"]');
+        return !!(f && f.form && f.form.querySelector(".form-submit-button, button[type=submit], input[type=submit]"));
+      }
+      return false;
+    }
+
+    /* 1. Thank-you check for a conversion stored by the previous page. */
+    function checkPending() {
+      var raw = ss("get");
+      if (!raw) return;
+      ss("del");
+      var p;
+      try { p = JSON.parse(raw); } catch (e) { return; }
+      if (!p || !p.label || !p.key || !p.t || Date.now() - p.t > MAX_AGE) return;
+      if (present(p.key)) return; /* the form is shown again: not a completed submission */
+      send(p.label);
+    }
+
+    /* 2. Valid submits. Bubble phase on document: a form whose validation cancelled the submit
+          (Event.stop / return false) either never reaches here or has defaultPrevented set. */
+    document.addEventListener("submit", function (e) {
+      try {
+        var form = e.target;
+        var info = identify(form);
+        if (!info) return;
+        if (e.defaultPrevented) return;
+        if (form.getAttribute("target") === "hidden_submit") return; /* userform background save, not a submission */
+        if (info.kind === "newsletter" && info.key === "subscribe") { send(L.newsletter); return; }
+        ss("set", JSON.stringify({ label: L[info.kind], key: info.key, t: Date.now() }));
+      } catch (err) {}
+    }, false);
+
+    /* 3. Newsletter AJAX boxes: fire when the thank-you message shows. */
+    var newsSent = [];
+    function watchNewsletter() {
+      if (!window.MutationObserver) return;
+      var boxes = [].slice.call(document.querySelectorAll('[id$="ResponseContainer"], #response'));
+      boxes.forEach(function (box) {
+        if (box.getAttribute("data-jsc-ads")) return;
+        box.setAttribute("data-jsc-ads", "1");
+        var check = function () {
+          if (/thank you for subscribing/i.test(box.textContent || "") && newsSent.indexOf(box) < 0) {
+            newsSent.push(box);
+            send(L.newsletter);
+          }
+        };
+        new MutationObserver(check).observe(box, { childList: true, subtree: true, characterData: true, attributes: true });
+      });
+    }
+
+    /* 4. Tap to call / email, and directions links. */
+    document.addEventListener("click", function (e) {
+      try {
+        var t = e.target;
+        var a = t && t.closest ? t.closest("a[href]") : null;
+        if (!a) return;
+        var href = (a.getAttribute("href") || "").trim();
+        if (/^(tel|mailto):/i.test(href)) { send(L.call); return; }
+        if (/^(https?:)?\/\/([^\/]*\.)?(google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps|maps\.apple\.com)\b/i.test(href) ||
+            /^(geo:|maps:)/i.test(href) || /[?&](daddr|destination)=/i.test(href)) {
+          send(L.directions);
+        }
+      } catch (err) {}
+    }, true);
+
+    function start() { checkPending(); watchNewsletter(); }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+  } catch (e) {}
+})();
