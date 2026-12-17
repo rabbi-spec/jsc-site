@@ -2201,3 +2201,30 @@ window.SJCC_CONFIG = {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", order);
   } catch (e) {}
 })();
+
+/* ===== v6.5 preview (Dec 16 2026) — form 7762056 phone: keep the form card top at or below the inner top edge of
+   #co_body_container (top + padding-top). On iPhone the part of the card pulled above that edge is not painted.
+   Phones only (<= 760px). Runs after snug() and again on scroll/resize/load. Desktop unchanged. */
+(function () {
+  "use strict";
+  try {
+    var AID = "7762056";
+    if (!(location.pathname.indexOf("/aid/" + AID + "/") > -1 || document.querySelector('form[name="form_' + AID + '"]') || document.querySelector('form.jcc-form'))) return;
+    function fix() {
+      if (window.innerWidth > 760) return;
+      var cd = document.querySelector(".jcc-card"), cb = document.getElementById("co_body_container");
+      if (!cd || !cb) return;
+      var edge = cb.getBoundingClientRect().top + (parseFloat(getComputedStyle(cb).paddingTop) || 0);
+      var top = cd.getBoundingClientRect().top;
+      if (top < edge - 0.5) {
+        var mt = parseFloat(cd.style.marginTop) || parseFloat(getComputedStyle(cd).marginTop) || 0;
+        cd.style.setProperty("margin-top", Math.round(mt + (edge - top)) + "px", "important");
+      }
+    }
+    [0, 300, 700, 1200, 2100, 3000].forEach(function (t) { setTimeout(fix, t); });
+    window.addEventListener("load", fix);
+    window.addEventListener("resize", function () { setTimeout(fix, 50); });
+    window.addEventListener("scroll", fix, { passive: true });
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fix);
+  } catch (e) {}
+})();
