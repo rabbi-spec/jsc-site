@@ -1081,7 +1081,8 @@ window.SJCC_CONFIG = {
     /* v5.9.0 post-Chanukah list. Each card hides itself after its iso date (end of that day). Images hosted on ChabadOne. */
     { title: "B.L.T. \u2013 Bagels, Lox & Tefillin", line: "Every Sunday morning at the Jewish Center. Everyone is welcome!", iso: "2026-12-13", dateLabel: "Sun, Dec 13 \u00b7 9:00 AM", href: "/templates/events.asp", image: "https://www.jewishseacoast.com/media/images/1396/LIDN13969204.jpg", cta: "Learn more" },
     { title: "Next Genesis \u2013 Class 2: Engendering Evil", line: "A monthly series of classes for women from the Rosh Chodesh Society.", iso: "2026-12-14", dateLabel: "Mon, Dec 14 \u00b7 7:00 PM", href: "/7449138", image: "https://www.jewishseacoast.com/media/images/1401/Cugj14010876.jpg", cta: "Register" },
-    { title: "Pizza & Kabbalah", line: "Delicious pizza, meaningful conversations. Every Wednesday, live on Facebook.", iso: "2026-12-16", dateLabel: "Wed, Dec 16 \u00b7 7:00 PM", href: "/templates/articlecco_cdo/aid/4199187/jewish/Pizza-Kabbalah.htm", image: "https://www.jewishseacoast.com/media/images/1367/VIOu13676032.jpeg", cta: "Learn more" },
+    /* v7.4 Dec 16 2026 (Berel): Pizza & Kabbalah is weekly. iso/dateLabel are filled in by sortedEvents(): the next Wednesday 7:00 PM New York time, kept until 9:00 PM that Wednesday, then the following Wednesday. pizzaSkip = cancelled Wednesdays (YYYY-MM-DD) to skip over. */
+    { title: "Pizza & Kabbalah", line: "Delicious pizza, meaningful conversations. Every Wednesday, live on Facebook.", pizzaWeekly: true, pizzaSkip: ["2026-12-16"], iso: "", dateLabel: "", href: "/templates/articlecco_cdo/aid/4199187/jewish/Pizza-Kabbalah.htm", image: "https://www.jewishseacoast.com/media/images/1367/VIOu13676032.jpeg", cta: "Learn more" },
     { title: "JWC \u2013 Perfume Making", line: "Craft your own signature scent with the Jewish Women\u2019s Circle. $36 per woman.", iso: "2027-01-07", dateLabel: "Thu, Jan 7 \u00b7 6:00 PM", href: "/JWC", image: "https://www.jewishseacoast.com/media/images/1401/Rvhv14010887.jpg", cta: "Register" },
     /* CHA-99 Dec 16 2026: L’Chaim Social for Jewish Singles 45+ (Berel asked to add it to Upcoming Programs). Flyer = final approved v5. */
     { title: "L’Chaim Social for Jewish Singles 45+", line: "Fine wine, great conversation & new friends. Free open bar, kosher hors d’oeuvres & light bites. $18 per person.", iso: "2027-01-10", dateLabel: "Sun, Jan 10 · 6:00 PM", href: "/Social", image: "flyer-lchaim-social-45plus-v5.png", cta: "RSVP" },
@@ -1213,7 +1214,30 @@ window.SJCC_CONFIG = {
     return s;
   }
 
+  /* v7.4: Pizza & Kabbalah weekly date (next Wednesday 7 PM New York time; rolls to the next week after 9 PM Wednesday; skips pizzaSkip dates). */
+  function pizzaNextWednesday(e) {
+    var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var t = now(), y, mo, d, wd, hr;
+    try {
+      var p = {};
+      new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "numeric", day: "numeric", weekday: "short", hour: "numeric", hourCycle: "h23" }).formatToParts(t).forEach(function (x) { p[x.type] = x.value; });
+      y = +p.year; mo = +p.month; d = +p.day; hr = +p.hour % 24;
+      wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday);
+    } catch (err) { y = t.getFullYear(); mo = t.getMonth() + 1; d = t.getDate(); wd = t.getDay(); hr = t.getHours(); }
+    var add = (3 - wd + 7) % 7;
+    if (add === 0 && hr >= 21) add = 7; /* Wednesday after 9 PM: show next Wednesday */
+    var skip = e.pizzaSkip || [], iso, dt;
+    for (var k = 0; k < 60; k++) {
+      dt = new Date(Date.UTC(y, mo - 1, d + add + 7 * k));
+      iso = dt.toISOString().slice(0, 10);
+      if (skip.indexOf(iso) < 0) break;
+    }
+    e.iso = iso;
+    e.dateLabel = "Wed, " + MON[dt.getUTCMonth()] + " " + dt.getUTCDate() + " \u00b7 7:00 PM";
+  }
+
   function sortedEvents() {
+    (C.events || []).forEach(function (e) { if (e.pizzaWeekly) pizzaNextWednesday(e); });
     var t = now(); t.setHours(0, 0, 0, 0);
     var list = (C.events || []).map(function (e, i) { e._i = i; return e; }).filter(function (e) {
       if (C.hideChanukahInStrip && e.chanukah) return false;
