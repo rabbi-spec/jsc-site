@@ -1083,6 +1083,8 @@ window.SJCC_CONFIG = {
     { title: "Next Genesis \u2013 Class 2: Engendering Evil", line: "A monthly series of classes for women from the Rosh Chodesh Society.", iso: "2026-12-14", dateLabel: "Mon, Dec 14 \u00b7 7:00 PM", href: "/7449138", image: "https://www.jewishseacoast.com/media/images/1401/Cugj14010876.jpg", cta: "Register" },
     { title: "Pizza & Kabbalah", line: "Delicious pizza, meaningful conversations. Every Wednesday, live on Facebook.", iso: "2026-12-16", dateLabel: "Wed, Dec 16 \u00b7 7:00 PM", href: "/templates/articlecco_cdo/aid/4199187/jewish/Pizza-Kabbalah.htm", image: "https://www.jewishseacoast.com/media/images/1367/VIOu13676032.jpeg", cta: "Learn more" },
     { title: "JWC \u2013 Perfume Making", line: "Craft your own signature scent with the Jewish Women\u2019s Circle. $36 per woman.", iso: "2027-01-07", dateLabel: "Thu, Jan 7 \u00b7 6:00 PM", href: "/JWC", image: "https://www.jewishseacoast.com/media/images/1401/Rvhv14010887.jpg", cta: "Register" },
+    /* CHA-99 Dec 16 2026: L’Chaim Social for Jewish Singles 45+ (Berel asked to add it to Upcoming Programs). Flyer = final approved v5. */
+    { title: "L’Chaim Social for Jewish Singles 45+", line: "Fine wine, great conversation & new friends. Free open bar, kosher hors d’oeuvres & light bites. $18 per person.", iso: "2027-01-10", dateLabel: "Sun, Jan 10 · 6:00 PM", href: "/Social", image: "flyer-lchaim-social-45plus-v5.png", cta: "RSVP" },
     { title: "NH Jewish Teen Winter Shabbaton", line: "A winter Shabbaton for teens in grades 7\u201311. Only $200.", iso: "2027-01-24", dateLabel: "Jan 22\u201324, 2027 \u00b7 Vermont", href: "/shabbaton", image: "https://www.jewishseacoast.com/media/images/1396/cQip13963807.jpg", cta: "Register" },
     { title: "Young Jewish Professional night out at the range", line: "SIG Sauer Experience Center, Epping – Ages 20–39 – $25 per person", iso: "2027-01-31", dateLabel: "Sunday, January 31 · 6 PM", href: "/SIG", image: "https://www.jewishseacoast.com/media/images/1402/Cndc14025245.png", cta: "Register", yjp: true }
   ],
@@ -2318,4 +2320,58 @@ window.SJCC_CONFIG = {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", add);
     window.addEventListener("load", add);
   } catch (e) {}
+})();
+
+
+/* ===== v7.2 (Dec 16 2026) — CHA-98 phone menu: nested expand/collapse chevrons =====
+   Phone drawer (<=1024px): ChabadOne's own chevron opens the level-2 list (made visible in site.css).
+   Level-2 items that have level-3 pages (Hebrew School of The Arts, JWC, YJP, ...) get their own chevron button.
+   Tapping the item name follows its link; tapping the chevron shows that item's level-3 list inline under it. */
+(function () {
+  "use strict";
+  var MQ = "(max-width: 1024px)";
+  function isPhone() { return window.matchMedia ? window.matchMedia(MQ).matches : window.innerWidth <= 1024; }
+  function setup() {
+    var mc = document.getElementById("co_menu_container");
+    if (!mc) return;
+    var items = mc.querySelectorAll("a.item[id^='menu_item']");
+    for (var i = 0; i < items.length; i++) {
+      var a = items[i];
+      if (a.getAttribute("data-jsc-sub")) continue;
+      var kid = document.getElementById(a.id.replace("menu_item", "menu_child"));
+      if (!kid || kid.classList.contains("empty")) continue;
+      var links = [].filter.call(kid.querySelectorAll("a"), function (l) { return (l.getAttribute("href") || "").trim() && (l.textContent || "").trim(); });
+      if (!links.length) continue;
+      a.setAttribute("data-jsc-sub", kid.id);
+      kid.setAttribute("data-jsc-owner", a.id);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "jsc-sub-toggle";
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-label", "Show " + (a.textContent || "").trim() + " pages");
+      a.appendChild(btn);
+    }
+  }
+  function toggle(btn) {
+    var a = btn.parentElement;
+    var kid = document.getElementById(a.getAttribute("data-jsc-sub"));
+    if (!kid) return;
+    var open = !kid.classList.contains("jsc-sub-open");
+    if (open && a.nextSibling !== kid) a.parentNode.insertBefore(kid, a.nextSibling);
+    kid.classList.toggle("jsc-sub-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    var btn = t && t.closest ? t.closest("button.jsc-sub-toggle") : null;
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    toggle(btn);
+  }, true);
+  function boot() { try { setup(); } catch (x) {} }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+  window.addEventListener("load", boot);
+  setTimeout(boot, 1500);
 })();

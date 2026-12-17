@@ -2146,3 +2146,153 @@ html.jsc-cc li#id_13.jcc-f-honor { margin-top: 6px !important; }
  #jcc-stage .jcc-view-partners-wrap{margin-top:12px}
  #jcc-stage button.jcc-view-partners{min-height:46px;padding:12px 20px;font-size:14.5px!important}
 }
+
+
+/* ===== v7.2 (Dec 16 2026, 10:xx PM) — CHA-98 ===== */
+
+/* 1) Desktop/laptop: after scrolling, the theme shrinks the header bar to 100px, but the white logo/name block
+   (.branding-search > #header_branding, 116px + padding) kept its full height and stuck out ~16px below the bar
+   over the hero. Let the logo block shrink with the bar and clip its white background at the bar's bottom edge,
+   so the header bottom is one straight line. The logo image and text sit well inside the 100px bar. */
+@media (min-width: 1025px) {
+  body.cco_body #header.on-scroll > .wrapper.header-wrapper > .branding-search {
+    align-self: stretch !important;
+    align-items: center !important;
+    height: auto !important;
+    max-height: 100% !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  body.cco_body #header.on-scroll .branding-search > #header_branding {
+    max-height: 100% !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* 2) Desktop dropdowns: .co_menu_content is placed 70px below the top of its 41px menu item, leaving a ~29px gap.
+   Moving from the word down toward the dropdown left the item, so ChabadOne closed it. Pull the dropdown box up to
+   the bottom of the item and give it a transparent top padding of the same size: same look, no gap. */
+@media (min-width: 1025px) {
+  body.cco_body #header #co_menu_container td.co_menu_item > .co_menu_content {
+    top: 100% !important;
+    padding-top: 29px !important;
+    box-sizing: content-box !important;
+    z-index: 10001 !important;
+  }
+  body.cco_body #header #co_menu_container td.co_menu_item > .co_menu_content > .co_submenu_container {
+    z-index: 10001 !important;
+  }
+}
+
+/* 3) Phone menu: ChabadOne's own expand buttons (.cs-menu-item-toggle) and submenu text were white on the white
+   drawer, so they could not be seen. Show a dark chevron; tapping the name still follows the link. */
+@media (max-width: 1024px) {
+  body.cco_body #co_menu_container td.co_menu_item > button.cs-menu-item-toggle {
+    color: #123936 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 48px !important;
+    height: 100% !important;
+    min-height: 40px !important;
+    background: transparent !important;
+    cursor: pointer;
+  }
+  body.cco_body #co_menu_container td.co_menu_item > button.cs-menu-item-toggle::before {
+    color: #123936 !important;
+    font-size: 14px !important;
+    transition: transform .2s ease;
+    display: inline-block;
+  }
+  body.cco_body #co_menu_container td.co_menu_item.item-open > button.cs-menu-item-toggle::before,
+  body.cco_body #co_menu_container td.co_menu_item.jsc-open > button.cs-menu-item-toggle::before {
+    transform: rotate(180deg);
+  }
+  body.cco_body #co_menu_container .co_submenu_container a.item,
+  body.cco_body #co_menu_container .co_submenu_container a.item span,
+  body.cco_body #co_menu_container .co_submenu_container a.item:hover,
+  body.cco_body #co_menu_container .co_submenu_container a.item.hover,
+  body.cco_body #co_menu_container .co_submenu_container a.item.hover span {
+    color: #123936 !important;
+  }
+  body.cco_body #co_menu_container .co_submenu_container a.item {
+    font-size: 15px !important;
+  }
+  body.cco_body #co_menu_container .co_submenu_container a.item span {
+    font-size: 15px !important;
+  }
+  /* nested fly-outs become inline lists under their item on phones */
+  body.cco_body #co_menu_container .co_submenu_container .menu_child.jsc-sub-open {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 0 6px 14px !important;
+    padding: 2px 0 2px 10px !important;
+    border-left: 2px solid #E4E0D8 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  body.cco_body #co_menu_container .co_submenu_container .menu_child.jsc-sub-open table,
+  body.cco_body #co_menu_container .co_submenu_container .menu_child.jsc-sub-open tbody,
+  body.cco_body #co_menu_container .co_submenu_container .menu_child.jsc-sub-open tr,
+  body.cco_body #co_menu_container .co_submenu_container .menu_child.jsc-sub-open td,
+  body.cco_body #co_menu_container .co_submenu_container .menu_child.jsc-sub-open .column_left_wrapper {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    background: transparent !important;
+  }
+  body.cco_body #co_menu_container .co_submenu_container .menu_child.jsc-sub-open a.child_item,
+  body.cco_body #co_menu_container .co_submenu_container .menu_child.jsc-sub-open a.child_item span {
+    display: block !important;
+    visibility: visible !important;
+    color: #123936 !important;
+    font-size: 14.5px !important;
+    padding: 7px 4px !important;
+    text-decoration: none !important;
+  }
+  body.cco_body #co_menu_container .jsc-sub-toggle {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 48px;
+    height: 100%;
+    min-height: 34px;
+    border: 0;
+    background: transparent;
+    color: #123936;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 5;
+    padding: 0;
+  }
+  body.cco_body #co_menu_container .jsc-sub-toggle::before {
+    content: "\f078";
+    font-family: "Font Awesome 5 Free", "FontAwesome";
+    font-weight: 900;
+    display: inline-block;
+    transition: transform .2s ease;
+  }
+  body.cco_body #co_menu_container .jsc-sub-toggle[aria-expanded="true"]::before {
+    transform: rotate(180deg);
+  }
+  body.cco_body #co_menu_container .co_submenu_container a.item { position: relative !important; padding-right: 48px !important; }
+}
+
+/* nested chevrons are for the phone drawer only */
+@media (min-width: 1025px) {
+  body.cco_body #co_menu_container .jsc-sub-toggle { display: none !important; }
+}
