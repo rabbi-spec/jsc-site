@@ -1621,13 +1621,13 @@ window.SJCC_CONFIG = {
 /* ===== v6.0 Chai Club monthly donors section (home page only, between Candle Lighting Times and the footer) =====
    Rule (Berel, Dec 16 2026): never repeat a name to fill a row. A row slides only when its names, shown once each,
    are wide enough that the looping copy never shows the same name twice on screen; otherwise each name is shown once, still, centered.
-   PLACEHOLDER names (not real donors; remove or replace as real donors join): Platinum Ari & Leah Weinstock;
+   PLACEHOLDER names (not real donors; remove or replace as real donors join): Platinum Steve & Leah Weinstock;
    Gold Eitan Hirsch, Dalia Rubinfeld; Silver David & Rena Kaplowitz, Ilana Sternberg. */
 (function () {
   "use strict";
   try {
     var DONORS = {
-      platinum: ["Ari & Leah Weinstock"],
+      platinum: ["Steve & Leah Weinstock"],
       gold:     ["Akiva Silberstein", "Eitan Hirsch", "Dalia Rubinfeld"],
       silver:   ["Menachem & Mushky Goldberg", "David & Rena Kaplowitz", "Pamela & Stephen Giguere", "Ilana Sternberg"],
       bronze:   ["Lola Combs", "Kim Tremblay", "Yisroel Lerman", "Shmuel Tewel"]
@@ -1809,7 +1809,7 @@ window.SJCC_CONFIG = {
   try {
     var AID = "7762056";
     var DONORS = {
-      platinum: ["Ari & Leah Weinstock"],
+      platinum: ["Steve & Leah Weinstock"],
       gold:     ["Akiva Silberstein", "Eitan Hirsch", "Dalia Rubinfeld"],
       silver:   ["Menachem & Mushky Goldberg", "David & Rena Kaplowitz", "Pamela & Stephen Giguere", "Ilana Sternberg"],
       bronze:   ["Lola Combs", "Kim Tremblay", "Yisroel Lerman", "Shmuel Tewel"]
@@ -1836,7 +1836,7 @@ window.SJCC_CONFIG = {
         '<div class="jcc-eyebrow">Chai Club &middot; Monthly Donors</div>' +
         '<h1>Become a <em>Chai Club</em> Partner</h1>' +
         '<p>Give monthly. Strengthen Jewish life on the Seacoast every day. Steady support helps us plan ahead for programs, holiday celebrations, and care for our community all year long.</p>' +
-        '<div class="jcc-pills"><span><i></i>Monthly gift</span><span><i></i>Platinum &middot; Gold &middot; Silver &middot; Bronze</span><span><i></i>Change or cancel anytime</span></div>' +
+        '<div class="jcc-pills"><span><i></i>Change or cancel anytime</span></div>' +
         '</div><div class="jcc-lanes" aria-label="Our monthly partners"></div>' +
         '<p class="jcc-join">Join them &mdash; your name could be moving here too.</p></div>';
       return h;
@@ -2004,7 +2004,7 @@ window.SJCC_CONFIG = {
   try {
     var AID = "7762056";
     var DONORS = {
-      platinum: ["Ari & Leah Weinstock"],
+      platinum: ["Steve & Leah Weinstock"],
       gold:     ["Akiva Silberstein", "Eitan Hirsch", "Dalia Rubinfeld", "Talia Rosenberg"],
       silver:   ["Menachem & Mushky Goldberg", "David & Rena Kaplowitz", "Pamela & Stephen Giguere", "Ilana Sternberg"],
       bronze:   ["Lola Combs", "Kim Tremblay", "Yisroel Lerman", "Shmuel Tewel"]
@@ -2228,3 +2228,7 @@ window.SJCC_CONFIG = {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fix);
   } catch (e) {}
 })();
+
+/* ===== v6.7 (Dec 16 2026, 7:57 PM) — Berel: Chai Club form green header keeps only the "Change or cancel anytime" pill
+   ("Monthly gift" and "Platinum · Gold · Silver · Bronze" removed, desktop and phone); placeholder Platinum donor
+   "Ari & Leah Weinstock" renamed "Steve & Leah Weinstock" (homepage section and form bottom rows). */

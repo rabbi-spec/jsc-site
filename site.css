@@ -2101,6 +2101,11 @@ html.jsc-cc li#id_13.jcc-f-honor { margin-top: 6px !important; }
    (92 -> 44px) so the space between the pills and the card is close to the original design. Desktop unchanged. */
 @media (max-width: 760px) {
   html.jsc-cc .master-content-wrapper.master-content-wrapper { display: none !important; }
-  html.jsc-cc #co_body_container.g700 { padding-top: 0 !important; }
+  html.jsc-cc #co_body_container.g700 { padding-top: 18px !important; }
   html.jsc-cc #jcc-stage.jcc-stage.jcc-stage-short { padding-bottom: 44px !important; }
 }
+
+/* ===== v6.7 (Dec 16 2026, 7:54 PM) — form 7762056 phone: tiny beige gap (~18px) between the green header and the form card top =====
+   Berel: the card's top frame touched the bottom of the green. On phones #co_body_container gets 18px top padding again
+   (was 0 in v6.6). Its top stays at the green bottom, and site.js puts the card top at container top + padding, so an
+   18px beige gap shows and the card stays below the iPhone clip edge. The green header is unchanged. */
