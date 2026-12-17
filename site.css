@@ -2109,3 +2109,28 @@ html.jsc-cc li#id_13.jcc-f-honor { margin-top: 6px !important; }
    Berel: the card's top frame touched the bottom of the green. On phones #co_body_container gets 18px top padding again
    (was 0 in v6.6). Its top stays at the green bottom, and site.js puts the card top at container top + padding, so an
    18px beige gap shows and the card stays below the iPhone clip edge. The green header is unchanged. */
+
+
+/* ===== v6.8 (Dec 16 2026) — CHA-94 Chai Club links ===== */
+#js-donate-form > a.jsc-cc-donate-banner{display:flex;flex:0 0 100%;width:100%;align-items:center;gap:14px;box-sizing:border-box;margin:0 0 22px;padding:14px 18px;border-radius:16px;text-decoration:none!important;color:#fbf7ee!important;
+ background:radial-gradient(70% 120% at 10% 0%,rgba(196,137,58,.38) 0%,rgba(196,137,58,0) 60%),radial-gradient(60% 120% at 95% 10%,rgba(38,160,150,.40) 0%,rgba(38,160,150,0) 60%),linear-gradient(135deg,#1a524c 0%,#123936 55%,#0b2724 100%);
+ border:1px solid rgba(236,201,120,.45);box-shadow:0 8px 22px rgba(6,25,23,.22);font-family:var(--sjcc-sans,"DM Sans",Arial,sans-serif);transition:transform .15s ease,box-shadow .15s ease}
+#js-donate-form > a.jsc-cc-donate-banner:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(6,25,23,.28);text-decoration:none!important}
+#js-donate-form .jsc-cc-db-icon{flex:none;width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#1d5a53,#0f3b33 70%);border:2px solid #d4a744;color:#ecc978;font:700 17px/1 'Times New Roman',Georgia,serif;gap:1px;direction:rtl}
+#js-donate-form .jsc-cc-db-icon b{font-weight:700}
+#js-donate-form .jsc-cc-db-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px;text-align:left}
+#js-donate-form .jsc-cc-db-text strong{font:400 22px/1.15 var(--sjcc-serif,"DM Serif Display",Georgia,serif);color:#fbf7ee;letter-spacing:0}
+#js-donate-form .jsc-cc-db-text small{font:500 13.5px/1.3 var(--sjcc-sans,"DM Sans",Arial,sans-serif);color:#e7d6ae;letter-spacing:.02em}
+#js-donate-form .jsc-cc-db-cta{flex:none;display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:linear-gradient(180deg,#f3dfa5,#d9ad4c);color:#123936;font:700 14px/1 var(--sjcc-sans,"DM Sans",Arial,sans-serif);letter-spacing:.02em;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+@media (min-width:601px){
+ #js-donate-form > a.jsc-cc-donate-banner{flex:0 1 720px;width:720px;max-width:100%;margin-left:auto;margin-right:auto}
+}
+@media (max-width:600px){
+ #js-donate-form > a.jsc-cc-donate-banner{gap:11px;margin:0 0 16px;padding:12px 12px;border-radius:14px}
+ #js-donate-form .jsc-cc-db-icon{width:40px;height:40px;font-size:15px}
+ #js-donate-form .jsc-cc-db-text strong{font-size:17px}
+ #js-donate-form .jsc-cc-db-text small{font-size:12px}
+ #js-donate-form .jsc-cc-db-cta{padding:8px 12px;font-size:13px}
+}
+/* homepage tile: Chai Club in the Membership spot */
+.v51-find-tile.v51-find-chaiclub .v51-find-icon{background:#EFE6CF;}

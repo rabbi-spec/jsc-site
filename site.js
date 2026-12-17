@@ -2232,3 +2232,48 @@ window.SJCC_CONFIG = {
 /* ===== v6.7 (Dec 16 2026, 7:57 PM) — Berel: Chai Club form green header keeps only the "Change or cancel anytime" pill
    ("Monthly gift" and "Platinum · Gold · Silver · Bronze" removed, desktop and phone); placeholder Platinum donor
    "Ari & Leah Weinstock" renamed "Steve & Leah Weinstock" (homepage section and form bottom rows). */
+
+
+/* ===== v6.8 (Dec 16 2026, 8:20 PM) — CHA-94 Chai Club links (Berel approved 8:33 PM) =====
+   (1) Main built-in Donate form (/4970020, donate_cdo): clickable "Become a Chai Club Partner" banner at the top of the
+       form, linking to /chaiclub. The form's own One-time / Monthly toggle is left untouched.
+   (2) Homepage "Find your place": the Membership tile's spot becomes "Chai Club / Monthly Partners" -> /chaiclub.
+       Dedication Opportunities is untouched. Nothing is deleted or hidden in ChabadOne. */
+(function () {
+  "use strict";
+  try {
+    var CC = "/chaiclub";
+    function isDonate() {
+      return location.pathname.indexOf("/donate_cdo/aid/4970020") > -1 || !!document.getElementById("js-donate-form") && /\/4970020/.test(location.pathname);
+    }
+    function banner() {
+      if (!isDonate() || document.querySelector(".jsc-cc-donate-banner")) return;
+      var form = document.getElementById("js-donate-form");
+      if (!form) return;
+      var a = document.createElement("a");
+      a.className = "jsc-cc-donate-banner";
+      a.href = CC;
+      a.setAttribute("aria-label", "Become a Chai Club Partner \u2014 give monthly");
+      a.innerHTML = '<span class="jsc-cc-db-icon" aria-hidden="true"><b>\u05d7</b><b>\u05d9</b></span>' +
+        '<span class="jsc-cc-db-text"><strong>Become a Chai Club Partner</strong><small>Give monthly \u00b7 Change or cancel anytime</small></span>' +
+        '<span class="jsc-cc-db-cta">Join <span aria-hidden="true">\u2192</span></span>';
+      form.insertBefore(a, form.firstChild);
+    }
+    function homeTile() {
+      var t = document.querySelector(".v51-find .v51-find-tile.v51-find-membership");
+      if (!t || t.getAttribute("data-jsc-chaiclub")) return;
+      t.setAttribute("data-jsc-chaiclub", "1");
+      t.setAttribute("href", CC);
+      t.classList.add("v51-find-chaiclub");
+      var ic = t.querySelector(".v51-find-icon");
+      if (ic) ic.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#123936"/><circle cx="24" cy="24" r="19" fill="none" stroke="#d4a744" stroke-width="2.2"/><text x="24" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#ecc978">18</text></svg>';
+      var st = t.querySelector(".v51-find-text strong"), sm = t.querySelector(".v51-find-text small");
+      if (st) st.textContent = "Chai Club";
+      if (sm) sm.textContent = "Monthly Partners";
+    }
+    function run() { try { banner(); } catch (e) {} try { homeTile(); } catch (e) {} }
+    [0, 300, 800, 1500, 2500, 4000].forEach(function (t) { setTimeout(run, t); });
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+    window.addEventListener("load", run);
+  } catch (e) {}
+})();
