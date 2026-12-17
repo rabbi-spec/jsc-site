@@ -1636,9 +1636,17 @@ window.SJCC_CONFIG = {
     var LEVELS = [["platinum", "Platinum", "P"], ["gold", "Gold", "G"], ["silver", "Silver", "S"], ["bronze", "Bronze", "B"]];
     var JOIN_URL = "/chaiclub";
 
+    /* v7.1 (Dec 16 2026, 9:38 PM) Berel: the monthly donor rows belong ONLY at the bottom of the real homepage (and on the
+       /chaiclub form page, which has its own bottom band). Before, isHome() also matched section landing pages such as the
+       Hebrew School (body.section_root) and the 404 page (body.home), so the rows showed above the footer there.
+       Now: homepage = path "/" (or /index.htm, /default.htm) AND body.home, and never a "Page Not Found" page. */
     function isHome() {
       var b = document.body;
-      return !!b && (b.classList.contains("home") || b.classList.contains("section_root") || b.classList.contains("homepage"));
+      if (!b || !b.classList.contains("home")) return false;
+      var path = (location.pathname || "/").toLowerCase().replace(/\/+$/, "") || "/";
+      if (!(path === "/" || path === "/index.htm" || path === "/default.htm")) return false;
+      if (/page not found/i.test(document.title || "")) return false;
+      return true;
     }
     function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
     function ini(n) {
