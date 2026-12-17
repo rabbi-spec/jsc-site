@@ -2134,3 +2134,15 @@ html.jsc-cc li#id_13.jcc-f-honor { margin-top: 6px !important; }
 }
 /* homepage tile: Chai Club in the Membership spot */
 .v51-find-tile.v51-find-chaiclub .v51-find-icon{background:#EFE6CF;}
+
+/* ===== v6.9 (Dec 16 2026, 9:17 PM) — Chai Club form header: "View our current monthly partners" button under the pill ===== */
+#jcc-stage .jcc-view-partners-wrap{display:flex;justify-content:center;margin-top:14px}
+#jcc-stage button.jcc-view-partners{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 22px;border-radius:999px;border:1.5px solid #ecc978;background:rgba(236,201,120,.10);color:#f6e7c2!important;font:600 14.5px/1.2 var(--jsans,"DM Sans",Arial,sans-serif)!important;letter-spacing:.02em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18);transition:background .15s ease,transform .15s ease;-webkit-tap-highlight-color:transparent;text-transform:none}
+#jcc-stage button.jcc-view-partners:hover,#jcc-stage button.jcc-view-partners:focus-visible{background:rgba(236,201,120,.22);outline:none}
+#jcc-stage button.jcc-view-partners:active{transform:translateY(1px)}
+#jcc-stage .jcc-vp-arrow{display:inline-block;color:#ecc978;font-size:16px;line-height:1}
+#jcc-thanks{scroll-margin-top:96px}
+@media (max-width:760px){
+ #jcc-stage .jcc-view-partners-wrap{margin-top:12px}
+ #jcc-stage button.jcc-view-partners{min-height:46px;padding:12px 20px;font-size:14.5px!important}
+}

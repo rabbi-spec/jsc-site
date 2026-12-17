@@ -2253,9 +2253,9 @@ window.SJCC_CONFIG = {
       var a = document.createElement("a");
       a.className = "jsc-cc-donate-banner";
       a.href = CC;
-      a.setAttribute("aria-label", "Become a Chai Club Partner \u2014 give monthly");
+      a.setAttribute("aria-label", "Become a Monthly Chai Club Partner");
       a.innerHTML = '<span class="jsc-cc-db-icon" aria-hidden="true"><b>\u05d7</b><b>\u05d9</b></span>' +
-        '<span class="jsc-cc-db-text"><strong>Become a Chai Club Partner</strong><small>Give monthly \u00b7 Change or cancel anytime</small></span>' +
+        '<span class="jsc-cc-db-text"><strong>Become a Monthly Chai Club Partner</strong><small>Change or cancel anytime</small></span>' +
         '<span class="jsc-cc-db-cta">Join <span aria-hidden="true">\u2192</span></span>';
       form.insertBefore(a, form.firstChild);
     }
@@ -2275,5 +2275,39 @@ window.SJCC_CONFIG = {
     [0, 300, 800, 1500, 2500, 4000].forEach(function (t) { setTimeout(run, t); });
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
     window.addEventListener("load", run);
+  } catch (e) {}
+})();
+
+/* ===== v6.9 (Dec 16 2026, 9:17 PM) — Berel: Chai Club form (7762056) green header gets a button under the "Change or cancel anytime" pill:
+   "View our current monthly partners ↓". Tapping it smooth-scrolls down to the donor rows band at the bottom (#jcc-thanks).
+   Donor rows themselves are not moved or changed. */
+(function () {
+  "use strict";
+  try {
+    var AID = "7762056";
+    if (!(location.pathname.indexOf("/aid/" + AID + "/") > -1 || document.querySelector('form[name="form_' + AID + '"]') || document.querySelector("form.jcc-form"))) return;
+    function add() {
+      if (document.getElementById("jcc-view-partners")) return;
+      var pills = document.querySelector("#jcc-stage .jcc-pills");
+      if (!pills) return;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.id = "jcc-view-partners";
+      b.className = "jcc-view-partners";
+      b.innerHTML = '<span>View our current monthly partners</span><span class="jcc-vp-arrow" aria-hidden="true">\u2193</span>';
+      b.addEventListener("click", function (e) {
+        e.preventDefault();
+        var t = document.getElementById("jcc-thanks");
+        if (!t) return;
+        try { t.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (x) { t.scrollIntoView(true); }
+      });
+      var w = document.createElement("div");
+      w.className = "jcc-view-partners-wrap";
+      w.appendChild(b);
+      pills.parentNode.insertBefore(w, pills.nextSibling);
+    }
+    [0, 300, 800, 1500, 2500, 4000].forEach(function (t) { setTimeout(add, t); });
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", add);
+    window.addEventListener("load", add);
   } catch (e) {}
 })();
