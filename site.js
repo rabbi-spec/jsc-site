@@ -1065,6 +1065,8 @@ window.SJCC_CONFIG = {
     { k: "membership", icon: "member", t: "Membership", s: "Join our community", h: "/templates/articlecco_cdo/aid/4242538/jewish/Membership.htm", optional: "membership" }
   ],
   /* "Upcoming Classes" widget in the Shabbat & Holidays / Daily Thought row */
+  /* v7.6 Dec 17 2026: Upcoming Classes box removed (its classes are in Upcoming Programs). Set classesOff:false to bring it back. */
+  classesOff: true,
   classes: {
     title: "Upcoming Classes",
     items: [
@@ -1079,20 +1081,20 @@ window.SJCC_CONFIG = {
   hideChanukahInStrip: false,
   events: [
     /* v5.9.0 post-Chanukah list. Each card hides itself after its iso date (end of that day). Images hosted on ChabadOne. */
-    { title: "B.L.T. \u2013 Bagels, Lox & Tefillin", line: "Every Sunday morning at the Jewish Center. Everyone is welcome!", iso: "2026-12-13", dateLabel: "Sun, Dec 13 \u00b7 9:00 AM", href: "/templates/events.asp", image: "https://www.jewishseacoast.com/media/images/1396/LIDN13969204.jpg", cta: "Learn more" },
-    { title: "Next Genesis \u2013 Class 2: Engendering Evil", line: "A monthly series of classes for women from the Rosh Chodesh Society.", iso: "2026-12-14", dateLabel: "Mon, Dec 14 \u00b7 7:00 PM", href: "/7449138", image: "https://www.jewishseacoast.com/media/images/1401/Cugj14010876.jpg", cta: "Register" },
+    { title: "B.L.T. \u2013 Bagels, Lox & Tefillin", line: "Bagels, lox and a chance to put on tefillin. Every Sunday morning at the Jewish Center. Everyone is welcome!", weekly: { wd: 0, endHour: 11, skip: [] }, iso: "", dateLabel: "Every Sunday \u00b7 9:00 AM", href: "/templates/events.asp", image: "https://www.jewishseacoast.com/media/images/1396/LIDN13969204.jpg", cta: "Learn more" },
+    { title: "Next Genesis \u2013 Class 3: Emergent Shame", line: "A monthly series of classes for women from the Rosh Chodesh Society.", iso: "2027-01-11", dateLabel: "Mon, Jan 11 \u00b7 7:00 PM", href: "/7449138", image: "https://www.jewishseacoast.com/media/images/1401/Cugj14010876.jpg", cta: "Register" },
     /* v7.4 Dec 16 2026 (Berel): Pizza & Kabbalah is weekly. iso/dateLabel are filled in by sortedEvents(): the next Wednesday 7:00 PM New York time, kept until 9:00 PM that Wednesday, then the following Wednesday. pizzaSkip = cancelled Wednesdays (YYYY-MM-DD) to skip over. */
-    { title: "Pizza & Kabbalah", line: "Delicious pizza, meaningful conversations. Every Wednesday, live on Facebook.", pizzaWeekly: true, pizzaSkip: ["2026-12-16"], iso: "", dateLabel: "", href: "/templates/articlecco_cdo/aid/4199187/jewish/Pizza-Kabbalah.htm", image: "https://www.jewishseacoast.com/media/images/1367/VIOu13676032.jpeg", cta: "Learn more" },
+    { title: "Pizza & Kabbalah", line: "Delicious pizza, meaningful conversations. Every Wednesday, live on Facebook.", pizzaWeekly: true, pizzaSkip: ["2026-12-16"], square: true, iso: "", dateLabel: "", href: "/templates/articlecco_cdo/aid/4199187/jewish/Pizza-Kabbalah.htm", image: "https://www.jewishseacoast.com/media/images/1367/VIOu13676032.jpeg", cta: "Learn more" },
     { title: "JWC \u2013 Perfume Making", line: "Craft your own signature scent with the Jewish Women\u2019s Circle. $36 per woman.", iso: "2027-01-07", dateLabel: "Thu, Jan 7 \u00b7 6:00 PM", href: "/JWC", image: "https://www.jewishseacoast.com/media/images/1401/Rvhv14010887.jpg", cta: "Register" },
     /* CHA-99 Dec 16 2026: L’Chaim Social for Jewish Singles 45+ (Berel asked to add it to Upcoming Programs). Flyer = final approved v5. */
     { title: "L’Chaim Social for Jewish Singles 45+", line: "Fine wine, great conversation & new friends. Free open bar, kosher hors d’oeuvres & light bites. $18 per person.", iso: "2027-01-10", dateLabel: "Sun, Jan 10 · 6:00 PM", href: "/Social", image: "flyer-lchaim-social-45plus-v5.png", cta: "RSVP" },
-    { title: "NH Jewish Teen Winter Shabbaton", line: "A winter Shabbaton for teens in grades 7\u201311. Only $200.", iso: "2027-01-24", dateLabel: "Jan 22\u201324, 2027 \u00b7 Vermont", href: "/shabbaton", image: "https://www.jewishseacoast.com/media/images/1396/cQip13963807.jpg", cta: "Register" },
-    { title: "Young Jewish Professional night out at the range", line: "SIG Sauer Experience Center, Epping – Ages 20–39 – $25 per person", iso: "2027-01-31", dateLabel: "Sunday, January 31 · 6 PM", href: "/SIG", image: "https://www.jewishseacoast.com/media/images/1402/Cndc14025245.png", cta: "Register", yjp: true }
+    { title: "NH Jewish Teen Winter Shabbaton", line: "A winter Shabbaton for teens in grades 7\u201311. Only $200.", iso: "2027-01-24", dateLabel: "Fri\u2013Sun, Jan 22\u201324 \u00b7 Vermont", href: "/shabbaton", image: "https://www.jewishseacoast.com/media/images/1396/cQip13963807.jpg", cta: "Register" },
+    { title: "Young Jewish Professional Night Out at the Range", line: "SIG Sauer Experience Center, Epping – Ages 20–39 – $25 per person", iso: "2027-01-31", dateLabel: "Sun, Jan 31 · 6:00 PM", href: "/SIG", image: "https://www.jewishseacoast.com/media/images/1402/Cndc14025245.png", cta: "Register", yjp: true }
   ],
   allEventsHref: "/templates/events.asp",
   /* Real Google reviews only (verified on the Shamash mirror of the Google listing, Dec 1 2026). */
   reviews: [
-    { q: "So grateful to have this wonderful Chabad in our area. Rabbi-Berel and Rochel are absolutely amazing and devoted to our beautiful Jewish community. We love them!", n: "Anna Nash" },
+    { q: "So grateful to have this wonderful Chabad in our area. Rabbi Berel and Rochel are absolutely amazing and devoted to our beautiful Jewish community. We love them!", n: "Anna Nash" },
     { q: "Wonderful programs and wonderful community, we were welcomed with open arms, everyone here is amazing and the events are so much fun for littles.", n: "Tammy" },
     { q: "A great place to meet new Jewish families and connect with Judaism. ... We were welcomed with open arms to a graffiti event for Jewish teenagers. ... I highly recommend coming and we will be back soon", n: "Liat" }
   ],
@@ -1108,21 +1110,22 @@ window.SJCC_CONFIG = {
      Order here = order in the lightbox. The grid arranges the tiles by itself. */
   photos: {
     show: true,
+    uniform: true, /* v7.6: even grid, 4 across on desktop, 2 on phone, same crop for every tile */
     title: "Latest Photos",
     /* Fallback only. Normally the folder is found from this script's own address (same commit as site.js). */
     baseFallback: "https://cdn.jsdelivr.net/gh/rabbi-spec/jsc-site@COMMIT_SHA/photos/",
     items: [
       { f: "n01.jpg", w: 1200, h: 932, alt: "Little boy laughing in the ball pit at Hebrew School" },
-      { f: "n02.jpg", w: 1080, h: 806, alt: "Three women smiling together at the Adult Chanukah Party" },
+      { f: "p03.jpg", w: 1200, h: 900, alt: "Hebrew School kids working together at their table" },
       { f: "p01.jpg", w: 1200, h: 900,  alt: "Women smiling with their clay bowls at Pottery and Purpose" },
       { f: "n03.jpg", w: 1024, h: 768, alt: "Hebrew School kids doing a hands-on science project" },
-      { f: "n04.jpg", w: 1080, h: 806, alt: "Three friends smiling at the Adult Chanukah Party" },
+      { f: "p06.jpg", w: 1200, h: 900, alt: "Two women smiling with their clay bowls at Pottery and Purpose" },
       { f: "p02.jpg", w: 900,  h: 1200, alt: "Smiling Hebrew School boy playing with dominoes" },
       { f: "n05.jpg", w: 768, h: 1024, alt: "Hebrew School girl holding her balloon craft" },
       { f: "p04.jpg", w: 768,  h: 1024, alt: "Two women laughing on a camel in Israel" },
-      { f: "n06.jpg", w: 1080, h: 806, alt: "Friends together at the Adult Chanukah Party" },
+      { f: "p05.jpg", w: 900, h: 1200, alt: "Hebrew School girl holding her craft kit" },
       { f: "p07.jpg", w: 1200, h: 900,  alt: "Two Hebrew School girls smiling at their table" },
-      { f: "n07.jpg", w: 1080, h: 806, alt: "Guests around a candlelit table at the Adult Chanukah Party" },
+      { f: "p09.jpg", w: 1200, h: 900, alt: "Friends smiling at Pottery and Purpose" },
       { f: "p10.jpg", w: 900,  h: 1200, alt: "Hebrew School girl holding her Torah Is My Guide set" }
     ],
     facebookUrl: "https://www.facebook.com/JewishSeacoast/photos",
@@ -1183,7 +1186,7 @@ window.SJCC_CONFIG = {
     a.setAttribute("aria-label", c.title);
     a.innerHTML =
       '<img class="v51-chanukah-img" src="' + esc(imgSrc(c.image)) + '" alt="' + esc(c.imageAlt || "") + '">' +
-      '<div class="v51-chanukah-body"><span class="v51-eyebrow">' + esc(c.eyebrow) + '</span>' +
+      '<div class="v51-chanukah-body"><span class="v51-eyebrow">' + esc(c.eyebrow).replace(/ \u00b7 (Ages [^\u00b7]+)$/, ' \u00b7 <span class="v76-nw">$1</span>') + '</span>' +
       '<h2>' + esc(c.title) + '</h2><p>' + esc(c.line) + '</p>' +
       '<span class="v51-btn v51-btn-main">' + esc(c.cta) + '</span></div>';
     return a;
@@ -1236,8 +1239,24 @@ window.SJCC_CONFIG = {
     e.dateLabel = "Wed, " + MON[dt.getUTCMonth()] + " " + dt.getUTCDate() + " \u00b7 7:00 PM";
   }
 
+  /* v7.6: weekly events (e.weekly = { wd: 0-6 weekday, endHour: hour it ends, skip: [YYYY-MM-DD] }). dateLabel stays as written (e.g. "Every Sunday · 9:00 AM"); iso = next date, for sorting. */
+  function weeklyNext(e) {
+    var w = e.weekly, t = now(), y, mo, d, wd, hr;
+    try {
+      var p = {};
+      new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "numeric", day: "numeric", weekday: "short", hour: "numeric", hourCycle: "h23" }).formatToParts(t).forEach(function (x) { p[x.type] = x.value; });
+      y = +p.year; mo = +p.month; d = +p.day; hr = +p.hour % 24;
+      wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday);
+    } catch (err) { y = t.getFullYear(); mo = t.getMonth() + 1; d = t.getDate(); wd = t.getDay(); hr = t.getHours(); }
+    var add = (w.wd - wd + 7) % 7;
+    if (add === 0 && hr >= (w.endHour || 23)) add = 7;
+    var skip = w.skip || [], iso;
+    for (var k = 0; k < 60; k++) { iso = new Date(Date.UTC(y, mo - 1, d + add + 7 * k)).toISOString().slice(0, 10); if (skip.indexOf(iso) < 0) break; }
+    e.iso = iso;
+  }
+
   function sortedEvents() {
-    (C.events || []).forEach(function (e) { if (e.pizzaWeekly) pizzaNextWednesday(e); });
+    (C.events || []).forEach(function (e) { if (e.pizzaWeekly) pizzaNextWednesday(e); if (e.weekly) weeklyNext(e); });
     var t = now(); t.setHours(0, 0, 0, 0);
     var list = (C.events || []).map(function (e, i) { e._i = i; return e; }).filter(function (e) {
       if (C.hideChanukahInStrip && e.chanukah) return false;
@@ -1263,14 +1282,15 @@ window.SJCC_CONFIG = {
     s.setAttribute("aria-label", "Upcoming Programs");
     var h = '<div class="v51-head"><span class="v51-eyebrow">Coming up</span><h2>Upcoming Programs</h2></div><div class="v51-cards">';
     list.forEach(function (e, i) {
-      h += '<a class="v51-card v51-card-flyer' + (i >= 3 ? ' v51-more-hidden' : '') + '" href="' + esc(e.href) + '"' + (i >= 3 ? ' hidden' : '') + '>' +
-        '<img src="' + esc(imgSrc(e.image)) + '" alt="' + esc(e.title) + '" '+(i>=3?' loading="lazy"':'')+'>' +
+      /* v7.6: every card shows (no "See more"); each flyer sits in the same portrait frame, a square flyer is centred on a blurred copy of itself */
+      h += '<a class="v51-card v51-card-flyer v76-card' + (e.square ? ' v76-square' : '') + '" href="' + esc(e.href) + '">' +
+        '<span class="v76-frame" style="background-image:url(\'' + esc(imgSrc(e.image)) + '\')"><img src="' + esc(imgSrc(e.image)) + '" alt="' + esc(e.title) + '"' + (i >= 3 ? ' loading="lazy"' : '') + '></span>' +
         '<div class="v51-card-body"><span class="v51-date">' + esc(e.dateLabel || "") + '</span>' +
         '<h3>' + esc(e.title) + '</h3><p>' + esc(e.line || "") + '</p>' +
         '<span class="v51-btn v51-btn-main v51-btn-sm">' + esc(e.cta || "Learn more") + '</span></div></a>';
     });
     h += '</div>';
-    if (list.length > 3) h += '<p class="v51-seemore"><button type="button" class="v51-btn v51-btn-ghost" aria-expanded="false">See more</button></p>';
+    if (false) h += '<p class="v51-seemore"><button type="button" class="v51-btn v51-btn-ghost" aria-expanded="false">See more</button></p>';
     h += '<p class="v51-all"><a href="' + esc(C.allEventsHref || "/templates/events.asp") + '">Full calendar →</a></p>';
     s.innerHTML = h;
     var btn = s.querySelector(".v51-seemore button");
@@ -1296,6 +1316,7 @@ window.SJCC_CONFIG = {
   }
 
   function classesWidget() {
+    if (C.classesOff) return;
     var k = C.classes, row = document.querySelector(".hp_content_wrapper");
     if (!k || !row || row.querySelector(".v51-classes")) return;
     var d = el("div", "g320 v51-classes");
@@ -1386,6 +1407,22 @@ window.SJCC_CONFIG = {
       var key = W + "|" + gap;
       if (key === lastKey && !force) return;
       lastKey = key; grid.innerHTML = "";
+      if (p.uniform) {
+        grid.classList.add("v76-ugrid");
+        items.forEach(function (it, k) {
+          var a = el("a", "v53-tile v76-utile");
+          a.href = photoUrl(base, it.f); a.setAttribute("role", "button");
+          a.setAttribute("aria-label", "View photo " + (k + 1) + ": " + (it.alt || ""));
+          var im = document.createElement("img");
+          im.src = photoUrl(base, it.f); im.alt = it.alt || ""; im.loading = "lazy"; im.decoding = "async";
+          if (it.h > it.w) im.style.objectPosition = "50% 22%"; /* portrait: keep faces in the crop */
+          im.addEventListener("error", function () { if (++errors >= 3) revert(); });
+          a.appendChild(im);
+          a.addEventListener("click", function (e) { e.preventDefault(); openLightbox(items, base, k); });
+          grid.appendChild(a);
+        });
+        return;
+      }
       function rh(from, to) { var sum = 0, i; for (i = from; i < to; i++) sum += items[i].w / items[i].h; return (W - (to - from - 1) * gap) / sum; }
       /* Best row breaks: pick the split where every row ends up closest to the target height. */
       var n = items.length, best = [0], from = [0], i, j;
@@ -2399,3 +2436,129 @@ window.SJCC_CONFIG = {
   window.addEventListener("load", boot);
   setTimeout(boot, 1500);
 })();
+
+
+/* ===== v7.6 Dec 17 2026 (Berel approved "Do all of them", 12:52 AM): homepage tidy-up + "Billing address same as above" on every card form =====
+   (1) Homepage: Muli text inside our sections becomes DM Sans; Candle Lighting Times moves into the footer next to the address;
+       ChabadOne's subscribe pop-up waits 8 seconds or 40% scroll.
+   (2) Forms: the header pilot covers forms 7036008 and 7762056 (with Google address suggestions). Every OTHER ChabadOne form with a
+       card billing address gets the same "Billing address same as above" checkbox here (copy only, no suggestions). */
+(function () {
+  "use strict";
+  try {
+    function isHome() { return !!document.querySelector(".sjcc-hero") || location.pathname === "/" || /^\/(default\.asp)?$/i.test(location.pathname); }
+
+    /* --- subscribe pop-up: wait 8 s or 40% scroll (pages where ChabadOne would show it anyway) --- */
+    (function () {
+      var orig = window.handleSubscribePopup;
+      if (typeof orig !== "function" || orig._v76) return;
+      var fired = false;
+      var later = function () {
+        if (fired) return; fired = true;
+        window.removeEventListener("scroll", onScroll);
+        try { orig(); } catch (e) {}
+      };
+      function onScroll() {
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        if (h > 0 && window.scrollY / h >= 0.4) later();
+      }
+      var wrapped = function () { setTimeout(later, 8000); window.addEventListener("scroll", onScroll, { passive: true }); };
+      wrapped._v76 = true;
+      window.handleSubscribePopup = wrapped;
+    })();
+
+    function ready(fn) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else fn(); }
+
+    /* --- Muli -> DM Sans inside our homepage sections (headings keep DM Serif Display) --- */
+    function fixFonts() {
+      var roots = document.querySelectorAll(".v51-stack, .v51-reviews, .v51-photos, .v54-candle, #chai-club, .hp_subscribe, .v51-follow");
+      for (var r = 0; r < roots.length; r++) {
+        var els = roots[r].querySelectorAll("*");
+        for (var i = 0; i < els.length; i++) {
+          var e = els[i];
+          if (/^(H1|H2|H3|H4|H5|SVG|PATH|IMG)$/i.test(e.tagName)) continue;
+          var ff = getComputedStyle(e).fontFamily || "";
+          if (/^\s*"?muli/i.test(ff)) e.style.fontFamily = '"DM Sans", "Helvetica Neue", Arial, sans-serif';
+        }
+      }
+    }
+
+    /* --- Candle Lighting Times: into the footer, next to the address (after Chai Club has used it as its anchor) --- */
+    function moveCandle() {
+      var c = document.querySelector(".v54-candle"), host = document.querySelector("#footer .footer3");
+      if (!c || !host || host.contains(c)) return !!(c && host && host.contains(c));
+      if (isHome() && !document.getElementById("chai-club")) return false;
+      c.classList.add("v76-candle-foot");
+      host.appendChild(c);
+      return true;
+    }
+
+    ready(function () {
+      if (isHome()) {
+        var n = 0;
+        (function tick() {
+          fixFonts();
+          var done = moveCandle();
+          if (++n < 40 && !(done && n > 12)) setTimeout(tick, 400);
+        })();
+      }
+    });
+
+    /* --- "Billing address same as above" on every other card form --- */
+    ready(function () {
+      var fid = document.querySelector('input[name="formID"]');
+      if (!fid || ["7036008", "7762056"].indexOf(String(fid.value)) >= 0) return;
+      if (document.getElementById("jsc_billing_same")) return;
+      var form = fid.form || document;
+      var bill = {
+        line1: form.querySelector('input[autocomplete="billing address-line1"]'),
+        city: form.querySelector('input[autocomplete="billing address-level2"]'),
+        state: form.querySelector('input[autocomplete="billing address-level1"]'),
+        postal: form.querySelector('input[autocomplete="billing postal-code"]'),
+        country: form.querySelector('select[autocomplete="billing country-name"]')
+      };
+      if (!bill.line1) return;
+      var lines = [].slice.call(form.querySelectorAll('input[autocomplete="address-line1"]'));
+      if (!lines.length) return;
+      var li = lines[0].closest("li.form-line") || lines[0].closest("li") || form;
+      var contact = {
+        line1: lines[0],
+        line2: li.querySelector('input[autocomplete="address-line2"]'),
+        city: li.querySelector('input[autocomplete="address-level2"]'),
+        state: li.querySelector('input[autocomplete="address-level1"]'),
+        postal: li.querySelector('input[autocomplete="postal-code"]'),
+        country: li.querySelector('select[autocomplete="country-name"]')
+      };
+      function fire(el, type) { var ev; try { ev = new Event(type, { bubbles: true }); } catch (e) { ev = document.createEvent("HTMLEvents"); ev.initEvent(type, true, false); } el.dispatchEvent(ev); }
+      function setVal(el, v) { if (!el || el.value === v) return; el.value = v; fire(el, "input"); fire(el, "change"); if (window.jQuery) { try { jQuery(el).trigger("change"); } catch (e) {} } }
+      var css = document.createElement("style");
+      css.textContent = ".jsc-same-wrap{display:block;margin:2px 0 8px;font-size:14px;line-height:1.4}.jsc-same-wrap input{margin:0 6px 0 0;vertical-align:middle;width:16px;height:16px}.jsc-same-wrap label{display:inline;cursor:pointer;font-weight:normal}";
+      document.head.appendChild(css);
+      var headRow = null, rows = form.querySelectorAll("tr.billing_address");
+      for (var i = 0; i < rows.length; i++) { if (rows[i].querySelector("th")) { headRow = rows[i]; break; } }
+      var wrap = document.createElement("span"); wrap.className = "jsc-same-wrap";
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.id = "jsc_billing_same";
+      var lab = document.createElement("label"); lab.htmlFor = "jsc_billing_same"; lab.textContent = "Billing address same as above";
+      wrap.appendChild(cb); wrap.appendChild(lab);
+      if (headRow) { wrap.style.marginTop = "6px"; (headRow.querySelector("th") || headRow).appendChild(wrap); }
+      else bill.line1.parentNode.insertBefore(wrap, bill.line1);
+      var keys = ["line1", "city", "state", "postal", "country"], syncing = false;
+      function cv(k) {
+        if (k === "line1") { var v = contact.line1.value.trim(), v2 = contact.line2 ? contact.line2.value.trim() : ""; return v2 ? v + ", " + v2 : v; }
+        return contact[k] ? contact[k].value : "";
+      }
+      function copyAll() { keys.forEach(function (k) { if (bill[k]) setVal(bill[k], cv(k)); }); }
+      function clearAll() { keys.forEach(function (k) { if (bill[k]) setVal(bill[k], ""); }); }
+      cb.addEventListener("change", function () { syncing = true; if (cb.checked) copyAll(); else clearAll(); syncing = false; });
+      ["line1", "line2", "city", "state", "postal", "country"].forEach(function (k) {
+        var el = contact[k]; if (!el) return;
+        ["input", "change"].forEach(function (t) { el.addEventListener(t, function () { if (cb.checked && !syncing) { syncing = true; copyAll(); syncing = false; } }); });
+      });
+      keys.forEach(function (k) {
+        var el = bill[k]; if (!el) return;
+        ["input", "change"].forEach(function (t) { el.addEventListener(t, function (e) { if (cb.checked && !syncing && e.isTrusted) cb.checked = false; }); });
+      });
+    });
+  } catch (e) {}
+})();
+

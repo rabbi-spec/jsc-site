@@ -2296,3 +2296,45 @@ html.jsc-cc li#id_13.jcc-f-honor { margin-top: 6px !important; }
 @media (min-width: 1025px) {
   body.cco_body #co_menu_container .jsc-sub-toggle { display: none !important; }
 }
+
+
+/* ===== v7.6 Dec 17 2026: homepage tidy-up ===== */
+/* Upcoming Programs: every card shows, last row centred, one portrait frame for every flyer */
+.v51-upcoming .v51-cards { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.v51-upcoming .v51-cards > .v51-card { flex: 0 0 calc((100% - 40px) / 3); max-width: calc((100% - 40px) / 3); box-sizing: border-box; }
+@media (max-width: 900px) { .v51-upcoming .v51-cards > .v51-card { flex-basis: calc((100% - 20px) / 2); max-width: calc((100% - 20px) / 2); } }
+@media (max-width: 767px) { .v51-upcoming .v51-cards { gap: 16px; } .v51-upcoming .v51-cards > .v51-card { flex-basis: 100%; max-width: 100%; } }
+.v51-upcoming .v51-seemore { display: none !important; }
+.v76-card .v76-frame { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background-size: cover; background-position: center; background-color: #1d1d1d; }
+.v76-card .v76-frame::before { content: ""; position: absolute; inset: -20px; background: inherit; filter: blur(18px) brightness(.75); }
+.v76-card.v51-card-flyer .v76-frame img { position: relative; z-index: 1; width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; background: transparent; }
+/* one heading scale on the homepage */
+html.v51-ready .v51-stack h2, html.v51-ready .v51-reviews h2, html.v51-ready .v51-photos h2, html.sjcc-ready.v51-ready .hp_subscribe .widget_header h5 { font-family: "DM Serif Display", Georgia, serif !important; font-size: 36px !important; line-height: 1.15 !important; }
+html.v51-ready .v51-stack h3, html.v51-ready .v51-reviews h3 { font-family: "DM Serif Display", Georgia, serif !important; font-size: 24px !important; line-height: 1.2 !important; }
+@media (max-width: 767px) {
+  html.v51-ready .v51-stack h2, html.v51-ready .v51-reviews h2, html.v51-ready .v51-photos h2, html.sjcc-ready.v51-ready .hp_subscribe .widget_header h5 { font-size: 30px !important; }
+  html.v51-ready .v51-stack h3, html.v51-ready .v51-reviews h3 { font-size: 22px !important; }
+}
+html.v51-ready .v51-stack .v51-btn, html.v51-ready .v51-reviews, html.v51-ready .v51-reviews p, html.v51-ready .v51-card p, html.v51-ready .v51-find-text small { font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif !important; }
+/* stickers: one matching style */
+.v51-sticker-row .v51-sticker { background: #E6F3F2 !important; color: #0C5E5A !important; border-color: #BFE0DC !important; }
+/* Hebrew School line: keep "Ages 3–13" together */
+.v76-nw { white-space: nowrap; }
+/* Find your place: even tiles on phone */
+@media (max-width: 767px) { .v51-find .v51-find-grid .v51-find-tile { min-height: 182px; justify-content: flex-start; } }
+/* Latest Photos: even grid, 4 across (2 on phone), same crop */
+.v53-grid.v76-ugrid { display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.v53-grid.v76-ugrid .v76-utile { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; flex: none !important; }
+.v53-grid.v76-ugrid .v76-utile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 767px) { .v53-grid.v76-ugrid { grid-template-columns: 1fr 1fr; gap: 8px; } }
+/* Candle Lighting Times: small link in the footer, under the address */
+#footer .footer3 .v54-candle.v76-candle-foot { margin: 10px 0 0 !important; padding: 0 !important; text-align: center; background: transparent !important; }
+#footer .footer3 .v76-candle-foot .v54-candle-btn { font-size: 14px !important; padding: 6px 14px !important; background: transparent !important; color: #F5E6C8 !important; border: 1px solid rgba(245,230,200,.5) !important; }
+/* ChabadOne subscribe pop-up: smaller on phones */
+@media (max-width: 767px) {
+  .co_dialog.js-co-dialog .b_header .header_text { font-size: 16px !important; }
+  .co_dialog.js-co-dialog .small_header { padding-top: 8px !important; padding-bottom: 8px !important; min-height: 0 !important; height: auto !important; }
+  #PopupSubscribeMessage, #PopupSubscribeMessage * { font-size: 13px !important; line-height: 1.35 !important; }
+  .co_dialog.js-co-dialog { max-width: 94vw !important; box-sizing: border-box !important; }
+  #PopupSubscribeMessage input[type=text], #PopupSubscribeMessage input[type=email] { padding: 6px 8px !important; height: auto !important; }
+}
