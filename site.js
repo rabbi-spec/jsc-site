@@ -2508,7 +2508,8 @@ window.SJCC_CONFIG = {
     ready(function () {
       var fid = document.querySelector('input[name="formID"]');
       if (!fid || ["7036008", "7762056"].indexOf(String(fid.value)) >= 0) return;
-      if (document.getElementById("jsc_billing_same")) return;
+      /* v7.7: a checkbox already saved in the form (e.g. New Student 5142290) is wired up instead of skipped. */
+      var existing = document.getElementById("jsc_billing_same");
       var form = fid.form || document;
       var bill = {
         line1: form.querySelector('input[autocomplete="billing address-line1"]'),
@@ -2520,9 +2521,13 @@ window.SJCC_CONFIG = {
       if (!bill.line1) return;
       var lines = [].slice.call(form.querySelectorAll('input[autocomplete="address-line1"]'));
       if (!lines.length) return;
-      var li = lines[0].closest("li.form-line") || lines[0].closest("li") || form;
+      /* v7.7: prefer the home "Address" over work or doctor's addresses (New Student lists work addresses first). */
+      function addrLabel(inp) { var l = inp.closest("li.form-line") || inp.closest("li"); var lb = l && l.querySelector("label"); return lb ? lb.textContent.replace(/\*/g, "").trim() : ""; }
+      var pickLine = lines[0];
+      for (var q = 0; q < lines.length; q++) { if (/^(home )?address\b/i.test(addrLabel(lines[q]))) { pickLine = lines[q]; break; } }
+      var li = pickLine.closest("li.form-line") || pickLine.closest("li") || form;
       var contact = {
-        line1: lines[0],
+        line1: pickLine,
         line2: li.querySelector('input[autocomplete="address-line2"]'),
         city: li.querySelector('input[autocomplete="address-level2"]'),
         state: li.querySelector('input[autocomplete="address-level1"]'),
@@ -2536,12 +2541,16 @@ window.SJCC_CONFIG = {
       document.head.appendChild(css);
       var headRow = null, rows = form.querySelectorAll("tr.billing_address");
       for (var i = 0; i < rows.length; i++) { if (rows[i].querySelector("th")) { headRow = rows[i]; break; } }
+      var cb;
+      if (existing) { cb = existing; cb.classList.remove("validate[required]"); }
+      else {
       var wrap = document.createElement("span"); wrap.className = "jsc-same-wrap";
-      var cb = document.createElement("input"); cb.type = "checkbox"; cb.id = "jsc_billing_same";
+      cb = document.createElement("input"); cb.type = "checkbox"; cb.id = "jsc_billing_same";
       var lab = document.createElement("label"); lab.htmlFor = "jsc_billing_same"; lab.textContent = "Billing address same as above";
       wrap.appendChild(cb); wrap.appendChild(lab);
       if (headRow) { wrap.style.marginTop = "6px"; (headRow.querySelector("th") || headRow).appendChild(wrap); }
       else bill.line1.parentNode.insertBefore(wrap, bill.line1);
+      }
       var keys = ["line1", "city", "state", "postal", "country"], syncing = false;
       function cv(k) {
         if (k === "line1") { var v = contact.line1.value.trim(), v2 = contact.line2 ? contact.line2.value.trim() : ""; return v2 ? v + ", " + v2 : v; }
@@ -2562,3 +2571,44 @@ window.SJCC_CONFIG = {
   } catch (e) {}
 })();
 
+
+/* ===== v7.7 Dec 17 2026: Hebrew School forms, tuition follows "Number of children being registered" =====
+   Returning Students 5142293 (children q37, tuition q12) and New Student 5142290 (children q70, tuition q66).
+   The three "One time payment (N Children)" radios keep their prices; only the one matching the chosen number of
+   children is shown, labeled "One-time payment". If a one-time option is selected and the number changes, the
+   matching one-time option is selected so the total stays correct. Monthly and scholarship options are unchanged. */
+(function () {
+  "use strict";
+  var MAP = { "5142293": { kids: "37", pay: "12" }, "5142290": { kids: "70", pay: "66" } };
+  function ready(fn) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else fn(); }
+  ready(function () {
+    try {
+      var fid = document.querySelector('input[name="formID"]');
+      var cfg = fid && MAP[String(fid.value)];
+      if (!cfg) return;
+      var dd = document.getElementById("input_" + cfg.kids);
+      var radios = [0, 1, 2].map(function (i) { return document.getElementById("input_" + cfg.pay + "_" + i); });
+      if (!dd || radios.indexOf(null) >= 0) return;
+      function count() { var m = String(dd.value || "").match(/\d/); var n = m ? parseInt(m[0], 10) : 1; return Math.min(Math.max(n, 1), 3); }
+      function item(r) { return r.closest(".form-radio-item") || r.parentElement; }
+      function sync() {
+        var n = count();
+        radios.forEach(function (r, i) {
+          var it = item(r), show = (i === n - 1);
+          it.style.display = show ? "" : "none";
+          var nx = it.nextElementSibling; if (nx && nx.classList.contains("clearfix")) nx.style.display = show ? "" : "none";
+          var sp = it.querySelector("label span") || it.querySelector("label");
+          if (sp && sp.textContent !== "One-time payment") sp.textContent = "One-time payment";
+        });
+        var sel = radios.filter(function (r) { return r.checked; })[0];
+        if (sel && sel !== radios[n - 1]) {
+          radios[n - 1].click();
+        }
+      }
+      dd.addEventListener("change", sync);
+      if (window.jQuery) { try { jQuery(dd).on("change", sync); } catch (e) {} }
+      sync();
+      setTimeout(sync, 800);
+    } catch (e) {}
+  });
+})();
