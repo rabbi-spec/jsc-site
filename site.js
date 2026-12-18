@@ -3063,3 +3063,45 @@ window.SJCC_CONFIG = {
   setTimeout(boot, 1500);
   setTimeout(boot, 3500);
 })();
+
+/* ===== v7.9 proposal (Dec 18 2026) — CHA-113 Chai Club form page (aid 7762056), all screen sizes:
+   the green banner was pulled up under the site header with a negative margin-top (snug). On some iPhones the
+   pulled-up strip is not painted, which cut off the top of the banner ("Chai Club · Monthly Donors").
+   Instead, close the same gap by reducing #content's top margin and keep the banner's own margin-top at 0,
+   so nothing is pulled above its normal place. Desktop gets the same treatment and looks the same. Form fields, CRM sync and payment untouched. */
+(function () {
+  "use strict";
+  try {
+    var AID = "7762056";
+    if (!(location.pathname.indexOf("/aid/" + AID + "/") > -1 || document.querySelector('form[name="form_' + AID + '"]') || /\/chaiclub\/?$/i.test(location.pathname))) return;
+
+    function headerBottom() {
+      var hb = 0, all = document.querySelectorAll("body *"), vw = window.innerWidth;
+      for (var i = 0; i < all.length; i++) { var cs = getComputedStyle(all[i]); if (cs.position !== "fixed" && cs.position !== "sticky") continue; var r = all[i].getBoundingClientRect(); if (r.top <= 1 && r.width > vw * 0.8 && r.height < 260 && r.bottom > hb) hb = r.bottom; }
+      return hb;
+    }
+    function fix() {
+      var st = document.getElementById("jcc-stage"), c = document.getElementById("content");
+      if (!st || !c) return;
+      var sy = window.scrollY || window.pageYOffset || 0;
+      var mt = parseFloat(getComputedStyle(st).marginTop) || 0;
+      if (mt !== 0) st.style.marginTop = "0px";
+      if (sy > 0) return; /* measure only at the top of the page */
+      var hb = headerBottom();
+      var delta = st.getBoundingClientRect().top - hb; /* >0: gap under header, <0: banner tucked under header */
+      if (Math.abs(delta) > 0.5 && Math.abs(delta) < 400) {
+        var cm = parseFloat(getComputedStyle(c).marginTop) || 0;
+        c.style.setProperty("margin-top", (Math.round((cm - delta) * 100) / 100) + "px", "important");
+      }
+    }
+    /* the header script can resize its spacer a moment after a rotation/resize; re-check a few times */
+    function later() { [60, 300, 700, 1200, 2000].forEach(function (t) { setTimeout(fix, t); }); }
+    [0, 250, 650, 1100, 2100, 2600, 3200].forEach(function (t) { setTimeout(fix, t); });
+    window.addEventListener("load", fix);
+    window.addEventListener("resize", later);
+    window.addEventListener("orientationchange", later);
+    try { var sp = document.getElementById("sjcc-header-spacer"); if (sp && window.MutationObserver) new MutationObserver(function () { setTimeout(fix, 30); }).observe(sp, { attributes: true, attributeFilter: ["style"] }); } catch (e2) {}
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fix);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fix);
+  } catch (e) {}
+})();
