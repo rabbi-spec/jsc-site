@@ -2506,6 +2506,7 @@ window.SJCC_CONFIG = {
 
     /* --- "Billing address same as above" on every other card form --- */
     ready(function () {
+      return; /* v8.0: replaced by the universal billing same-as-above block at the end of this file */
       var fid = document.querySelector('input[name="formID"]');
       if (!fid || ["7036008", "7762056"].indexOf(String(fid.value)) >= 0) return;
       /* v7.7: a checkbox already saved in the form (e.g. New Student 5142290) is wired up instead of skipped. */
@@ -2748,4 +2749,317 @@ window.SJCC_CONFIG = {
     function start() { checkPending(); watchNewsletter(); }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   } catch (e) {}
+})();
+
+
+/* ===== v8.0 Dec 17 2026: standardized professional form design on every ChabadOne registration/payment form,
+   universal "Billing address same as above", type-ahead address suggestions (Photon), Hebrew School monthly tuition note.
+   Berel, Dec 17 2026 (t825u): same Chai Club-style look on every form, "same as above" on every billing section, and address
+   suggestions while typing. Visual/UX only: no form fields, conditions, names, CRM sync or payment processing are changed. ===== */
+(function () {
+  "use strict";
+  var PILOT_FORMS = ["7036008", "7762056"]; /* header pilot v1.1 already adds the checkbox on these two */
+  var HS_NOTE = "Monthly tuition payments will be set up by our office after registration.";
+  var HS_NOTE_FORMS = { "5142293": "12", "5142290": "66" };
+
+  function ready(fn) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else fn(); }
+  function fire(el, type) { var ev; try { ev = new Event(type, { bubbles: true }); } catch (e) { ev = document.createEvent("HTMLEvents"); ev.initEvent(type, true, false); } el.dispatchEvent(ev); }
+  function setVal(el, v) { if (!el) return; v = v == null ? "" : String(v); if (el.value === v) return; el.value = v; fire(el, "input"); fire(el, "change"); if (window.jQuery) { try { jQuery(el).trigger("change"); } catch (e) {} } }
+  function userforms() { return [].slice.call(document.querySelectorAll("form.userform-form")); }
+
+  /* ---------------- (1) design ---------------- */
+  function decorate() {
+    try {
+      var forms = userforms();
+      if (!forms.length) return;
+      if (document.documentElement.classList.contains("jsc-cc")) return; /* Chai Club keeps its own approved design */
+      document.documentElement.classList.add("jsc-fs");
+      forms.forEach(function (form) {
+        [].forEach.call(form.querySelectorAll("li.form-line"), function (li) {
+          var inp = li.querySelector(".form-input,.form-input-wide"); if (!inp) return;
+          if (inp.querySelector('input[id^="first_"]') && inp.querySelector('input[id^="last_"]')) li.classList.add("jsc-fs-name");
+          if (inp.querySelector('[id$="_area"]') && inp.querySelector('[id$="_phone"]')) li.classList.add("jsc-fs-phone");
+          if (inp.querySelector('[id$="_full"].mask-phone-number')) li.classList.add("jsc-fs-phone1");
+          if (inp.querySelector('select[id$="_month"]') && inp.querySelector('select[id$="_day"]')) li.classList.add("jsc-fs-bday");
+          if (inp.querySelector('input[autocomplete="cc-number"], input.paymentMethod')) li.classList.add("jsc-fs-payment");
+          if (li.querySelector("#total_amount")) li.classList.add("jsc-fs-total");
+          var rs = [].slice.call(inp.querySelectorAll(".form-radio-item"));
+          if (rs.length >= 2 && rs.length <= 4 && rs.every(function (r) { return (r.textContent || "").trim().length <= 22; }) && !li.classList.contains("jsc-fs-payment")) li.classList.add("jsc-fs-inline");
+        });
+        /* tuition question: radio cards */
+        [].forEach.call(form.querySelectorAll("li.form-line"), function (li) {
+          var lab = li.querySelector(".form-label-left label, .form-label-top label");
+          if (lab && /tuition|payment option/i.test(lab.textContent || "") && li.querySelector(".form-radio-item")) { li.classList.add("jsc-fs-pay"); li.classList.remove("jsc-fs-inline"); }
+        });
+      });
+      var mark = function () { [].forEach.call(document.querySelectorAll("form.userform-form .form-radio-item"), function (it) { var r = it.querySelector("input"); it.classList.toggle("jsc-fs-on", !!(r && r.checked)); }); };
+      mark();
+      if (!document.documentElement.getAttribute("data-jsc-fs-mark")) { document.documentElement.setAttribute("data-jsc-fs-mark", "1"); document.addEventListener("change", mark); }
+
+      /* Hebrew School monthly tuition note (approved in CHA-105) */
+      var fid = document.querySelector('input[name="formID"]');
+      var q = fid && HS_NOTE_FORMS[String(fid.value)];
+      if (q && !document.getElementById("hs_monthly_note")) {
+        var radios = [].slice.call(document.querySelectorAll('[name="q' + q + '_input' + q + '"]'));
+        var monthly = null;
+        radios.forEach(function (r) { if (/^\s*monthly/i.test(r.value || "")) monthly = r; });
+        if (monthly) {
+          var it = monthly.closest(".form-radio-item") || monthly.parentElement;
+          var n = document.createElement("div"); n.id = "hs_monthly_note"; n.className = "jsc-fs-monthly-note hs-monthly-note"; n.textContent = HS_NOTE;
+          var nx = it.nextElementSibling; (nx && nx.classList.contains("clearfix") ? nx : it).after(n);
+        }
+      }
+    } catch (e) {}
+  }
+
+  /* ---------------- (2) Billing address same as above ---------------- */
+  function labelOf(inp) {
+    var li = inp.closest("li.form-line") || inp.closest("li");
+    var lb = li && li.querySelector(".form-label-left label, .form-label-top label, .form-label-right label, label");
+    return lb ? lb.textContent.replace(/\*/g, "").replace(/\s+/g, " ").trim() : "";
+  }
+  var SKIP_ADDR = /\b(work|doctor|emergency|business|office|school|employer|billing|shipping|mailing)\b/i;
+  function blockOf(line1) {
+    var li = line1.closest("li.form-line") || line1.closest("li") || document;
+    return {
+      line1: line1,
+      line2: li.querySelector('input[autocomplete="address-line2"]'),
+      city: li.querySelector('input[autocomplete="address-level2"], select[autocomplete="address-level2"]'),
+      state: li.querySelector('input[autocomplete="address-level1"], select[autocomplete="address-level1"]'),
+      postal: li.querySelector('input[autocomplete="postal-code"]'),
+      country: li.querySelector('select[autocomplete="country-name"], input[autocomplete="country-name"]')
+    };
+  }
+  function pickContact(form, billLine) {
+    var lines = [].slice.call(form.querySelectorAll('input[autocomplete="address-line1"]')).filter(function (i) { return !/billing/i.test(i.getAttribute("autocomplete") || ""); });
+    if (!lines.length) return null;
+    var before = lines.filter(function (i) { return !billLine || (i.compareDocumentPosition(billLine) & Node.DOCUMENT_POSITION_FOLLOWING); });
+    var pool = before.length ? before : lines;
+    var ok = pool.filter(function (i) { return !SKIP_ADDR.test(labelOf(i)); });
+    if (!ok.length) return null;
+    var pref = null;
+    ok.forEach(function (i) { if (!pref && /^(home |street |your )?address\b/i.test(labelOf(i))) pref = i; });
+    if (!pref) ok.forEach(function (i) { if (!pref && /\b(home|street) address\b/i.test(labelOf(i))) pref = i; });
+    return blockOf(pref || ok[ok.length - 1]);
+  }
+  function billingOf(form) {
+    var line1 = form.querySelector('input[autocomplete="billing address-line1"]');
+    if (!line1) return null;
+    var tbl = line1.closest("table") || form;
+    return {
+      line1: line1,
+      city: tbl.querySelector('input[autocomplete="billing address-level2"]') || form.querySelector('input[autocomplete="billing address-level2"]'),
+      state: tbl.querySelector('input[autocomplete="billing address-level1"], select[autocomplete="billing address-level1"]') || form.querySelector('input[autocomplete="billing address-level1"]'),
+      postal: tbl.querySelector('input[autocomplete="billing postal-code"]') || form.querySelector('input[autocomplete="billing postal-code"]'),
+      country: tbl.querySelector('select[autocomplete="billing country-name"]') || form.querySelector('select[autocomplete="billing country-name"]')
+    };
+  }
+  var billings = []; /* {cb, contact, copyAll} for autocomplete sync */
+  function setupBilling(form) {
+    try {
+      var fidEl = form.querySelector('input[name="formID"]');
+      var fid = fidEl ? String(fidEl.value) : "";
+      var bill = billingOf(form);
+      if (!bill) return;
+      var contact = pickContact(form, bill.line1);
+      if (!contact) return;
+      var all = [].slice.call(form.querySelectorAll("#jsc_billing_same"));
+      var cb = all[0] || null;
+      for (var d = 1; d < all.length; d++) { var w = all[d].closest(".jsc-same-wrap") || all[d]; w.parentNode.removeChild(w); }
+      if (!cb) {
+        if (PILOT_FORMS.indexOf(fid) >= 0 && !document.getElementById("jsc_billing_same")) {
+          /* pilot runs on DOMContentLoaded too; if it did not add one, fall through and add ours */
+        }
+        var wrap = document.createElement("span"); wrap.className = "jsc-same-wrap";
+        cb = document.createElement("input"); cb.type = "checkbox"; cb.id = "jsc_billing_same";
+        var lab = document.createElement("label"); lab.htmlFor = "jsc_billing_same"; lab.textContent = "Billing address same as above";
+        wrap.appendChild(cb); wrap.appendChild(lab);
+        var headRow = null, rows = form.querySelectorAll("tr.billing_address");
+        for (var i = 0; i < rows.length; i++) { if (rows[i].querySelector("th")) { headRow = rows[i]; break; } }
+        if (headRow) { wrap.style.marginTop = "6px"; (headRow.querySelector("th") || headRow).appendChild(wrap); }
+        else bill.line1.parentNode.insertBefore(wrap, bill.line1);
+      }
+      cb.classList.remove("validate[required]");
+      if (cb.getAttribute("data-jsc-v80")) return;
+      cb.setAttribute("data-jsc-v80", "1");
+      var pilot = PILOT_FORMS.indexOf(fid) >= 0;
+      var keys = ["line1", "city", "state", "postal", "country"], syncing = false;
+      function cv(k) {
+        if (k === "line1") { var v = contact.line1.value.trim(), v2 = contact.line2 ? contact.line2.value.trim() : ""; return v2 ? v + ", " + v2 : v; }
+        var el = contact[k]; if (!el) return "";
+        if (el.tagName === "SELECT") { var o = el.options[el.selectedIndex]; return o ? (o.value || "") : ""; }
+        return el.value;
+      }
+      function copyAll() { keys.forEach(function (k) { if (bill[k]) { var v = cv(k); if (bill[k].tagName === "SELECT") setCountrySel(bill[k], v); else setVal(bill[k], v); } }); }
+      function clearAll() { keys.forEach(function (k) { if (bill[k]) setVal(bill[k], bill[k].tagName === "SELECT" ? bill[k].options[0] ? bill[k].options[0].value : "" : ""); }); }
+      billings.push({ cb: cb, contact: contact, copyAll: copyAll });
+      /* Pilot forms (7036008, 7762056): the header pilot adds its own checkbox next to the one saved in the form and
+         wires only its own. v8.0 removes the duplicate above and wires the remaining checkbox itself. To avoid two
+         handlers fighting (pilot clears on untick), the checkbox is swapped for a clean clone, which drops old listeners. */
+      if (pilot) { var clone = cb.cloneNode(true); cb.parentNode.replaceChild(clone, cb); cb = clone; billings[billings.length - 1].cb = cb; }
+      cb.addEventListener("change", function () { syncing = true; if (cb.checked) copyAll(); else clearAll(); syncing = false; });
+      ["line1", "line2", "city", "state", "postal", "country"].forEach(function (k) {
+        var el = contact[k]; if (!el) return;
+        ["input", "change"].forEach(function (t) { el.addEventListener(t, function () { if (cb.checked && !syncing) { syncing = true; copyAll(); syncing = false; } }); });
+      });
+      keys.forEach(function (k) {
+        var el = bill[k]; if (!el) return;
+        ["input", "change"].forEach(function (t) { el.addEventListener(t, function (e) { if (cb.checked && !syncing && e.isTrusted) cb.checked = false; }); });
+      });
+    } catch (e) {}
+  }
+  function setCountrySel(sel, name) {
+    if (!sel || !name) return;
+    var opts = sel.options, n = String(name).toLowerCase(), alias = { "usa": "united states", "us": "united states", "united states of america": "united states" };
+    n = alias[n] || n;
+    for (var i = 0; i < opts.length; i++) { if (opts[i].value.toLowerCase() === n || opts[i].text.toLowerCase() === n) { setVal(sel, opts[i].value); return; } }
+    if (n === "united states") { for (var j = 0; j < opts.length; j++) { var v = opts[j].value.toLowerCase(), tx = opts[j].text.toLowerCase(); if (v === "us" || v === "usa" || tx === "usa" || tx === "us") { setVal(sel, opts[j].value); return; } } }
+  }
+
+  /* ---------------- (3) type-ahead address suggestions (Photon / OpenStreetMap) ---------------- */
+  var PHOTON = "https://photon.komoot.io/api/";
+  var NH = { lat: 43.13, lon: -70.92 };
+  var STATES = { "alabama":"AL","alaska":"AK","arizona":"AZ","arkansas":"AR","california":"CA","colorado":"CO","connecticut":"CT","delaware":"DE","district of columbia":"DC","florida":"FL","georgia":"GA","hawaii":"HI","idaho":"ID","illinois":"IL","indiana":"IN","iowa":"IA","kansas":"KS","kentucky":"KY","louisiana":"LA","maine":"ME","maryland":"MD","massachusetts":"MA","michigan":"MI","minnesota":"MN","mississippi":"MS","missouri":"MO","montana":"MT","nebraska":"NE","nevada":"NV","new hampshire":"NH","new jersey":"NJ","new mexico":"NM","new york":"NY","north carolina":"NC","north dakota":"ND","ohio":"OH","oklahoma":"OK","oregon":"OR","pennsylvania":"PA","rhode island":"RI","south carolina":"SC","south dakota":"SD","tennessee":"TN","texas":"TX","utah":"UT","vermont":"VT","virginia":"VA","washington":"WA","west virginia":"WV","wisconsin":"WI","wyoming":"WY","puerto rico":"PR" };
+  var list = null, active = null, activeItems = [], activeIdx = -1, seq = 0;
+  function getList() {
+    if (list) return list;
+    list = document.createElement("ul"); list.className = "jsc-ac-list"; list.id = "jsc_ac_list"; list.hidden = true;
+    list.setAttribute("role", "listbox");
+    document.body.appendChild(list);
+    document.addEventListener("mousedown", function (e) { if (list && !list.hidden && e.target !== active && !list.contains(e.target)) hide(); });
+    window.addEventListener("resize", function () { if (active && list && !list.hidden) place(active); });
+    window.addEventListener("scroll", function () { if (active && list && !list.hidden) place(active); }, true);
+    return list;
+  }
+  function place(input) {
+    var r = input.getBoundingClientRect();
+    list.style.left = (r.left + window.pageXOffset) + "px";
+    list.style.top = (r.bottom + window.pageYOffset) + "px";
+    list.style.width = Math.max(r.width, 240) + "px";
+  }
+  function hide() { if (list) list.hidden = true; activeIdx = -1; if (active) active.setAttribute("aria-expanded", "false"); }
+  function streetOf(p) {
+    var st = p.street || ((p.osm_key === "highway" || p.type === "street") ? p.name : "");
+    if (p.housenumber && st) return p.housenumber + " " + st;
+    return st || "";
+  }
+  function cityOf(p) { return p.city || p.town || p.village || p.district || p.county || ""; }
+  function stateOf(p) { var s = p.state || ""; if ((p.countrycode || "") === "US") { var ab = STATES[s.toLowerCase()]; if (ab) return ab; } return s; }
+  function normalize(features) {
+    var seen = {}, out = [];
+    (features || []).forEach(function (f) {
+      var p = f.properties || {};
+      if (p.countrycode && p.countrycode !== "US") return;
+      var street = streetOf(p); if (!street) return;
+      var o = { street: street, city: cityOf(p), state: stateOf(p), postal: p.postcode || "", country: p.country || "United States", cc: p.countrycode || "US", name: p.name && p.name !== street ? p.name : "" };
+      var key = [o.street, o.city, o.state, o.postal].join("|").toLowerCase();
+      if (seen[key]) return; seen[key] = 1; out.push(o);
+    });
+    out.sort(function (a, b) { return (b.state === "NH") - (a.state === "NH"); });
+    return out.slice(0, 6);
+  }
+  function render(input, items, onPick) {
+    var l = getList(); active = input; activeItems = items; activeIdx = -1;
+    l.innerHTML = "";
+    if (!items.length) { hide(); return; }
+    items.forEach(function (o, idx) {
+      var li = document.createElement("li"); li.className = "jsc-ac-item"; li.setAttribute("role", "option"); li.id = "jsc_ac_opt_" + idx;
+      var m = document.createElement("span"); m.className = "jsc-ac-main"; m.textContent = o.street;
+      var s = document.createElement("span"); s.className = "jsc-ac-sub"; s.textContent = [o.city, o.state].filter(Boolean).join(", ") + (o.postal ? " " + o.postal : "");
+      li.appendChild(m); li.appendChild(s);
+      li.addEventListener("mousedown", function (e) { e.preventDefault(); onPick(o); });
+      li.addEventListener("touchend", function (e) { e.preventDefault(); onPick(o); });
+      l.appendChild(li);
+    });
+    var note = document.createElement("li"); note.className = "jsc-ac-note"; note.textContent = "Address suggestions"; note.setAttribute("aria-hidden", "true"); l.appendChild(note);
+    place(input); l.hidden = false; input.setAttribute("aria-expanded", "true");
+  }
+  function highlight(i) {
+    var els = list.querySelectorAll(".jsc-ac-item");
+    for (var k = 0; k < els.length; k++) els[k].classList.toggle("jsc-ac-active", k === i);
+    activeIdx = i;
+    if (active) active.setAttribute("aria-activedescendant", i >= 0 ? "jsc_ac_opt_" + i : "");
+  }
+  function lookup(q, cb) {
+    var my = ++seq;
+    var url = PHOTON + "?q=" + encodeURIComponent(q) + "&limit=10&lang=en&lat=" + NH.lat + "&lon=" + NH.lon;
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 4000) : null;
+    fetch(url, ctrl ? { signal: ctrl.signal, credentials: "omit" } : { credentials: "omit" }).then(function (r) {
+      if (!r.ok) throw new Error("photon " + r.status);
+      return r.json();
+    }).then(function (d) {
+      if (timer) clearTimeout(timer);
+      if (my !== seq) return;
+      cb(normalize(d && d.features));
+    }).catch(function () { if (timer) clearTimeout(timer); if (my === seq) hide(); });
+  }
+  function attachAC(input, target) {
+    if (!input || input.getAttribute("data-jsc-ac")) return;
+    input.setAttribute("data-jsc-ac", "1");
+    input.setAttribute("autocomplete", "off");
+    input.setAttribute("aria-autocomplete", "list");
+    var t = null, picked = false;
+    function choose(o) {
+      picked = true;
+      setVal(target.line1, o.street);
+      if (target.city && o.city) setVal(target.city, o.city);
+      if (target.state && o.state) setVal(target.state, o.state);
+      if (target.postal) setVal(target.postal, o.postal || "");
+      if (target.country && o.country) { if (target.country.tagName === "SELECT") setCountrySel(target.country, o.cc === "US" ? "United States" : o.country); else setVal(target.country, o.country); }
+      billings.forEach(function (b) { if (b.cb.checked && (b.contact.line1 === target.line1)) b.copyAll(); });
+      hide();
+    }
+    input.addEventListener("input", function (e) {
+      if (e && e.isTrusted === false) return;
+      clearTimeout(t);
+      var q = input.value.trim();
+      if (q.length < 3) { hide(); return; }
+      t = setTimeout(function () { lookup(q, function (items) { if (document.activeElement === input) render(input, items, choose); }); }, 280);
+    });
+    input.addEventListener("keydown", function (e) {
+      if (!list || list.hidden || active !== input) return;
+      var n = activeItems.length;
+      if (e.key === "ArrowDown") { e.preventDefault(); highlight((activeIdx + 1) % n); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); highlight((activeIdx - 1 + n) % n); }
+      else if (e.key === "Enter") { if (activeIdx >= 0) { e.preventDefault(); e.stopPropagation(); choose(activeItems[activeIdx]); } else hide(); }
+      else if (e.key === "Escape") { hide(); }
+      else if (e.key === "Tab") { hide(); }
+    });
+    input.addEventListener("blur", function () { setTimeout(function () { if (active === input) hide(); }, 150); });
+  }
+  function setupAC() {
+    try {
+      userforms().forEach(function (form) {
+        [].forEach.call(form.querySelectorAll('input[autocomplete$="address-line1"], input[data-jsc-ac]'), function (line1) {
+          var ac = line1.getAttribute("autocomplete") || "";
+          if (/billing/i.test(ac)) {
+            var tbl = line1.closest("table") || form;
+            attachAC(line1, { line1: line1,
+              city: tbl.querySelector('input[autocomplete="billing address-level2"]'),
+              state: tbl.querySelector('input[autocomplete="billing address-level1"]'),
+              postal: tbl.querySelector('input[autocomplete="billing postal-code"]'),
+              country: tbl.querySelector('select[autocomplete="billing country-name"]') });
+          } else {
+            attachAC(line1, blockOf(line1));
+          }
+        });
+      });
+      var dform = document.getElementById("js-donate-form");
+      if (dform) {
+        var a = dform.querySelector("#address, input[name=x_address]");
+        if (a) attachAC(a, { line1: a, city: dform.querySelector("#city"), state: dform.querySelector("#state"), postal: dform.querySelector("#zip"), country: dform.querySelector("#country") });
+      }
+    } catch (e) {}
+  }
+
+  function boot() {
+    decorate();
+    userforms().forEach(setupBilling);
+    setupAC();
+  }
+  ready(boot);
+  window.addEventListener("load", boot);
+  setTimeout(boot, 1500);
+  setTimeout(boot, 3500);
 })();

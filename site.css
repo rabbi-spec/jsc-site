@@ -2338,3 +2338,171 @@ html.v51-ready .v51-stack .v51-btn, html.v51-ready .v51-reviews, html.v51-ready 
   .co_dialog.js-co-dialog { max-width: 94vw !important; box-sizing: border-box !important; }
   #PopupSubscribeMessage input[type=text], #PopupSubscribeMessage input[type=email] { padding: 6px 8px !important; height: auto !important; }
 }
+
+
+/* ===== v8.0 Dec 17 2026: standardized Chai Club-style design on every registration/payment form (html.jsc-fs, added by site.js; Chai Club 7762056 keeps its own design) ===== */
+
+html.jsc-fs{--jt:#107878;--jtd:#0C5E5A;--jts:#E6F3F2;--ji:#123936;--jg:#C4893A;--jgd:#A6712C;--jbg:#F6F4EF;--jl:#E4E0D8;--jm:#5C6B6A;--jserif:"DM Serif Display",Georgia,"Times New Roman",serif;--jsans:"DM Sans","Helvetica Neue",Helvetica,Arial,sans-serif}
+html.jsc-fs,html.jsc-fs body{overflow-x:hidden}
+html.jsc-fs body{background:var(--jbg)!important}
+html.jsc-fs .body_wrapper.co_body,html.jsc-fs .body_wrapper.no-hero-image{background:transparent!important}
+html.jsc-fs article.content{background:transparent!important;border:0!important;box-shadow:none!important}
+html.jsc-fs #co_ads_container{display:none!important}
+html.jsc-fs #co_body_container,html.jsc-fs #co_content_container.content,html.jsc-fs #co_body_container .content-area-parent{max-width:960px!important;float:none!important;margin-left:auto!important;margin-right:auto!important}
+html.jsc-fs .article-header{text-align:center!important;margin:22px 0 18px!important;border:0!important}
+html.jsc-fs .article-header__title{font-family:var(--jserif)!important;font-weight:400!important;font-size:42px!important;line-height:1.1!important;color:var(--ji)!important;text-align:center!important;text-transform:none!important;letter-spacing:0!important}
+
+/* card */
+html.jsc-fs form.userform-form .form-all{max-width:920px!important;width:auto!important;margin:0 auto 50px!important;background:#fff!important;border:1px solid var(--jl)!important;border-top:4px solid var(--jg)!important;border-radius:24px!important;box-shadow:0 30px 60px rgba(11,39,36,.14)!important;padding:34px 44px 38px!important;box-sizing:border-box;font-family:var(--jsans)!important;font-size:15px!important;color:var(--ji)!important}
+html.jsc-fs form.userform-form .form-all *{box-sizing:border-box}
+html.jsc-fs form.userform-form ul.form-section{padding:0!important;margin:0!important;list-style:none}
+html.jsc-fs form.userform-form li.form-line{display:block!important;width:auto!important;margin:0 0 18px!important;padding:0!important;background:transparent!important;border:0!important;float:none!important}
+html.jsc-fs form.userform-form li.form-field-hidden,html.jsc-fs form.userform-form li.always-hidden,html.jsc-fs form.userform-form li[style*='display: none'],html.jsc-fs form.userform-form li[style*='display:none']{display:none!important}
+html.jsc-fs form.userform-form .form-radio-item[style*='display: none'],html.jsc-fs form.userform-form .form-radio-item[style*='display:none'],html.jsc-fs form.userform-form .form-checkbox-item[style*='display: none']{display:none!important}
+
+/* labels stacked above inputs */
+html.jsc-fs form.userform-form .form-label-left,html.jsc-fs form.userform-form .form-label-top,html.jsc-fs form.userform-form .form-label-right{display:block!important;float:none!important;width:auto!important;text-align:left!important;margin:0 0 8px!important;padding:0!important;font:600 14.5px/1.35 var(--jsans)!important;color:var(--ji)!important}
+html.jsc-fs form.userform-form .form-label-left label,html.jsc-fs form.userform-form .form-label-top label{font:inherit!important;color:inherit!important}
+html.jsc-fs form.userform-form .form-required{color:var(--jgd)!important;margin-left:3px}
+html.jsc-fs form.userform-form div.form-input,html.jsc-fs form.userform-form div.form-input-wide{display:block!important;float:none!important;width:auto!important;margin:0!important;padding:0!important}
+
+/* inputs */
+html.jsc-fs form.userform-form input.form-textbox,html.jsc-fs form.userform-form select.form-dropdown,html.jsc-fs form.userform-form select.form-textbox,html.jsc-fs form.userform-form textarea.form-textarea,html.jsc-fs form.userform-form input[type=text]:not(.form-radio):not(.form-checkbox),html.jsc-fs form.userform-form input[type=email],html.jsc-fs form.userform-form input[type=tel],html.jsc-fs form.userform-form input[type=number],html.jsc-fs form.userform-form input[type=mask-number]{width:100%!important;max-width:100%!important;height:48px!important;border:1.5px solid #d9d4c9!important;border-radius:12px!important;padding:0 14px!important;font:500 16px/1.2 var(--jsans)!important;color:var(--ji)!important;background:#fff!important;box-shadow:none!important;outline:0;margin:0!important}
+html.jsc-fs form.userform-form select.form-dropdown,html.jsc-fs form.userform-form select.form-textbox{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' fill='none' stroke='%23107978' stroke-width='2' stroke-linecap='round'/></svg>") no-repeat right 14px center!important;padding-right:38px!important;cursor:pointer}
+html.jsc-fs form.userform-form li select.form-dropdown{max-width:360px!important}
+html.jsc-fs form.userform-form textarea.form-textarea{height:84px!important;padding:12px 14px!important;resize:vertical}
+html.jsc-fs form.userform-form input.form-textbox:focus,html.jsc-fs form.userform-form input[type=email]:focus,html.jsc-fs form.userform-form input[type=tel]:focus,html.jsc-fs form.userform-form select:focus,html.jsc-fs form.userform-form textarea:focus{border-color:var(--jt)!important;box-shadow:0 0 0 3px rgba(16,120,120,.12)!important}
+html.jsc-fs form.userform-form .form-sub-label-container{display:inline-block;vertical-align:top;margin:0!important}
+html.jsc-fs form.userform-form .form-sub-label{display:block;margin:5px 0 0 2px!important;font:500 12px/1.2 var(--jsans)!important;color:var(--jm)!important}
+
+/* names: two columns */
+html.jsc-fs form.userform-form .jsc-fs-name .form-input .form-sub-label-container,html.jsc-fs form.userform-form .jsc-fs-name .form-input-wide .form-sub-label-container{width:calc(50% - 8px)!important}
+html.jsc-fs form.userform-form .jsc-fs-name .form-sub-label-container input.form-textbox{width:100%!important}
+html.jsc-fs form.userform-form .jsc-fs-name .form-input .form-sub-label-container:first-child,html.jsc-fs form.userform-form .jsc-fs-name .form-input-wide .form-sub-label-container:first-child{margin-right:16px!important}
+/* phones with area code */
+html.jsc-fs form.userform-form .jsc-fs-phone .dir_ltr .form-sub-label-container:first-child{width:110px!important;margin-right:12px!important}
+html.jsc-fs form.userform-form .jsc-fs-phone .dir_ltr .form-sub-label-container:nth-child(2){width:calc(100% - 122px)!important;max-width:260px!important}
+html.jsc-fs form.userform-form .jsc-fs-phone1 .dir_ltr .form-sub-label-container{width:100%!important;max-width:360px!important}
+/* dates */
+html.jsc-fs form.userform-form .datetime-fields .form-sub-label-container{width:84px!important;margin-right:10px!important}
+html.jsc-fs form.userform-form .datetime-fields .date-fields .form-sub-label-container:last-of-type{width:110px!important}
+html.jsc-fs form.userform-form .jsc-fs-bday select.form-dropdown{width:auto!important;min-width:120px!important;max-width:200px!important;margin-right:8px!important}
+
+/* addresses */
+html.jsc-fs form.userform-form table.form-address-table,html.jsc-fs form.userform-form table.form-address-table>tbody{display:block;width:100%!important;max-width:100%!important;border:0}
+html.jsc-fs form.userform-form table.form-address-table tr{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin:0 0 12px}
+html.jsc-fs form.userform-form table.form-address-table td,html.jsc-fs form.userform-form table.form-address-table th{display:block;width:auto!important;padding:0!important;border:0!important}
+html.jsc-fs form.userform-form table.form-address-table td[colspan="2"],html.jsc-fs form.userform-form table.form-address-table th[colspan="2"]{grid-column:1/-1}
+html.jsc-fs form.userform-form table.form-address-table tr[style*="display: none"],html.jsc-fs form.userform-form table.form-address-table tr.hide,html.jsc-fs form.userform-form table.form-address-table tr[style*="display:none"]{display:none!important}
+html.jsc-fs form.userform-form table.form-address-table .form-sub-label-container{display:block!important;width:100%!important}
+html.jsc-fs form.userform-form table.form-address-table select{max-width:100%!important}
+
+/* radios & checkboxes */
+html.jsc-fs form.userform-form .form-radio-item,html.jsc-fs form.userform-form .form-checkbox-item{display:flex!important;align-items:flex-start;gap:10px;float:none!important;margin:0 0 8px!important;font:500 15px/1.45 var(--jsans)!important;color:var(--ji)!important}
+html.jsc-fs form.userform-form .form-radio-item input,html.jsc-fs form.userform-form .form-checkbox-item input{width:19px!important;height:19px!important;margin:2px 0 0!important;accent-color:var(--jt);flex:0 0 auto}
+html.jsc-fs form.userform-form .form-radio-item label,html.jsc-fs form.userform-form .form-checkbox-item label{font:inherit!important;color:inherit!important;margin:0!important;float:none!important;cursor:pointer}
+html.jsc-fs form.userform-form .clearfix{display:none!important}
+html.jsc-fs form.userform-form .jsc-fs-inline .form-single-column{display:flex;flex-wrap:wrap;gap:10px}
+html.jsc-fs form.userform-form .jsc-fs-inline .form-radio-item{border:1.5px solid #d9d4c9;border-radius:12px;padding:11px 18px;background:#fff;margin:0!important;align-items:center;font-weight:600}
+html.jsc-fs form.userform-form .jsc-fs-inline .form-radio-item input{margin-top:0!important}
+html.jsc-fs form.userform-form .jsc-fs-inline .form-radio-item.jsc-fs-on{border-color:var(--jt);background:#f4faf9;box-shadow:0 0 0 3px rgba(16,120,120,.10)}
+
+/* section headings */
+html.jsc-fs form.userform-form li:has(> .form-header-group){margin:0 0 18px!important}
+html.jsc-fs form.userform-form li:has(> .form-header-group) ~ li:has(> .form-header-group){border-top:1px solid var(--jl)!important;padding-top:28px!important;margin-top:30px!important}
+html.jsc-fs form.userform-form .form-header-group{display:flex;align-items:center;gap:12px;border:0!important;background:transparent!important;padding:0!important;margin:0!important}
+html.jsc-fs form.userform-form .form-header-group:before{counter-increment:jscfsstep;content:counter(jscfsstep);flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--jt);color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 14px/1 var(--jsans)}
+html.jsc-fs form.userform-form .form-all{counter-reset:jscfsstep}
+html.jsc-fs form.userform-form h2.form-header{font-family:var(--jserif)!important;font-weight:400!important;font-size:26px!important;line-height:1.2!important;margin:0!important;padding:0!important;color:var(--ji)!important;text-transform:none!important;letter-spacing:0!important;background:transparent!important;border:0!important}
+
+/* info text */
+html.jsc-fs form.userform-form .form-html,html.jsc-fs form.userform-form .form-html p{font:500 15px/1.6 var(--jsans)!important;color:var(--ji)!important}
+html.jsc-fs form.userform-form li.jsc-fs-infobox .form-html{background:var(--jts);border-radius:14px;padding:14px 18px}
+html.jsc-fs form.userform-form li#id_1 .form-html,html.jsc-fs form.userform-form li#id_1{font-size:15px}
+.jsc-fs-monthly-note{display:block;margin:-2px 0 12px 29px;font:500 13.5px/1.45 var(--jsans,inherit);color:#0C5E5A;background:#E6F3F2;border-radius:10px;padding:9px 12px;max-width:560px}
+
+/* tuition options as cards */
+html.jsc-fs form.userform-form .jsc-fs-pay .form-radio-item{border:1.5px solid #d9d4c9;border-radius:14px;padding:14px 16px;background:#fff;align-items:center;font-weight:600;margin:0 0 10px!important}
+html.jsc-fs form.userform-form .jsc-fs-pay .form-radio-item input{margin-top:0!important;width:20px!important;height:20px!important}
+html.jsc-fs form.userform-form .jsc-fs-pay .form-radio-item.jsc-fs-on{border-color:var(--jt);background:#f4faf9;box-shadow:0 0 0 3px rgba(16,120,120,.10)}
+
+/* total */
+html.jsc-fs form.userform-form .jsc-fs-total{display:flex!important;align-items:center;justify-content:space-between;gap:16px;border-radius:16px!important;background:linear-gradient(180deg,#fbf9f4,#f6f1e6)!important;border:1px solid #eadfc8!important;padding:16px 20px!important;margin:26px 0 18px!important}
+html.jsc-fs form.userform-form .jsc-fs-total .form-label-left,html.jsc-fs form.userform-form .jsc-fs-total .form-label-top{margin:0!important;font:500 15px/1.2 var(--jsans)!important;color:var(--jm)!important}
+html.jsc-fs form.userform-form #total_amount{font-family:var(--jserif)!important;font-size:30px!important;color:var(--ji)!important}
+
+/* payment */
+html.jsc-fs form.userform-form .jsc-fs-payment td.form-payment-methods:empty{display:none!important}
+html.jsc-fs form.userform-form .jsc-fs-payment th{text-align:left!important;padding:6px 0 10px!important;font:700 15px/1.2 var(--jsans)!important;color:var(--ji)!important;background:transparent!important;border:0!important}
+html.jsc-fs form.userform-form .jsc-fs-payment .cc-icons{margin:4px 0 8px}
+html.jsc-fs form.userform-form .jsc-same-wrap{display:flex!important;align-items:center;gap:8px;margin:8px 0 4px!important;font:500 14px/1.3 var(--jsans)!important;color:var(--jtd)}
+html.jsc-fs form.userform-form .jsc-same-wrap input{width:18px!important;height:18px!important;accent-color:var(--jt);margin:0!important}
+
+/* submit */
+html.jsc-fs form.userform-form .form-buttons-wrapper{text-indent:0!important;text-align:center!important;padding:0!important;margin:26px 0 0!important;border:0!important}
+html.jsc-fs form.userform-form button.form-submit-button{display:inline-flex!important;align-items:center;justify-content:center;min-width:320px;height:auto!important;background:linear-gradient(135deg,#C4893A,#D9A353)!important;color:#fff!important;font:700 15px/1 var(--jsans)!important;letter-spacing:.12em!important;text-transform:uppercase!important;padding:19px 38px!important;border-radius:999px!important;border:0!important;box-shadow:0 12px 26px rgba(0,0,0,.18)!important;cursor:pointer;background-image:linear-gradient(135deg,#C4893A,#D9A353)!important}
+
+@media (max-width:760px){
+  html.jsc-fs .article-header__title{font-size:32px!important}
+  html.jsc-fs form.userform-form .form-all{margin:0 8px 36px!important;padding:24px 16px 28px!important;border-radius:20px!important}
+  html.jsc-fs form.userform-form h2.form-header{font-size:22px!important}
+  html.jsc-fs form.userform-form li select.form-dropdown{max-width:100%!important}
+  html.jsc-fs form.userform-form .jsc-fs-name .form-input .form-sub-label-container,html.jsc-fs form.userform-form .jsc-fs-name .form-input-wide .form-sub-label-container{width:100%!important;margin-right:0!important;margin-bottom:8px!important}
+  html.jsc-fs form.userform-form table.form-address-table tr{grid-template-columns:1fr;gap:10px 0}
+  html.jsc-fs form.userform-form button.form-submit-button{min-width:0;width:100%}
+  .jsc-fs-monthly-note{margin-left:0}
+}
+
+/* Hebrew School minisite fixes its content at 945px, so phones scroll sideways today. Fit the phone instead (preview). */
+@media (max-width:980px){
+  html.jsc-fs div#chabad_body_content,html.jsc-fs #ContentArea,html.jsc-fs #content_page_full,html.jsc-fs .master-content-wrapper,html.jsc-fs #co_body_container,html.jsc-fs #ContentBody,html.jsc-fs .content-area-parent,html.jsc-fs #cco_body,html.jsc-fs #co_content_container,html.jsc-fs article.content,html.jsc-fs #formContainer{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box}
+  html.jsc-fs img{max-width:100%!important;height:auto!important}
+}
+
+/* ===== v8.0 additions on top of the Hebrew School preview design ===== */
+/* section headers that ChabadOne hides by condition (e.g. "Returning Student #2") stay hidden */
+html.jsc-fs form.userform-form li.form-field-hidden,html.jsc-fs form.userform-form li.form-input-wide.form-field-hidden,html.jsc-fs form.userform-form li[style*='display: none'],html.jsc-fs form.userform-form li[style*='display:none'],html.jsc-fs form.userform-form ul.form-section>li[style*="display:none"]{display:none!important}
+html.jsc-fs form.userform-form ul.form-section>li[style="display:none"],html.jsc-fs form.userform-form ul.form-section>li[style="display: none"]{display:none!important}
+html.jsc-fs form.userform-form li.form-input-wide:not(.form-line){display:block;margin:0 0 18px;padding:0;list-style:none}
+/* hidden conditional blocks inside a line */
+html.jsc-fs form.userform-form .form-html img{max-width:100%!important;height:auto!important}
+
+/* payment: nested credit-card table */
+html.jsc-fs form.userform-form table.form-address-table table,html.jsc-fs form.userform-form table.form-address-table table>tbody{display:block;width:100%!important;max-width:100%!important;border:0}
+html.jsc-fs form.userform-form table.form-address-table table tr{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin:0 0 12px}
+html.jsc-fs form.userform-form table.form-address-table table td,html.jsc-fs form.userform-form table.form-address-table table th{display:block;width:auto!important;padding:0!important;border:0!important}
+html.jsc-fs form.userform-form table.form-address-table table td[colspan="2"],html.jsc-fs form.userform-form table.form-address-table table td[colspan=""],html.jsc-fs form.userform-form table.form-address-table table td:only-child{grid-column:1/-1}
+html.jsc-fs form.userform-form table.form-address-table table tr.credit_card.hide,html.jsc-fs form.userform-form table.form-address-table tr.credit_card.hide,html.jsc-fs form.userform-form table.form-address-table tr.paypal.hide,html.jsc-fs form.userform-form table.form-address-table tr.billing_address.hide,html.jsc-fs form.userform-form table.form-address-table tr.echeck.hide{display:none!important}
+html.jsc-fs form.userform-form table.form-address-table .form-sub-label-container{display:block!important;width:100%!important}
+html.jsc-fs form.userform-form table.form-address-table tr.credit_card th,html.jsc-fs form.userform-form table.form-address-table tr.billing_address th{ text-align:left!important;padding:10px 0 8px!important;font:700 15px/1.3 var(--jsans)!important;color:var(--ji)!important;background:transparent!important;border:0!important}
+html.jsc-fs form.userform-form table.form-address-table td.form-payment-methods:empty{display:none!important}
+html.jsc-fs form.userform-form table.form-address-table td.form-payment-methods .form-radio-item{display:inline-flex!important;margin:0 18px 8px 0!important}
+html.jsc-fs form.userform-form .cc-icons{margin:4px 0 8px}
+html.jsc-fs form.userform-form select.form-textbox{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' fill='none' stroke='%23107978' stroke-width='2' stroke-linecap='round'/></svg>") no-repeat right 14px center!important;padding-right:38px!important;cursor:pointer}
+
+/* total row */
+html.jsc-fs form.userform-form li.jsc-fs-total{display:flex!important;align-items:center;justify-content:space-between;gap:16px;border-radius:16px!important;background:linear-gradient(180deg,#fbf9f4,#f6f1e6)!important;border:1px solid #eadfc8!important;padding:16px 20px!important;margin:26px 0 18px!important}
+html.jsc-fs form.userform-form li.jsc-fs-total .form-label-left,html.jsc-fs form.userform-form li.jsc-fs-total .form-label-top{margin:0!important;font:500 15px/1.2 var(--jsans)!important;color:var(--jm)!important}
+html.jsc-fs form.userform-form #total_amount{font-family:var(--jserif)!important;font-size:30px!important;color:var(--ji)!important}
+
+/* same-as checkbox */
+html.jsc-fs form.userform-form .jsc-same-wrap,form.userform-form .jsc-same-wrap{display:flex!important;align-items:center;gap:8px;margin:8px 0 4px!important;font:500 14px/1.3 var(--jsans,"DM Sans",Arial,sans-serif)!important;color:#0C5E5A}
+html.jsc-fs form.userform-form .jsc-same-wrap input,.jsc-same-wrap input#jsc_billing_same{width:18px!important;height:18px!important;accent-color:#107878;margin:0!important}
+
+/* errors */
+html.jsc-fs form.userform-form .form-error-message,html.jsc-fs form.userform-form .form-warning{border-radius:12px!important}
+html.jsc-fs form.userform-form .form-line-error input.form-textbox,html.jsc-fs form.userform-form input.form-validation-error{border-color:#c0392b!important}
+
+/* address suggestions dropdown */
+.jsc-ac-list{position:absolute;z-index:2147483000;margin:4px 0 0;padding:6px;list-style:none;background:#fff;border:1px solid #E4E0D8;border-radius:12px;box-shadow:0 14px 34px rgba(11,39,36,.18);font:500 14.5px/1.35 "DM Sans","Helvetica Neue",Arial,sans-serif;color:#123936;max-height:290px;overflow:auto;box-sizing:border-box;min-width:220px}
+.jsc-ac-list[hidden]{display:none!important}
+.jsc-ac-item{padding:9px 11px;border-radius:8px;cursor:pointer}
+.jsc-ac-item .jsc-ac-main{display:block;font-weight:600}
+.jsc-ac-item .jsc-ac-sub{display:block;font-size:12.5px;color:#5C6B6A;margin-top:1px}
+.jsc-ac-item.jsc-ac-active,.jsc-ac-item:hover{background:#E6F3F2}
+.jsc-ac-note{padding:6px 11px 3px;font-size:11px;color:#8a9694;text-align:right}
+
+@media (max-width:760px){
+  html.jsc-fs form.userform-form table.form-address-table table tr{grid-template-columns:1fr;gap:10px 0}
+  html.jsc-fs form.userform-form .jsc-fs-name .form-input .form-sub-label-container,html.jsc-fs form.userform-form .jsc-fs-name .form-input-wide .form-sub-label-container{width:100%!important;margin-right:0!important;margin-bottom:8px!important}
+}
