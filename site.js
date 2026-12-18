@@ -3105,3 +3105,47 @@ window.SJCC_CONFIG = {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fix);
   } catch (e) {}
 })();
+
+
+/* ---- v8.2 (Dec 18, 2026): Jewish Women's Circle form (4764058) - past events 1-4 shown gray, "Already happened", unclickable. Approved by Berel. ---- */
+(function () {
+  "use strict";
+  try {
+    var f = document.querySelector('form.userform-form input[name="formID"]');
+    var isJWC = (f && String(f.value) === "4764058") || /aid\/4764058\//.test(location.pathname);
+    if (!isJWC) return;
+    if (document.getElementById("jwc-past-css")) return;
+    var st = document.createElement("style"); st.id = "jwc-past-css";
+    st.textContent = '\nhtml.jsc-fs body form.userform-form li.form-line.jwc-past, html.jsc-fs body form.userform-form li.form-line.jwc-past-sponsor{\n  background:#e9ebe9 !important; cursor:not-allowed !important;\n  \n  box-sizing:border-box !important;\n}\nhtml.jsc-fs body form.userform-form li.form-line.jwc-past{\n  border-radius:12px 12px 0 0 !important; margin:10px 0 0 !important; padding-top:12px !important; padding-bottom:6px !important; margin-left:-14px !important; margin-right:-14px !important; padding-left:14px !important; padding-right:14px !important;\n}\nhtml.jsc-fs body form.userform-form li.form-line.jwc-past-sponsor{\n  border-radius:0 0 12px 12px !important; margin:0 0 18px !important; padding-top:2px !important; padding-bottom:12px !important; margin-left:-14px !important; margin-right:-14px !important; padding-left:14px !important; padding-right:14px !important;\n}\nhtml.jsc-fs body form.userform-form li.form-line.jwc-past .form-label-left label,\nhtml.jsc-fs body form.userform-form li.form-line.jwc-past-sponsor .form-label-left label,\nhtml.jsc-fs body form.userform-form li.form-line.jwc-past .form-sub-label,\nhtml.jsc-fs body form.userform-form li.form-line.jwc-past-sponsor .form-radio-item label,\nhtml.jsc-fs body form.userform-form li.form-line.jwc-past-sponsor .form-radio-item label span{ color:#8b918e !important; }\nhtml.jsc-fs body form.userform-form li.form-line.jwc-past select.form-dropdown{\n  background-color:#dfe2df !important; border-color:#cfd3cf !important; color:#8b918e !important; cursor:not-allowed !important; pointer-events:none !important; opacity:1 !important;\n}\nhtml.jsc-fs body form.userform-form li.form-line.jwc-past-sponsor .form-radio-item,\nhtml.jsc-fs body form.userform-form li.form-line.jwc-past-sponsor .form-radio-item label{\n  background:#e3e5e3 !important; border-color:#d2d6d2 !important; cursor:not-allowed !important; pointer-events:none !important;\n}\nhtml.jsc-fs body form.userform-form li.form-line.jwc-past-sponsor input.form-radio{ pointer-events:none !important; cursor:not-allowed !important; }\nhtml.jsc-fs body form.userform-form li.form-line.jwc-past .jwc-past-badge{\n  display:inline-block; margin-left:8px; padding:2px 9px; border-radius:999px; background:#cfd3cf; color:#565c59 !important;\n  font-size:12px; font-weight:600; line-height:1.5; letter-spacing:.2px; vertical-align:middle; white-space:nowrap;\n}\n';
+    (document.head || document.documentElement).appendChild(st);
+
+  var EVENTS=["56", "35", "57", "58"], SPONSORS=["32", "42", "45", "48"];
+  function lock(li){
+    li.querySelectorAll('select, input').forEach(function(el){
+      if (el.tagName==='SELECT'){ el.selectedIndex=0; el.value=''; }
+      else if (el.type==='radio'||el.type==='checkbox'){ el.checked=false; }
+      el.disabled=true; el.setAttribute('aria-disabled','true'); el.tabIndex=-1;
+    });
+  }
+  function block(e){ var li=e.target.closest && e.target.closest('li.jwc-past, li.jwc-past-sponsor'); if(li){ e.preventDefault(); e.stopPropagation(); if(e.stopImmediatePropagation) e.stopImmediatePropagation(); } }
+  ['mousedown','click','touchstart','keydown','change','input','focus'].forEach(function(t){ document.addEventListener(t, block, true); });
+  function apply(){
+    EVENTS.forEach(function(q){
+      var li=document.getElementById('id_'+q); if(!li||li.classList.contains('jwc-past')) return;
+      li.classList.add('jwc-past'); li.setAttribute('aria-disabled','true');
+      var lab=li.querySelector('.form-label-left > label'); 
+      if(lab && !lab.querySelector('.jwc-past-badge')){ var b=document.createElement('span'); b.className='jwc-past-badge'; b.textContent='Already happened'; lab.appendChild(b); }
+      lock(li);
+    });
+    SPONSORS.forEach(function(q){
+      var li=document.getElementById('id_'+q); if(!li||li.classList.contains('jwc-past-sponsor')) return;
+      li.classList.add('jwc-past-sponsor'); li.setAttribute('aria-disabled','true');
+      lock(li);
+    });
+  }
+  function recalc(){ try{ if(window.jQuery){ jQuery('.form-dropdown, .form-radio').first().trigger('change'); } }catch(e){} }
+  function start(){ apply(); setTimeout(apply,1500); setTimeout(apply,4000); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', start); else start();
+
+  } catch (e) {}
+})();
