@@ -1693,7 +1693,7 @@ window.SJCC_CONFIG = {
       platinum: ["Steve & Leah Weinstock"],
       gold:     ["Akiva Silberstein", "Eitan Hirsch", "Dalia Rubinfeld"],
       silver:   ["Menachem & Mushky Goldberg", "David & Rena Kaplowitz", "Pamela & Stephen Giguere", "Ilana Sternberg"],
-      bronze:   ["Lola Combs", "Kim Tremblay", "Yisroel Lerman", "Shmuel Tewel"]
+      bronze:   ["Lola Combs", "Kim Tremblay", "Yisroel Lerman", "Shmuel Tewel", "Helena & Richard England"]
     };
     var EMPTY = { platinum: "Be the first <b>Platinum</b> partner &mdash; your name could be here" };
     var LEVELS = [["platinum", "Platinum", "P"], ["gold", "Gold", "G"], ["silver", "Silver", "S"], ["bronze", "Bronze", "B"]];
@@ -1883,7 +1883,7 @@ window.SJCC_CONFIG = {
       platinum: ["Steve & Leah Weinstock"],
       gold:     ["Akiva Silberstein", "Eitan Hirsch", "Dalia Rubinfeld"],
       silver:   ["Menachem & Mushky Goldberg", "David & Rena Kaplowitz", "Pamela & Stephen Giguere", "Ilana Sternberg"],
-      bronze:   ["Lola Combs", "Kim Tremblay", "Yisroel Lerman", "Shmuel Tewel"]
+      bronze:   ["Lola Combs", "Kim Tremblay", "Yisroel Lerman", "Shmuel Tewel", "Helena & Richard England"]
     };
     var LEVELS = [["platinum", "Platinum", "P"], ["gold", "Gold", "G"], ["silver", "Silver", "S"], ["bronze", "Bronze", "B"]];
     var TIERS = [
@@ -2078,7 +2078,7 @@ window.SJCC_CONFIG = {
       platinum: ["Steve & Leah Weinstock"],
       gold:     ["Akiva Silberstein", "Eitan Hirsch", "Dalia Rubinfeld", "Talia Rosenberg"],
       silver:   ["Menachem & Mushky Goldberg", "David & Rena Kaplowitz", "Pamela & Stephen Giguere", "Ilana Sternberg"],
-      bronze:   ["Lola Combs", "Kim Tremblay", "Yisroel Lerman", "Shmuel Tewel"]
+      bronze:   ["Lola Combs", "Kim Tremblay", "Yisroel Lerman", "Shmuel Tewel", "Helena & Richard England"]
     };
     var LEVELS = [["platinum", "Platinum", "P"], ["gold", "Gold", "G"], ["silver", "Silver", "S"], ["bronze", "Bronze", "B"]];
     function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
