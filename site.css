@@ -2399,7 +2399,7 @@ html.jsc-fs form.userform-form table.form-address-table select{max-width:100%!im
 
 /* radios & checkboxes */
 html.jsc-fs form.userform-form .form-radio-item,html.jsc-fs form.userform-form .form-checkbox-item{display:flex!important;align-items:flex-start;gap:10px;float:none!important;margin:0 0 8px!important;font:500 15px/1.45 var(--jsans)!important;color:var(--ji)!important}
-html.jsc-fs form.userform-form .form-radio-item input,html.jsc-fs form.userform-form .form-checkbox-item input{width:19px!important;height:19px!important;margin:2px 0 0!important;accent-color:var(--jt);flex:0 0 auto}
+html.jsc-fs form.userform-form .form-radio-item input:not(.form-radio-other-input),html.jsc-fs form.userform-form .form-checkbox-item input:not(.form-checkbox-other-input){width:19px!important;height:19px!important;margin:2px 0 0!important;accent-color:var(--jt);flex:0 0 auto}
 html.jsc-fs form.userform-form .form-radio-item label,html.jsc-fs form.userform-form .form-checkbox-item label{font:inherit!important;color:inherit!important;margin:0!important;float:none!important;cursor:pointer}
 html.jsc-fs form.userform-form .clearfix{display:none!important}
 html.jsc-fs form.userform-form .jsc-fs-inline .form-single-column{display:flex;flex-wrap:wrap;gap:10px}
