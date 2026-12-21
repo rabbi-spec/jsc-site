@@ -1709,7 +1709,7 @@ window.SJCC_CONFIG = {
       var b = document.body;
       if (!b || !b.classList.contains("home")) return false;
       var path = (location.pathname || "/").toLowerCase().replace(/\/+$/, "") || "/";
-      if (!(path === "/" || path === "/index.htm" || path === "/default.htm")) return false;
+      if (!(path === "/" || path === "/index.htm" || path === "/default.htm" || path === "/default.asp" || path === "/index.asp")) return false;
       if (/page not found/i.test(document.title || "")) return false;
       return true;
     }
