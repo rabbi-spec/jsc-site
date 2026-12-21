@@ -1115,18 +1115,18 @@ window.SJCC_CONFIG = {
     /* Fallback only. Normally the folder is found from this script's own address (same commit as site.js). */
     baseFallback: "https://cdn.jsdelivr.net/gh/rabbi-spec/jsc-site@COMMIT_SHA/photos/",
     items: [
+      { f: "w21-02.jpg", w: 900, h: 1200, alt: "Hebrew School girl working on a sticker craft at her table" },
+      { f: "p01.jpg", w: 1200, h: 900, alt: "Women smiling with their clay bowls at Pottery and Purpose" },
+      { f: "w21-01.jpg", w: 1200, h: 900, alt: "Young Hebrew School kids sitting together on colorful mats" },
       { f: "n01.jpg", w: 1200, h: 932, alt: "Little boy laughing in the ball pit at Hebrew School" },
-      { f: "p03.jpg", w: 1200, h: 900, alt: "Hebrew School kids working together at their table" },
-      { f: "p01.jpg", w: 1200, h: 900,  alt: "Women smiling with their clay bowls at Pottery and Purpose" },
-      { f: "n03.jpg", w: 1024, h: 768, alt: "Hebrew School kids doing a hands-on science project" },
       { f: "p06.jpg", w: 1200, h: 900, alt: "Two women smiling with their clay bowls at Pottery and Purpose" },
-      { f: "p02.jpg", w: 900,  h: 1200, alt: "Smiling Hebrew School boy playing with dominoes" },
-      { f: "n05.jpg", w: 768, h: 1024, alt: "Hebrew School girl holding her balloon craft" },
-      { f: "p04.jpg", w: 768,  h: 1024, alt: "Two women laughing on a camel in Israel" },
-      { f: "p05.jpg", w: 900, h: 1200, alt: "Hebrew School girl holding her craft kit" },
-      { f: "p07.jpg", w: 1200, h: 900,  alt: "Two Hebrew School girls smiling at their table" },
+      { f: "w21-03.jpg", w: 900, h: 1200, alt: "Hebrew School boy coloring Avraham and Sarah's tent with a helper" },
+      { f: "p04.jpg", w: 768, h: 1024, alt: "Two women laughing on a camel in Israel" },
+      { f: "n03.jpg", w: 1024, h: 768, alt: "Hebrew School kids doing a hands-on science project" },
+      { f: "w21-04.jpg", w: 900, h: 1200, alt: "Hebrew School kids doing crafts at their table" },
       { f: "p09.jpg", w: 1200, h: 900, alt: "Friends smiling at Pottery and Purpose" },
-      { f: "p10.jpg", w: 900,  h: 1200, alt: "Hebrew School girl holding her Torah Is My Guide set" }
+      { f: "p02.jpg", w: 900, h: 1200, alt: "Smiling Hebrew School boy playing with dominoes" },
+      { f: "n05.jpg", w: 768, h: 1024, alt: "Hebrew School girl holding her balloon craft" }
     ],
     facebookUrl: "https://www.facebook.com/JewishSeacoast/photos",
     facebookCta: "More photos on Facebook"
