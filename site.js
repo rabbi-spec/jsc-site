@@ -2880,6 +2880,18 @@ window.SJCC_CONFIG = {
         else bill.line1.parentNode.insertBefore(wrap, bill.line1);
       }
       cb.classList.remove("validate[required]");
+      /* Dec 21 2026 fix: the checkbox has no name, so once ChabadOne marks the Payment question required
+         (e.g. Teen Shabbaton after "Number of Teens" is chosen) it adds validate[required] to this checkbox and
+         its required-checkbox check can never pass. no-validation makes ChabadOne's requireField skip it. */
+      cb.classList.add("no-validation");
+      if (!cb.getAttribute("data-jsc-noval")) {
+        cb.setAttribute("data-jsc-noval", "1");
+        try {
+          new MutationObserver(function () {
+            if (/validate\[/.test(cb.className)) { cb.className = cb.className.replace(/\s*validate\[[^\]]*\]/g, "").replace(/\s*form-validation-error/g, ""); cb.errored = false; }
+          }).observe(cb, { attributes: true, attributeFilter: ["class"] });
+        } catch (e) {}
+      }
       if (cb.getAttribute("data-jsc-v80")) return;
       cb.setAttribute("data-jsc-v80", "1");
       var pilot = PILOT_FORMS.indexOf(fid) >= 0;
