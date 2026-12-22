@@ -3195,3 +3195,413 @@ window.SJCC_CONFIG = {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", faqFallback);
   else faqFallback();
 })();
+
+/* === v8.6 Invisible SEO Enhancements === */
+/* === v8.6 Behind-the-scenes SEO enhancements (Berel approved Dec 21 2026: audit items 1, 2, 3) ===
+   Invisible only: nothing here changes what visitors see.
+   1) Fallback <title> / <meta name="description"> by page AID. The title is only replaced when the
+      current one is the generic ChabadOne default ("<Page> - Seacoast Chabad Jewish Center") or is
+      doubled ("X - X - ..."); a title already customised in ChabadOne is kept. A description is only
+      added when the page has none. og:title / twitter tags are not touched.
+   2) Invisible JSON-LD: FAQPage on the FAQ (built from the live <details>/<summary> Q&As),
+      EducationalOrganization on the Schnur Family Hebrew School (5919486), ContactPage on Contact Us,
+      and a BreadcrumbList with full https URLs (ChabadOne's own, which uses relative @ids, is replaced
+      in place so there is never a second, conflicting breadcrumb).
+   3) alt text for the site logo, the homepage hero tiles and images that have no alt attribute;
+      http:// links to jewishseacoast.com (and the Contact map links) upgraded to https://;
+      a visually hidden <h1> on the homepage when it has none; on Chai Club (7762056) the duplicate
+      <h1> is demoted to <h2 role="heading" aria-level="2"> (the hidden ChabadOne page title when the
+      visible hero heading is present, so the styled hero <h1> keeps its look).
+   Never touches: robots/noindex tags, canonical links, or the item-4 pages (old Hebrew School 5561554,
+   Tourist Info 4195167, old Chai Club 4249917, the Donate pages, past Chanukah pages).
+   Standalone IIFE, ES5 syntax, safe to append to site.js. */
+(function () {
+  "use strict";
+  if (window.__jscSeoV86) return;
+  window.__jscSeoV86 = true;
+
+  var ORIGIN = "https://www.jewishseacoast.com";
+  var BRAND = "Seacoast Chabad Jewish Center";
+  var SYNAGOGUE_ID = ORIGIN + "/#synagogue";
+  var MARK = "data-jsc-seo";
+
+  /* Pages excluded by audit item 4: left exactly as they are. */
+  var EXCLUDED = {
+    "5561554": 1, "4195167": 1, "4249917": 1,
+    "4970020": 1, "4238509": 1, "4249853": 1, "5142296": 1,
+    "5685219": 1, "6195991": 1, "6166855": 1, "5685213": 1, "7616073": 1, "7637105": 1,
+    "5685188": 1, "7591341": 1
+  };
+
+  /* Fallback titles / descriptions (same text as chabadone-page-meta.json). */
+  var META = {
+    "4199141": { title: "Jewish Community Programs \u2013 Seacoast NH | Seacoast Chabad",
+      description: "Programs and activities for all ages at Seacoast Chabad Jewish Center in Newington, NH: Hebrew School, Jewish Women's Circle, YJP, C-Teens, Mommy & Me and more." },
+    "7419777": { title: "Shabbat Services in Seacoast NH | Seacoast Chabad Jewish Center",
+      description: "Join warm, welcoming Shabbat services every Saturday at 10:30 AM, followed by Kiddush, at Seacoast Chabad Jewish Center in Newington, NH. Everyone is welcome." },
+    "5587445": { title: "Shabbat & Prayer Times \u2013 Newington, NH Seacoast | Seacoast Chabad",
+      description: "Shabbat morning service at 10:30 AM, followed by Kiddush, at Seacoast Chabad Jewish Center, 2299 Woodbury Ave, Newington, NH. Call 603-584-4111 about Kiddush." },
+    "4869140": { title: "Sponsor a Shabbat Kiddush \u2013 Seacoast NH | Seacoast Chabad",
+      description: "Sponsor a Shabbat Kiddush at Seacoast Chabad Jewish Center in Newington, NH, in honor or in memory of a loved one or special occasion, at the level you choose." },
+    "5919486": { title: "Hebrew School in Seacoast NH | Schnur Family Hebrew School",
+      description: "Schnur Family Hebrew School of the Arts: Sunday Hebrew school for ages 3\u201313, 10 AM\u201312 PM, in Newington, NH, serving Seacoast families. Register for 2026\u20132027." },
+    "5142215": { title: "About the Hebrew School \u2013 Schnur Family Hebrew School of the Arts",
+      description: "Meet the Schnur Family Hebrew School of the Arts in Newington, NH, and read a welcome from Rochy Slavaticki, Hebrew School of the Arts Director." },
+    "7419772": { title: "Young Jewish Professionals (YJP) \u2013 Seacoast NH | Seacoast Chabad",
+      description: "Young Jewish Professionals (YJP) of the Seacoast: social, cultural and holiday events for Jewish adults in their 20s and 30s across Seacoast New Hampshire." },
+    "7419750": { title: "Jewish Women's Circle \u2013 Seacoast NH | Seacoast Chabad",
+      description: "The Jewish Women's Circle meets monthly on Thursdays at 6 PM for Jewish learning and hands-on art projects at Seacoast Chabad Jewish Center in Newington, NH." },
+    "4764058": { title: "JWC Events & Registration \u2013 Jewish Women's Circle, Seacoast NH",
+      description: "Register for upcoming Jewish Women's Circle events at Seacoast Chabad Jewish Center in Newington, NH: monthly Thursday evening gatherings with learning and art." },
+    "4195324": { title: "Jewish Holiday Celebrations \u2013 Seacoast NH | Seacoast Chabad",
+      description: "Celebrate Jewish holidays with Seacoast Chabad in Newington, NH: High Holiday services, Sukkah parties, Chanukah menorah lighting, Purim and the Passover Seder." },
+    "7655759": { title: "Visiting the Seacoast NH? Kosher Food & Shabbat | Seacoast Chabad",
+      description: "Visiting New Hampshire's Seacoast? Find kosher food, Shabbat services, nearby lodging and answers for visitors at Seacoast Chabad Jewish Center in Newington." },
+    "contact": { title: "Contact Us \u2013 Seacoast Chabad Jewish Center, Newington NH",
+      description: "Contact Seacoast Chabad Jewish Center, 2299 Woodbury Avenue Suite 5, Newington, NH 03801. Call 603-584-4111 or send us a message and we will be glad to help." },
+    "4127210": { title: "About Us \u2013 Jewish Community in Seacoast NH | Seacoast Chabad",
+      description: "Seacoast Chabad Jewish Center is a home for Jewish celebration and education for the Seacoast NH community and local students. A place for all Jews, no labels." },
+    "4133024": { title: "FAQ \u2013 Chabad & Jewish Life in Seacoast NH | Seacoast Chabad",
+      description: "Answers to common questions about Chabad and Jewish life in Seacoast New Hampshire, including how many Jewish people live on the Seacoast. Everyone is welcome." },
+    "7420016": { title: "Jewish Life Services \u2013 Seacoast NH | Seacoast Chabad",
+      description: "Services from Seacoast Chabad Jewish Center in Newington, NH: bris, weddings, funeral and mourning support, hospital visits, welcome baby, kosher certification." },
+    "4133013": { title: "Rabbi Berel & Rochy Slavaticki \u2013 Seacoast Chabad NH",
+      description: "Meet Rabbi Berel and Rochy Slavaticki, who moved to New Hampshire in March 2018 to establish the Seacoast Chabad Jewish Center in Newington, NH." },
+    "4133020": { title: "About Chabad-Lubavitch | Seacoast Chabad Jewish Center",
+      description: "Learn about Chabad-Lubavitch: its philosophy, the Chabad movement and its organization, and how Chabad serves every Jew with love, wherever he or she may be." },
+    "4127212": { title: "Chabad at UNH \u2013 Jewish Student Life in Durham, NH",
+      description: "Welcome to Chabad at the University of New Hampshire! A warm, non-judgmental home for Jewish students, with programs and Friday night Shabbat dinners." },
+    "7762056": { title: "Chai Club \u2013 Monthly Giving | Seacoast Chabad Jewish Center",
+      description: "Become a Chai Club monthly partner and strengthen Jewish life on the Seacoast every day. Monthly gifts support programs, holidays and care for our community." },
+    "7420024": { title: "New to the Seacoast Jewish Community? | Seacoast Chabad NH",
+      description: "New to the Seacoast of New Hampshire? Seacoast Chabad Jewish Center would love to welcome you with a special welcome gift and help you connect with Jewish life." },
+    "7418209": { title: "Upcoming Jewish Events \u2013 Seacoast NH | Seacoast Chabad",
+      description: "See upcoming events at Seacoast Chabad Jewish Center in Newington, NH: classes, Shabbat and holiday programs, young professional events and family activities." }
+  };
+
+  var SHORT_PATHS = { "/chaiclub": "7762056", "/jwc": "4764058" };
+
+  function qsa(sel, root) { return [].slice.call((root || document).querySelectorAll(sel)); }
+  function clean(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
+
+  function canonical() {
+    var l = document.querySelector('link[rel="canonical"]');
+    return l ? (l.getAttribute("href") || "") : "";
+  }
+
+  function isContact() {
+    var p = (location.pathname || "").toLowerCase();
+    return /(^|\/)tools\/feedback(_cdo)?(\.asp|\.aspx|\/|$)/.test(p) || !!document.querySelector('form[name="feedback"]');
+  }
+
+  function isHome() {
+    var b = document.body;
+    if (!b || !b.classList.contains("home")) return false;
+    var p = (location.pathname || "/").toLowerCase().replace(/\/+$/, "") || "/";
+    if (!(p === "/" || p === "/index.htm" || p === "/default.htm" || p === "/default.asp" || p === "/index.asp")) return false;
+    return !/page not found/i.test(document.title || "");
+  }
+
+  /* The page's own AID: canonical first, then the path, then the last scope-aid (ancestors come first). */
+  function pageAid() {
+    if (isContact()) return "contact";
+    var m = /\/aid\/(\d+)/i.exec(canonical());
+    if (m) return m[1];
+    var path = location.pathname || "";
+    m = /\/aid\/(\d+)/i.exec(path) || /^\/(\d{5,})\/?$/.exec(path);
+    if (m) return m[1];
+    var sp = SHORT_PATHS[path.toLowerCase().replace(/\/+$/, "")];
+    if (sp) return sp;
+    m = /[?&]aid=(\d+)/i.exec(location.search || "");
+    if (m) return m[1];
+    var sc = qsa('meta[name="scope-aid"]');
+    if (sc.length) return sc[sc.length - 1].getAttribute("content") || "";
+    return "";
+  }
+
+  function pageUrl(aid) {
+    var c = canonical();
+    if (/^https?:\/\/(www\.)?jewishseacoast\.com\//i.test(c)) return absolutize(c);
+    if (aid === "contact") return ORIGIN + "/tools/feedback.asp";
+    return ORIGIN + (location.pathname || "/");
+  }
+
+  function absolutize(u) {
+    u = String(u || "").trim();
+    if (!u) return u;
+    if (/^https?:\/\//i.test(u)) return u.replace(/^http:\/\//i, "https://").replace(/^https:\/\/jewishseacoast\.com/i, ORIGIN);
+    if (/^\/\//.test(u)) return "https:" + u;
+    if (u.charAt(0) === "/") return ORIGIN + u;
+    return ORIGIN + "/" + u;
+  }
+
+  function addJsonLd(kind, data) {
+    if (document.querySelector('script[' + MARK + '="' + kind + '"]')) return;
+    var s = document.createElement("script");
+    s.type = "application/ld+json";
+    s.setAttribute(MARK, kind);
+    s.text = JSON.stringify(data);
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  /* ---------- 1) title / meta description fallback ---------- */
+  function isDoubled(t) {
+    var parts = t.split(" - ").map(clean);
+    for (var i = 1; i < parts.length; i++) {
+      if (parts[i] && parts[i].toLowerCase() === parts[i - 1].toLowerCase()) return true;
+    }
+    return false;
+  }
+
+  function applyMeta(aid) {
+    var m = META[aid];
+    if (!m) return;
+    var t = clean(document.title);
+    var suffix = " - " + BRAND;
+    var generic = t.length > suffix.length && t.slice(-suffix.length) === suffix;
+    if (m.title && t !== m.title && (isDoubled(t) || generic || !t)) document.title = m.title;
+
+    if (!m.description) return;
+    var d = document.querySelector('meta[name="description"]');
+    if (d && clean(d.getAttribute("content"))) return;
+    if (!d) {
+      d = document.createElement("meta");
+      d.setAttribute("name", "description");
+      (document.head || document.documentElement).appendChild(d);
+    }
+    d.setAttribute("content", m.description);
+  }
+
+  /* ---------- 2) JSON-LD ---------- */
+  function faqPage(aid) {
+    var out = [], seen = {};
+    qsa("details").forEach(function (det) {
+      var sum = det.querySelector("summary");
+      if (!sum) return;
+      var qEl = sum.querySelector(".aur-qt");
+      var q;
+      if (qEl) q = clean(qEl.textContent);
+      else {
+        var c = sum.cloneNode(true);
+        qsa('.aur-num,[aria-hidden="true"]', c).forEach(function (n) { n.parentNode.removeChild(n); });
+        q = clean(c.textContent).replace(/^\d+\s*[.):]?\s*/, "");
+      }
+      var aEl = det.querySelector(".aur-a");
+      var parts = [];
+      if (aEl) parts.push(clean(aEl.textContent));
+      else [].forEach.call(det.children, function (ch) { if (ch !== sum) parts.push(clean(ch.textContent)); });
+      var a = clean(parts.join(" "));
+      if (!q || !a || seen[q]) return;
+      seen[q] = 1;
+      out.push({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } });
+    });
+    if (out.length < 2) return;
+    addJsonLd("faq", { "@context": "https://schema.org", "@type": "FAQPage", url: pageUrl(aid), mainEntity: out });
+  }
+
+  function hebrewSchool(aid) {
+    var url = pageUrl(aid).split("#")[0];
+    addJsonLd("hebrewschool", {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "@id": url + "#hebrewschool",
+      name: "Schnur Family Hebrew School of the Arts",
+      alternateName: "The Schnur Family Hebrew School of the Arts",
+      url: url,
+      description: "Sunday Hebrew school for ages 3\u201313, 10:00 AM\u201312:00 PM, at Seacoast Chabad Jewish Center in Newington, NH, serving families across Seacoast New Hampshire.",
+      parentOrganization: { "@id": SYNAGOGUE_ID },
+      telephone: "+1-603-584-4111",
+      address: { "@type": "PostalAddress", streetAddress: "2299 Woodbury Avenue Suite 5", addressLocality: "Newington", addressRegion: "NH", postalCode: "03801", addressCountry: "US" },
+      areaServed: { "@type": "Place", name: "Seacoast New Hampshire" }
+    });
+  }
+
+  function contactPage() {
+    addJsonLd("contact", {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "@id": ORIGIN + "/tools/feedback.asp#contact",
+      name: "Contact Us",
+      url: ORIGIN + "/tools/feedback.asp",
+      about: { "@id": SYNAGOGUE_ID },
+      mainEntity: {
+        "@type": "Organization",
+        "@id": SYNAGOGUE_ID,
+        name: BRAND,
+        telephone: "+1-603-584-4111",
+        email: "office@jewishseacoast.com",
+        address: { "@type": "PostalAddress", streetAddress: "2299 Woodbury Avenue Suite 5", addressLocality: "Newington", addressRegion: "NH", postalCode: "03801", addressCountry: "US" }
+      }
+    });
+  }
+
+  function crumbUrl(u, isLast, aid) {
+    var abs = absolutize(u);
+    var m = /\/article\.asp\?aid=(\d+)/i.exec(abs);
+    if (m) {
+      var c = canonical();
+      if (isLast && aid && m[1] === String(aid) && /\/aid\//.test(c)) return absolutize(c);
+      return ORIGIN + "/" + m[1];
+    }
+    return abs;
+  }
+
+  function breadcrumbs(aid) {
+    var existing = null, data = null;
+    qsa('script[type="application/ld+json"]').forEach(function (s) {
+      if (existing || s.getAttribute(MARK)) return;
+      try {
+        var j = JSON.parse(s.textContent || "");
+        if (j && j["@type"] === "BreadcrumbList" && j.itemListElement && j.itemListElement.length) { existing = s; data = j; }
+      } catch (e) {}
+    });
+
+    var list = [];
+    if (data) {
+      var els = data.itemListElement;
+      els.forEach(function (li, i) {
+        var it = li.item;
+        var url = typeof it === "string" ? it : (it && (it["@id"] || it.url)) || li.url || "";
+        var name = clean(li.name || (it && typeof it === "object" && it.name) || "");
+        if (!url || !name) return;
+        list.push({ "@type": "ListItem", position: list.length + 1, name: name, item: crumbUrl(url, i === els.length - 1, aid) });
+      });
+    } else {
+      qsa(".breadcrumbs a").forEach(function (a) {
+        var name = clean(a.textContent), href = a.getAttribute("href");
+        if (name && href) list.push({ "@type": "ListItem", position: list.length + 1, name: name, item: crumbUrl(href, false, aid) });
+      });
+      var h1 = document.querySelector("h1.article-header__title, h1");
+      var self = h1 ? clean(h1.textContent) : "";
+      if (list.length && self) list.push({ "@type": "ListItem", position: list.length + 1, name: self, item: pageUrl(aid) });
+    }
+    if (list.length < 2) return;
+    if (list[0].item !== ORIGIN + "/" && !/^home$/i.test(list[0].name)) {
+      list.unshift({ "@type": "ListItem", position: 1, name: "Home", item: ORIGIN + "/" });
+      list.forEach(function (li, i) { li.position = i + 1; });
+    }
+    var out = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: list };
+    if (existing) {
+      existing.text = JSON.stringify(out);
+      existing.setAttribute(MARK, "breadcrumb");
+    } else {
+      addJsonLd("breadcrumb", out);
+    }
+  }
+
+  /* ---------- 3) alt text, https links, headings ---------- */
+  function needsAlt(img) {
+    return !img.hasAttribute("alt") || !clean(img.getAttribute("alt"));
+  }
+  function decorative(img) {
+    var src = img.getAttribute("src") || "";
+    return /spacer\.gif|counter\.php|\/icons?\/|\.gif(\?|$)/i.test(src) || img.getAttribute("aria-hidden") === "true" ||
+      (img.getAttribute("width") === "1" && img.getAttribute("height") === "1");
+  }
+  function labelFor(img) {
+    var a = img.closest ? img.closest("a") : null;
+    if (a) {
+      var t = clean(a.getAttribute("aria-label") || a.getAttribute("title") || a.textContent);
+      if (t) return t;
+    }
+    var item = img.closest ? img.closest(".item") : null;
+    var tt = item && item.querySelector(".title");
+    if (tt && clean(tt.textContent)) return clean(tt.textContent);
+    return "";
+  }
+
+  function fixAlt() {
+    qsa(".site-logo-wrapper img, #header_branding img").forEach(function (img) {
+      if ((/yuoK11321144/.test(img.getAttribute("src") || "") || (img.closest && img.closest(".site-logo-wrapper"))) && needsAlt(img)) {
+        img.setAttribute("alt", BRAND);
+      }
+    });
+    qsa("img.sjcc-tile-img").forEach(function (img) {
+      if (!needsAlt(img)) return;
+      var tile = img.closest ? img.closest(".sjcc-tile, a") : null;
+      var h = tile && tile.querySelector(".sjcc-tile-title, h3, h2");
+      var t = h ? clean(h.textContent) : labelFor(img);
+      if (t) img.setAttribute("alt", t);
+    });
+    qsa("img:not([alt])").forEach(function (img) {
+      if (decorative(img)) return;
+      if (img.closest && img.closest(".v53-lb, .sjcc-lightbox")) return;
+      var t = labelFor(img);
+      if (!t && img.closest && img.closest("article, #ContentBody, .js-content")) {
+        var h1 = document.querySelector("h1.article-header__title, h1");
+        if (h1) t = clean(h1.textContent);
+      }
+      if (t) img.setAttribute("alt", t);
+    });
+    /* JWC pages: the one content image with an empty alt (audit 2.5). */
+    qsa('img[src*="hJno13746980"]').forEach(function (img) {
+      if (needsAlt(img)) img.setAttribute("alt", "Jewish Women's Circle");
+    });
+  }
+
+  function fixLinks() {
+    qsa("a[href]").forEach(function (a) {
+      var h = a.getAttribute("href") || "";
+      if (/^http:\/\/(www\.)?jewishseacoast\.com(?=[\/:?#]|$)/i.test(h)) {
+        a.setAttribute("href", h.replace(/^http:\/\/(www\.)?jewishseacoast\.com/i, ORIGIN));
+      } else if (/^http:\/\/maps\.google\./i.test(h)) {
+        a.setAttribute("href", h.replace(/^http:\/\//i, "https://"));
+      }
+    });
+  }
+
+  function homeH1() {
+    if (!isHome() || document.querySelector("h1")) return;
+    var h = document.createElement("h1");
+    h.className = "jsc-seo-sr-only";
+    h.setAttribute(MARK, "h1");
+    h.appendChild(document.createTextNode(BRAND + " \u2014 Jewish Life in Seacoast New Hampshire"));
+    h.style.cssText = "position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;";
+    var main = document.querySelector("#content, main") || document.body;
+    main.insertBefore(h, main.firstChild);
+  }
+
+  function chaiHeadings(aid) {
+    if (aid !== "7762056" && !/\/chaiclub\/?$/i.test(location.pathname || "")) return;
+    var hs = qsa("h1");
+    if (hs.length < 2) return;
+    var hero = document.querySelector(".jcc-stage h1, .jcc-hero h1");
+    hs.forEach(function (h) {
+      if (hero && h === hero) return;   /* keep the visible, styled hero heading as the H1 */
+      if (!hero && h === hs[0]) return; /* no hero: keep the first H1 */
+      var n = document.createElement("h2");
+      [].forEach.call(h.attributes, function (at) { n.setAttribute(at.name, at.value); });
+      while (h.firstChild) n.appendChild(h.firstChild);
+      n.setAttribute("role", "heading");
+      n.setAttribute("aria-level", "2");
+      h.parentNode.replaceChild(n, h);
+    });
+  }
+
+  function run() {
+    try {
+      var aid = pageAid();
+      if (EXCLUDED[aid]) return;
+      if (/page not found/i.test(document.title || "")) return;
+      try { applyMeta(aid); } catch (e) {}
+      try {
+        if (aid === "4133024" || /\/faq\.htm$/i.test(location.pathname || "") || document.querySelector(".aur-faqpage")) faqPage(aid);
+        if (aid === "5919486") hebrewSchool(aid);
+        if (aid === "contact") contactPage();
+        if (!isHome() && aid !== "contact") breadcrumbs(aid);
+      } catch (e) {}
+      try { fixAlt(); } catch (e) {}
+      try { fixLinks(); } catch (e) {}
+      try { homeH1(); } catch (e) {}
+      try { chaiHeadings(aid); } catch (e) {}
+    } catch (e) {}
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+  else run();
+  window.addEventListener("load", run);
+  /* site.js builds the homepage hero tiles and the Chai Club hero after load; re-run a few times. */
+  setTimeout(run, 800);
+  setTimeout(run, 2500);
+  setTimeout(run, 5000);
+})();
