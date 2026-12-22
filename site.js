@@ -1694,7 +1694,7 @@ window.SJCC_CONFIG = {
     var DONORS = {
       platinum: ["Steve & Leah Weinstock"],
       gold:     ["Akiva Silberstein", "Eitan Hirsch", "Dalia Rubinfeld"],
-      silver:   ["Menachem & Mushky Goldberg", "David & Rena Kaplowitz", "Pamela & Stephen Giguere", "Ilana Sternberg"],
+      silver:   ["Menachem & Mushky Goldberg", "David & Rena Kaplowitz", "Pamela & Stephen Giguere", "Ilana Sternberg", "Fred & Fortunna Carreiro"],
       bronze:   ["Lola Combs", "Kim Tremblay", "Yisroel Lerman", "Shmuel Tewel", "Helena & Richard England"]
     };
     var EMPTY = { platinum: "Be the first <b>Platinum</b> partner &mdash; your name could be here" };
@@ -1884,7 +1884,7 @@ window.SJCC_CONFIG = {
     var DONORS = {
       platinum: ["Steve & Leah Weinstock"],
       gold:     ["Akiva Silberstein", "Eitan Hirsch", "Dalia Rubinfeld"],
-      silver:   ["Menachem & Mushky Goldberg", "David & Rena Kaplowitz", "Pamela & Stephen Giguere", "Ilana Sternberg"],
+      silver:   ["Menachem & Mushky Goldberg", "David & Rena Kaplowitz", "Pamela & Stephen Giguere", "Ilana Sternberg", "Fred & Fortunna Carreiro"],
       bronze:   ["Lola Combs", "Kim Tremblay", "Yisroel Lerman", "Shmuel Tewel", "Helena & Richard England"]
     };
     var LEVELS = [["platinum", "Platinum", "P"], ["gold", "Gold", "G"], ["silver", "Silver", "S"], ["bronze", "Bronze", "B"]];
@@ -2079,7 +2079,7 @@ window.SJCC_CONFIG = {
     var DONORS = {
       platinum: ["Steve & Leah Weinstock"],
       gold:     ["Akiva Silberstein", "Eitan Hirsch", "Dalia Rubinfeld", "Talia Rosenberg"],
-      silver:   ["Menachem & Mushky Goldberg", "David & Rena Kaplowitz", "Pamela & Stephen Giguere", "Ilana Sternberg"],
+      silver:   ["Menachem & Mushky Goldberg", "David & Rena Kaplowitz", "Pamela & Stephen Giguere", "Ilana Sternberg", "Fred & Fortunna Carreiro"],
       bronze:   ["Lola Combs", "Kim Tremblay", "Yisroel Lerman", "Shmuel Tewel", "Helena & Richard England"]
     };
     var LEVELS = [["platinum", "Platinum", "P"], ["gold", "Gold", "G"], ["silver", "Silver", "S"], ["bronze", "Bronze", "B"]];
