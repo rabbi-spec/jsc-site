@@ -2528,16 +2528,16 @@ html.jsc-fs form.userform-form .form-line-error input.form-textbox,html.jsc-fs f
 .aur a{color:var(--aur-teal-d)}
 
 /* Page title: keep ChabadOne's own <h1>, restyle it (gold DM Serif, centred) */
-body:is(:has(.aur:is(.aur-about,.aur-faqpage,.aur-rabbipage,.aur-chabadpage)),.aur-contact) .article-header{background:transparent !important;border:0 !important;text-align:center !important;padding:34px 16px 6px !important;margin:0 !important}
-body:is(:has(.aur:is(.aur-about,.aur-faqpage,.aur-rabbipage,.aur-chabadpage)),.aur-contact) .article-header__title{font-family:var(--sjcc-serif,"DM Serif Display",Georgia,serif) !important;font-weight:400 !important;
+body:is(:has(.aur:is(.aur-about,.aur-faqpage,.aur-rabbipage,.aur-chabadpage,.aur-servicespage)),.aur-contact) .article-header{background:transparent !important;border:0 !important;text-align:center !important;padding:34px 16px 6px !important;margin:0 !important}
+body:is(:has(.aur:is(.aur-about,.aur-faqpage,.aur-rabbipage,.aur-chabadpage,.aur-servicespage)),.aur-contact) .article-header__title{font-family:var(--sjcc-serif,"DM Serif Display",Georgia,serif) !important;font-weight:400 !important;
   font-size:52px !important;line-height:1.08 !important;color:var(--sjcc-gold,#C4893A) !important;text-align:center !important;letter-spacing:-.01em !important;text-transform:none !important;margin:0 !important}
-body:is(:has(.aur:is(.aur-about,.aur-faqpage,.aur-rabbipage,.aur-chabadpage)),.aur-contact) .article-header::after{content:"";display:block;width:64px;height:3px;border-radius:3px;background:var(--sjcc-teal,#107878);margin:16px auto 0}
+body:is(:has(.aur:is(.aur-about,.aur-faqpage,.aur-rabbipage,.aur-chabadpage,.aur-servicespage)),.aur-contact) .article-header::after{content:"";display:block;width:64px;height:3px;border-radius:3px;background:var(--sjcc-teal,#107878);margin:16px auto 0}
 body.aur-contact .article-header__subtitle{display:inline-block !important; /* theme hides article subtitles; this existing line is shown in the redesign */font-family:var(--sjcc-sans,"DM Sans",Arial,sans-serif) !important;font-size:18px !important;color:var(--sjcc-muted,#5C6B6A) !important;text-align:center !important;margin:14px 0 0 !important;font-weight:400 !important}
 
 /* Wider reading column on the redesigned pages (the theme column is 700px) */
-body:has(.aur:is(.aur-about,.aur-faqpage,.aur-rabbipage,.aur-chabadpage)) #co_body_container.g700{width:100% !important;max-width:1080px !important;float:none !important;margin:0 auto !important}
-body:has(.aur:is(.aur-about,.aur-faqpage,.aur-rabbipage,.aur-chabadpage)) #co_ads_container{display:none !important}
-body:has(.aur:is(.aur-about,.aur-faqpage,.aur-rabbipage,.aur-chabadpage)) .body_wrapper.co_body{display:block !important}
+body:has(.aur:is(.aur-about,.aur-faqpage,.aur-rabbipage,.aur-chabadpage,.aur-servicespage)) #co_body_container.g700{width:100% !important;max-width:1080px !important;float:none !important;margin:0 auto !important}
+body:has(.aur:is(.aur-about,.aur-faqpage,.aur-rabbipage,.aur-chabadpage,.aur-servicespage)) #co_ads_container{display:none !important}
+body:has(.aur:is(.aur-about,.aur-faqpage,.aur-rabbipage,.aur-chabadpage,.aur-servicespage)) .body_wrapper.co_body{display:block !important}
 
 /* Breadcrumb-style section nav (links to the other About Us pages) */
 .aur-subnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px auto 30px;padding:0}
@@ -2627,7 +2627,7 @@ body:has(.aur:is(.aur-about,.aur-faqpage,.aur-rabbipage,.aur-chabadpage)) .body_
 
 /* ---------- Rabbi & Mrs. Slavaticki (4133013) ---------- */
 .aur-bio{display:grid;grid-template-columns:400px 1fr;gap:40px;align-items:start;background:#fff;border:1px solid var(--aur-line);border-radius:24px;box-shadow:var(--aur-shadow);padding:32px;margin-bottom:26px}
-.aur-photo{position:relative}
+.aur-photo{position:relative;margin-bottom:40px} /* room for the gold offset frame (extends 14px below) + breathing room */
 .aur-photo img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 12px 30px rgba(18,57,54,.16)}
 .aur-photo::before{content:"";position:absolute;inset:14px -14px -14px 14px;border-radius:18px;border:2px solid var(--aur-gold);z-index:0;opacity:.55}
 .aur-photo img{position:relative;z-index:1}
@@ -2643,6 +2643,8 @@ body:has(.aur:is(.aur-about,.aur-faqpage,.aur-rabbipage,.aur-chabadpage)) .body_
 .aur-chapters{display:grid;gap:22px}
 .aur-chapter{display:grid;grid-template-columns:88px 1fr;gap:8px;background:#fff;border:1px solid var(--aur-line);border-radius:20px;box-shadow:var(--aur-shadow);padding:30px 36px 28px 26px}
 .aur-chapter .aur-cn{font-family:var(--aur-serif);font-size:40px;line-height:1;color:var(--aur-gold);text-align:center;padding-top:2px}
+.aur-cn{display:none !important} /* 01-04 numbers removed at Berel's request */
+.aur-chapter{display:block;grid-template-columns:none;padding:30px 36px 28px}
 .aur-chapter p:last-child{margin-bottom:0}
 .aur-pull{margin:18px 0 4px;padding:14px 20px;border-left:4px solid var(--aur-gold);background:var(--aur-bg);border-radius:0 12px 12px 0;font-family:var(--aur-serif);font-size:21px;color:var(--aur-teal-d)}
 
@@ -2678,11 +2680,11 @@ body.aur-contact #mapFrame{border:0 !important;border-radius:12px !important}
   .aur-community{grid-template-columns:1fr;gap:22px;padding:28px 24px}
   .aur-stats{grid-template-columns:1fr 1fr}
   .aur-bio{grid-template-columns:1fr;gap:30px;padding:22px}
-  .aur-photo{max-width:420px;margin:0 auto}
+  .aur-photo{max-width:420px;margin:0 auto 36px} /* keep bottom room: shorthand must not reset margin-bottom */
   .aur-links{grid-template-columns:1fr 1fr}
   .aur-link,.aur-link:nth-child(4),.aur-link:nth-child(5){grid-column:auto}
   .aur-link:nth-child(5){grid-column:1 / span 2;max-width:calc(50% - 9px);justify-self:center;width:100%}
-  body:is(:has(.aur:is(.aur-about,.aur-faqpage,.aur-rabbipage,.aur-chabadpage)),.aur-contact) .article-header__title{font-size:40px !important}
+  body:is(:has(.aur:is(.aur-about,.aur-faqpage,.aur-rabbipage,.aur-chabadpage,.aur-servicespage)),.aur-contact) .article-header__title{font-size:40px !important}
   body.aur-contact #co_body_container.g700{float:none !important;max-width:100% !important}
 }
 @media (max-width: 600px){
@@ -2697,12 +2699,41 @@ body.aur-contact #mapFrame{border:0 !important;border-radius:12px !important}
   .aur-stat b{font-size:36px}
   .aur-q>summary{font-size:19px;padding:16px 16px;gap:12px}
   .aur-a{padding:2px 18px 18px 18px}
-  .aur-chapter{grid-template-columns:1fr;padding:24px 22px}
-  .aur-chapter .aur-cn{text-align:left;font-size:32px}
-  body:is(:has(.aur:is(.aur-about,.aur-faqpage,.aur-rabbipage,.aur-chabadpage)),.aur-contact) .article-header__title{font-size:34px !important}
+  .aur-chapter{display:block;grid-template-columns:none;padding:24px 22px}
+  body:is(:has(.aur:is(.aur-about,.aur-faqpage,.aur-rabbipage,.aur-chabadpage,.aur-servicespage)),.aur-contact) .article-header__title{font-size:34px !important}
   body.aur-contact form.feedback_form .name_wrapper{flex-direction:column;gap:0}
   body.aur-contact form.feedback_form>div.medium_top_margin{padding:22px 18px !important}
 }
 
 /* contact: hide duplicate placeholder text visually? no — keep ChabadOne placeholders as-is */
 body.aur-contact #MosadInformation .small_header span{font-family:var(--sjcc-sans,"DM Sans",Arial,sans-serif) !important;font-weight:700 !important;font-size:15px !important;letter-spacing:.06em;text-transform:uppercase;color:var(--sjcc-teal-dark,#0C5E5A) !important}
+
+/* ---------- Live-site fallback: ChabadOne drops <section> tags (keeps <div>), so the .aur-bio / .aur-chapter
+   wrappers can be missing on the live pages. Re-create their look from the surviving children. ---------- */
+/* Rabbi & Mrs Slavaticki: photo + text stacked with no wrapper -> breathing room under the photo, card surface behind the text */
+.aur-rabbipage > .aur-photo{max-width:520px;margin:0 auto 40px}
+.aur-rabbipage > .aur-photo + .aur-text{background:#fff;border:1px solid var(--aur-line);border-radius:24px;box-shadow:var(--aur-shadow);padding:28px 32px;margin-bottom:26px}
+.aur-rabbipage > .aur-photo + .aur-text p:last-child{margin-bottom:0}
+@media (max-width:959px){
+  .aur-rabbipage > .aur-photo{max-width:420px;margin:0 auto 36px}
+  .aur-rabbipage > .aur-photo + .aur-text{padding:22px 20px}
+}
+/* Chabad-Lubavitch: chapter <section> dropped -> each remaining content <div> becomes the card */
+.aur-chapters > div:not(.aur-cn){background:#fff;border:1px solid var(--aur-line);border-radius:20px;box-shadow:var(--aur-shadow);padding:30px 36px 28px}
+.aur-chapters > div:not(.aur-cn) p:last-child{margin-bottom:0}
+@media (max-width:600px){
+  .aur-chapters > div:not(.aur-cn){padding:24px 22px}
+}
+
+/* ---------- Services We Offer (7420016) ---------- */
+.aur-services .aur-links{grid-template-columns:repeat(4,1fr)}
+.aur-services .aur-link,.aur-services .aur-link:nth-child(4),.aur-services .aur-link:nth-child(5){grid-column:auto;max-width:none;justify-self:stretch;width:auto}
+.aur-svc-intro{text-align:center;max-width:720px;margin:0 auto 28px}
+.aur .aur-svc-intro p{font-size:19px;color:var(--aur-ink)}
+@media (max-width:959px){
+  .aur-services .aur-links{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .aur-services .aur-links{grid-template-columns:1fr}
+  .aur-services .aur-link{min-height:0}
+}
