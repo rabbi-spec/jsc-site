@@ -3162,3 +3162,36 @@ window.SJCC_CONFIG = {
 
   } catch (e) {}
 })();
+
+/* === v8.5 About Us Section Redesign === */
+/* About Us redesign: Contact Us styling hook (standalone IIFE, appended to site.js).
+   Path regex fixed from "\/\/tools" (never matched location.pathname) to "(^|\/)tools".
+   Adds the class "aur-contact" to <body> on the built-in Contact Us page (/tools/feedback.asp)
+   so the scoped rules in about-redesign.css apply.
+   It does NOT touch the form, its inputs, validation, reCAPTCHA, submit handling or the map. */
+(function () {
+  function markContact() {
+    try {
+      var path = (location.pathname || "").toLowerCase();
+      var isContact = /(^|\/)tools\/feedback(_cdo)?(\.asp|\.aspx|\/|$)/.test(path) || !!document.querySelector('form[name="feedback"]');
+      if (isContact && document.body) document.body.classList.add("aur-contact");
+    } catch (e) {}
+  }
+  if (document.body) markContact();
+  else document.addEventListener("DOMContentLoaded", markContact);
+})();
+
+/* v8.5 FAQ accordion fallback. The FAQ (4133024) uses native <details>/<summary>, which work in
+   every current browser, and without support the answers simply stay visible. Only if a browser
+   reports no <details> support at all, this opens every question so no answer can be hidden. */
+(function () {
+  function faqFallback() {
+    try {
+      if ("open" in document.createElement("details")) return;
+      var qs = document.querySelectorAll(".aur-faq details.aur-q");
+      for (var i = 0; i < qs.length; i++) qs[i].setAttribute("open", "");
+    } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", faqFallback);
+  else faqFallback();
+})();
