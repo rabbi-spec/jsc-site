@@ -2638,13 +2638,12 @@ window.SJCC_CONFIG = {
       call: "khIgCKLqqc4dENuPobhF",
       directions: "g617CKXqqc4dENuPobhF"
     };
+    /* v8.4.4 Dec 21 2026: removed 5142290, 5142293, 7420066, 7762056 (now tracked on ChabadOne thank-you pages directly). */
     var FORMS = {
-      "5142290": "hs", "5142293": "hs",
       "7744083": "event", "7739495": "event", "4764058": "event", "7420261": "event", "7449138": "event",
       "7625464": "event", "6956217": "event", "7417973": "event", "7417970": "event",
       "5685219": "event", "5685213": "event", "6195991": "event",
-      "7420066": "contact", "7420045": "contact", "7420054": "contact", "7420078": "contact", "7420087": "contact", "7420026": "contact", "7419823": "contact",
-      "7762056": "donate"
+      "7420045": "contact", "7420054": "contact", "7420078": "contact", "7420087": "contact", "7420026": "contact", "7419823": "contact"
     };
     var KEY = "jscAdsPending";
     var MAX_AGE = 2 * 60 * 60 * 1000;
