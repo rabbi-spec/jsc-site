@@ -1,4 +1,4 @@
-/* jsc-site v8.7.2 (Dec 22, 2026): Year-End Appeal bar taller, with a continuously sliding thank-you ticker of names. v8.7.1 form fixes kept. */
+/* jsc-site v8.7.1 (Dec 22, 2026): Year-End Appeal form (/yearend, form 7770749) phone fixes: card top no longer clipped, wide Other amount box, live Total above Donate, one Phone Number box. */
 /* jsc-site v5.9.0: post-Chanukah homepage. Featured card = Schnur Family Hebrew School of the Arts (no expiry); upcoming = BLT, Next Genesis, Pizza & Kabbalah, JWC Perfume Making, Teen Shabbaton (each auto-hides after its date). */
 (function () {
   try {
@@ -3642,8 +3642,8 @@ window.SJCC_CONFIG = {
 
   /* ===== Settings ===== */
   var PAGE_URL = "/yearend";           // where the bar goes: the year-end giving form (short link)
-  var BAR_HEIGHT = 78;                 // px, desktop, including the gold bottom line (v8.7.2: taller for the sliding thank-you ticker)
-  var BAR_HEIGHT_SMALL = 76;           // px, screens up to 1000px wide (v8.7.2: two rows, ticker on the second)
+  var BAR_HEIGHT = 68;                 // px, desktop, including the gold bottom line
+  var BAR_HEIGHT_SMALL = 60;           // px, screens up to 1000px wide
   var END_AT = Date.UTC(2027, 0, 1, 5, 0, 0); // Jan 1, 2027 00:00 New York (EST, UTC-5)
   var NAME_EVERY = 4000;               // ms each thank-you name stays
   var ALT_EVERY = 4500;                // ms each turn when line and thank-you alternate (phone)
@@ -3653,15 +3653,7 @@ window.SJCC_CONFIG = {
      to be listed. Leave it empty ([]) to hide the thank-you part.
      Empty on the site. Preview images add placeholders through window.JSC_YEAR_END_NAMES. */
   var YEAR_END_THANKS = [
-    /* v8.7.2: names from the Chai Club partner list already shown on the site (spelled as there). */
-    "Fred & Fortunna Carreiro",
-    "Helena & Richard England",
-    "Steve & Leah Weinstock",
-    "Menachem & Mushky Goldberg",
-    "Pamela & Stephen Giguere",
-    "Akiva Silberstein",
-    "Ilana Sternberg",
-    "Anonymous"
+    /* empty until real donors agree to be listed */
   ];
   if (Array.isArray(window.JSC_YEAR_END_NAMES)) YEAR_END_THANKS = window.JSC_YEAR_END_NAMES;
 
@@ -3706,16 +3698,6 @@ window.SJCC_CONFIG = {
 
   var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.8l2.35 6.05 6.45.3-5.05 4.05 1.75 6.2L12 14.9l-5.5 3.5 1.75-6.2L3.2 8.15l6.45-.3z"/></svg>';
 
-  /* v8.7.2: one run of "Thank you, Name" items; repeated so a short list still fills the lane. */
-  function tickerHTML(names) {
-    if (!names.length) return "";
-    var reps = names.length < 4 ? 3 : (names.length < 8 ? 2 : 1), out = "";
-    for (var r = 0; r < reps; r++) names.forEach(function (n) {
-      out += '<span class="jsc-yeb-mq-item"><span class="jsc-yeb-ty">Thank you,</span> <span class="jsc-yeb-name">' + esc(n) + '</span></span><span class="jsc-yeb-mq-sep" aria-hidden="true">&#10022;</span>';
-    });
-    return out;
-  }
-
   function build() {
     var a = d.createElement("a");
     a.id = "jsc-yeb";
@@ -3731,7 +3713,8 @@ window.SJCC_CONFIG = {
           '<span class="jsc-yeb-text jsc-yeb-text-long">Support Jewish life on the Seacoast</span>' +
         '</span>' +
         '<span class="jsc-yeb-thanks"' + (names.length ? '' : ' hidden') + '>' +
-          '<span class="jsc-yeb-mq"><span class="jsc-yeb-mq-track">' + tickerHTML(names) + '</span><span class="jsc-yeb-mq-track" aria-hidden="true">' + tickerHTML(names) + '</span></span>' +
+          '<span class="jsc-yeb-ty">Thank you,</span>' +
+          '<span class="jsc-yeb-roll"><span class="jsc-yeb-name jsc-yeb-cur">' + (names.length ? esc(names[0]) : '') + '</span></span>' +
         '</span>' +
         '<span class="jsc-yeb-btn" aria-hidden="true">Donate</span>' +
       '</span>';
@@ -3757,7 +3740,7 @@ window.SJCC_CONFIG = {
     var wasAlt = bar.classList.contains("jsc-yeb-alt");
     bar.classList.remove("jsc-yeb-alt", "jsc-yeb-show-msg", "jsc-yeb-show-ty");
     if (altTimer) { clearInterval(altTimer); altTimer = null; }
-    return; /* v8.7.2: the thank-you ticker has its own full-width row on phones; no alternating */
+    if (!phone || bar.classList.contains("jsc-yeb-nonames")) return;
     var inn = bar.querySelector(".jsc-yeb-in"), msg = bar.querySelector(".jsc-yeb-msg"), ty = bar.querySelector(".jsc-yeb-thanks"), btn = bar.querySelector(".jsc-yeb-btn");
     var cs = getComputedStyle(inn);
     var gap = parseFloat(cs.columnGap || cs.gap) || 0;
@@ -3793,15 +3776,6 @@ window.SJCC_CONFIG = {
     }, 750);
   }
 
-  /* Keep the sliding speed steady (about 60px per second) whatever the list length. */
-  function speedTicker() {
-    if (!bar) return;
-    var t = bar.querySelector(".jsc-yeb-mq-track");
-    if (!t) return;
-    var w = t.getBoundingClientRect().width;
-    if (w > 0) bar.style.setProperty("--jsc-yeb-dur", Math.max(18, Math.round(w / 60)) + "s");
-  }
-
   function start() {
     if (ended()) return;
     if (d.getElementById("jsc-yeb")) return;
@@ -3814,9 +3788,9 @@ window.SJCC_CONFIG = {
     layout();
     fit();
 
-    speedTicker(); /* v8.7.2: continuous sliding ticker instead of one-name-at-a-time roll */
+    if (b.names.length > 1) timer = setInterval(function () { if (!d.hidden) roll(b.names); }, NAME_EVERY);
 
-    var relayout = function () { setBarHeight(); layout(); fit(); speedTicker(); };
+    var relayout = function () { setBarHeight(); layout(); fit(); };
     window.addEventListener("resize", relayout);
     window.addEventListener("orientationchange", function () { setTimeout(relayout, 150); });
     window.addEventListener("load", relayout);
