@@ -2737,3 +2737,332 @@ body.aur-contact #MosadInformation .small_header span{font-family:var(--sjcc-san
   .aur-services .aur-links{grid-template-columns:1fr}
   .aur-services .aur-link{min-height:0}
 }
+
+
+/* =====================================================================
+   Year-End Appeal bar — Dec 22, 2026 revision: taller bar, phone spacing, desktop phone number.
+   Self-contained add-on: can be appended to the end of site.css.
+   Works with year-end-bar.js. Every rule is scoped to #jsc-yeb or
+   html.jsc-yeb-on, so nothing else on the site changes.
+   Site palette (from site.css): teal #107878 / #0C5E5A, deep #123936,
+   gold #C4893A / #ecc978, cream #F6F4EF; DM Sans + DM Serif Display.
+   ===================================================================== */
+
+#jsc-yeb {
+  --yeb-deep: #123936;
+  --yeb-gold: #ecc978;
+  --yeb-sans: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --yeb-serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+  position: relative !important;       /* in flow, first child of the fixed #header */
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: var(--jsc-yeb-h, 68px) !important;
+  z-index: 2 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 20px !important;
+  overflow: hidden;
+  text-decoration: none !important;
+  color: #fbf7ee !important;
+  font-family: var(--yeb-sans) !important;
+  font-size: 20px !important;
+  line-height: 1.2 !important;
+  cursor: pointer;
+  background:
+    radial-gradient(60% 140% at 8% 0%, rgba(196, 137, 58, .34) 0%, rgba(196, 137, 58, 0) 60%),
+    radial-gradient(50% 140% at 95% 100%, rgba(38, 160, 150, .38) 0%, rgba(38, 160, 150, 0) 60%),
+    linear-gradient(90deg, #0b2724 0%, #123936 50%, #0e2f2c 100%) !important;
+  border-bottom: 3px solid #c9a45a !important;
+  box-shadow: 0 2px 10px rgba(8, 24, 22, .25) !important;
+  -webkit-tap-highlight-color: transparent;
+}
+#jsc-yeb *, #jsc-yeb *::before, #jsc-yeb *::after { box-sizing: border-box !important; }
+#jsc-yeb:hover { color: #fff !important; text-decoration: none !important; }
+#jsc-yeb:focus { outline: none !important; }
+#jsc-yeb:focus-visible { outline: 3px solid #f3d68a !important; outline-offset: -4px !important; }
+
+#jsc-yeb .jsc-yeb-in {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-content: space-between;   /* spread the content wider across the bar */
+  gap: 32px;
+  width: 100%;
+  max-width: 1400px;
+  height: 100%;
+  min-width: 0;
+}
+
+/* Appeal line */
+#jsc-yeb .jsc-yeb-msg {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  white-space: nowrap;
+}
+#jsc-yeb .jsc-yeb-star {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  color: var(--yeb-gold);
+  display: inline-flex;
+}
+#jsc-yeb .jsc-yeb-star svg { width: 100%; height: 100%; display: block; }
+#jsc-yeb .jsc-yeb-title {
+  font-family: var(--yeb-serif) !important;
+  font-weight: 400 !important;
+  font-size: 28px !important;
+  letter-spacing: .01em;
+  color: #f6e2ad !important;
+}
+#jsc-yeb .jsc-yeb-text { font-weight: 500 !important; font-size: 20px !important; color: #fbf7ee !important; }
+#jsc-yeb .jsc-yeb-text-short { display: none; }
+#jsc-yeb .jsc-yeb-dot { color: var(--yeb-gold); opacity: .8; padding: 0 2px; }
+
+/* Donate button (visual; the whole bar is the link) */
+#jsc-yeb .jsc-yeb-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 30px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #C4893A, #D9A353) !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  font-size: 17px !important;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .22);
+  white-space: nowrap;
+}
+#jsc-yeb:hover .jsc-yeb-btn { background: linear-gradient(135deg, #A6712C, #C4893A) !important; }
+
+/* Thank-you spot: one name at a time, gentle upward change */
+#jsc-yeb .jsc-yeb-thanks {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  height: 34px;
+  padding-left: 32px;
+  border-left: 1px solid rgba(236, 201, 120, .35);
+  white-space: nowrap;
+  font-size: 19px !important;
+  color: #e6efec !important;
+}
+#jsc-yeb .jsc-yeb-ty { font-weight: 500 !important; color: var(--yeb-gold) !important; }
+#jsc-yeb .jsc-yeb-roll {
+  position: relative;
+  display: block;
+  height: 34px;
+  overflow: hidden;
+  min-width: 0;
+}
+#jsc-yeb .jsc-yeb-name {
+  display: block;
+  height: 34px;
+  line-height: 34px !important;
+  font-weight: 600 !important;
+  color: #fff !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 320px;
+}
+#jsc-yeb .jsc-yeb-name.jsc-yeb-next { position: absolute; left: 0; top: 100%; }
+#jsc-yeb .jsc-yeb-roll.jsc-yeb-move .jsc-yeb-name { transition: transform .7s cubic-bezier(.4, 0, .2, 1), opacity .7s ease; }
+#jsc-yeb .jsc-yeb-roll.jsc-yeb-move .jsc-yeb-cur { transform: translateY(-100%); opacity: 0; }
+#jsc-yeb .jsc-yeb-roll.jsc-yeb-move .jsc-yeb-next { transform: translateY(-100%); }
+#jsc-yeb.jsc-yeb-nonames .jsc-yeb-thanks { display: none !important; }
+
+/* ---------- Phone / small screens ---------- */
+@media (max-width: 1000px) {
+  #jsc-yeb { height: var(--jsc-yeb-h, 60px) !important; }
+  #jsc-yeb { padding: 0 12px !important; font-size: 18px !important; }
+  #jsc-yeb .jsc-yeb-in { gap: 10px; justify-content: space-between; max-width: none; }
+  #jsc-yeb .jsc-yeb-msg { gap: 7px; flex: 1 1 auto; }
+  #jsc-yeb .jsc-yeb-star { width: 17px; height: 17px; }
+  #jsc-yeb .jsc-yeb-title { font-size: 23px !important; }
+  #jsc-yeb .jsc-yeb-text-long, #jsc-yeb .jsc-yeb-dot { display: none; }
+  #jsc-yeb .jsc-yeb-text-short { display: inline; font-size: 16px !important; }
+  #jsc-yeb .jsc-yeb-btn { height: 40px; padding: 0 18px; font-size: 16px !important; letter-spacing: .06em; }
+  #jsc-yeb .jsc-yeb-thanks { padding-left: 0; border-left: 0; flex: 1 1 auto; font-size: 18px !important; }
+  #jsc-yeb .jsc-yeb-thanks, #jsc-yeb .jsc-yeb-roll, #jsc-yeb .jsc-yeb-name { height: 32px; }
+  #jsc-yeb .jsc-yeb-name { line-height: 32px !important; }
+  #jsc-yeb .jsc-yeb-name { max-width: 100%; }
+
+  /* Alternate mode (set by JS when the line and the thank-you don't both fit):
+     the appeal line and the thank-you take turns in the same spot. */
+  #jsc-yeb.jsc-yeb-alt .jsc-yeb-in { position: relative; justify-content: flex-end; }
+  #jsc-yeb.jsc-yeb-alt .jsc-yeb-msg,
+  #jsc-yeb.jsc-yeb-alt .jsc-yeb-thanks {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    right: 112px;            /* leaves room for the Donate button */
+    flex: none;
+    transition: transform .7s cubic-bezier(.4, 0, .2, 1), opacity .7s ease;
+  }
+  #jsc-yeb.jsc-yeb-alt .jsc-yeb-thanks { display: flex !important; }
+  #jsc-yeb.jsc-yeb-alt.jsc-yeb-show-msg .jsc-yeb-thanks { transform: translateY(100%); opacity: 0; }
+  #jsc-yeb.jsc-yeb-alt.jsc-yeb-show-msg .jsc-yeb-msg { transform: translateY(0); opacity: 1; }
+  #jsc-yeb.jsc-yeb-alt.jsc-yeb-show-ty .jsc-yeb-msg { transform: translateY(-100%); opacity: 0; }
+  #jsc-yeb.jsc-yeb-alt.jsc-yeb-show-ty .jsc-yeb-thanks { transform: translateY(0); opacity: 1; }
+  #jsc-yeb.jsc-yeb-alt .jsc-yeb-msg { overflow: hidden; }
+  #jsc-yeb.jsc-yeb-alt.jsc-yeb-nonames .jsc-yeb-msg { transform: none !important; opacity: 1 !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #jsc-yeb .jsc-yeb-roll.jsc-yeb-move .jsc-yeb-name,
+  #jsc-yeb.jsc-yeb-alt .jsc-yeb-msg,
+  #jsc-yeb.jsc-yeb-alt .jsc-yeb-thanks { transition: opacity .4s ease !important; transform: none !important; }
+  #jsc-yeb .jsc-yeb-roll.jsc-yeb-move .jsc-yeb-cur { opacity: 0; }
+}
+
+/* Fallback if a page has no #header: bar fixed at the top of the page. */
+#jsc-yeb.jsc-yeb-fixed { position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; z-index: 10001 !important; }
+
+/* Phone (<= 700px): the site header has padding 6px 12px; pull the bar out to the edges. */
+@media (max-width: 700px) {
+  body.cco_body #header > #jsc-yeb {
+    margin: -6px -12px 0 !important;
+    width: calc(100% + 24px) !important;
+  }
+}
+
+/* Tablet (701-900px): the site header has padding 10px 16px 12px; pull the bar out to the edges. */
+@media (max-width: 900px) and (min-width: 701px) {
+  body.cco_body #header > #jsc-yeb {
+    margin: -10px -16px 0 !important;
+    width: calc(100% + 32px) !important;
+  }
+}
+
+/* Phone/tablet menu open: the slide-out menu (.site-nav-wrapper, position:fixed; top:0) starts below the bar,
+   so the bar stays fully visible and the menu's close button is not covered.
+   #header::before is the dark backdrop behind the open menu; lift the bar above it so the bar is not dimmed. */
+@media (max-width: 1024px) {
+  html.jsc-yeb-on body.cco_body .site-nav-wrapper,
+  html.jsc-yeb-on body.cco_body #co_menu_container_wrapper.site-nav-wrapper {
+    top: var(--jsc-yeb-h, 50px) !important;
+  }
+  html.jsc-yeb-on body.cco_body #header > #jsc-yeb { z-index: 200 !important; }
+}
+
+/* ===== Revision, Dec 22, 2026 (Berel): taller bar, clear space under the bar on phones,
+   desktop header phone number a little lower. ===== */
+
+/* Phone/tablet (<= 900px): the header title sat tight against the gold line under the bar.
+   Add clear space between the bar and the header content. */
+@media (max-width: 700px) {
+  html.jsc-yeb-on body.cco_body #header > #jsc-yeb { margin-bottom: 8px !important; }
+}
+@media (max-width: 900px) and (min-width: 701px) {
+  html.jsc-yeb-on body.cco_body #header > #jsc-yeb { margin-bottom: 6px !important; }
+}
+
+/* Desktop header: move 603-584-4111 (next to the site title) a little lower, level with the menu. */
+@media (min-width: 1025px) {
+  html.jsc-yeb-on body.cco_body #header #header_branding > a.jsc-tagline-phone {
+    position: relative !important;
+    top: 6px !important;
+  }
+}
+
+
+/* ===== Year-End Appeal page heading + two choices (used only on the year-end form page, html.jsc-ye) ===== */
+/* Year-end giving page mockup — PREVIEW ONLY (Dec 22, 2026).
+   Builds on the site's Chai Club form design (site.css, html.jsc-cc / .jcc-*). */
+html.jsc-cc .ye-stage { padding-bottom: 120px; }
+html.jsc-cc .ye-stage .ye-eyebrow { font-size: 13px; }
+.ye-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 820px; margin: 30px auto 0; }
+.ye-choice { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 22px 20px 20px; border-radius: 20px; text-decoration: none !important;
+  border: 1.5px solid rgba(236, 201, 120, .45); background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.05)); color: #f7f5ef !important;
+  font-family: var(--jsans); transition: transform .18s, box-shadow .18s, border-color .18s; box-sizing: border-box; }
+.ye-choice:hover { transform: translateY(-2px); border-color: #ecc978; box-shadow: 0 14px 28px rgba(0,0,0,.22); }
+.ye-choice:focus-visible { outline: 3px solid #f3d68a; outline-offset: 3px; }
+.ye-choice-k { font: 700 12px/1 var(--jsans); letter-spacing: .22em; text-transform: uppercase; color: #ecc978; }
+.ye-choice-t { font-family: var(--jserif); font-size: 27px; line-height: 1.15; color: #fbf7ee; }
+.ye-choice-d { font: 500 15px/1.4 var(--jsans); color: #c9d8d5; }
+.ye-choice-on { background: linear-gradient(135deg, #C4893A, #D9A353); border-color: #e3b455; box-shadow: 0 12px 26px rgba(0,0,0,.25); }
+.ye-choice-on .ye-choice-k, .ye-choice-on .ye-choice-t, .ye-choice-on .ye-choice-d { color: #fff; }
+
+html.jsc-cc .ye-card { margin-top: -80px !important; }
+.ye-form { font-family: var(--jsans); color: var(--ji); }
+.ye-sec + .ye-sec { border-top: 1px solid var(--jl); padding-top: 28px; margin-top: 30px; }
+.ye-sec .jcc-step { margin-bottom: 18px; }
+.ye-amts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; } /* $72, $180, $360, $540, $1,800 + wide Other box below */
+.ye-amt { height: 54px; border-radius: 12px; border: 1.5px solid #d9d4c9; background: #fff; color: var(--ji); font: 600 19px/1 var(--jsans); cursor: pointer; transition: all .15s; padding: 0; }
+.ye-amt:hover { border-color: var(--jt); }
+.ye-amt.ye-sel { background: var(--jt); border-color: var(--jt); color: #fff; box-shadow: 0 6px 16px rgba(16,120,120,.28); }
+.ye-amt:focus-visible, .ye-btn:focus-visible { outline: 3px solid rgba(16,120,120,.35); outline-offset: 2px; }
+.ye-other { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 16px; margin-top: 14px; border: 1px dashed #d9d4c9; border-radius: 16px; padding: 12px 16px; }
+.ye-other-l { font: 600 15px/1.2 var(--jsans); color: var(--ji); padding-left: 4px; }
+.ye-other-in { display: flex; align-items: center; gap: 8px; height: 50px; border: 1.5px solid #d9d4c9; border-radius: 12px; background: #fff; padding: 0 14px; }
+.ye-other-in > span { font: 600 18px/1 var(--jsans); color: var(--jm); }
+.ye-other-in input { flex: 1; min-width: 0; border: 0; outline: 0; height: 44px; font: 500 17px/1 var(--jsans); color: var(--ji); background: transparent; width: 100%; }
+.ye-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ye-full { grid-column: 1 / -1; }
+.ye-field label { display: block; margin: 0 0 8px; font: 600 14px/1.2 var(--jsans); color: var(--ji); }
+.ye-opt { font-weight: 500; color: var(--jm); }
+.ye-field input, .ye-field select { display: block; width: 100%; height: 48px; border: 1.5px solid #d9d4c9; border-radius: 12px; padding: 0 14px; font: 500 16px/1.2 var(--jsans); color: var(--ji); background: #fff; box-sizing: border-box; outline: 0; }
+.ye-field input:focus, .ye-field select:focus, .ye-other-in:focus-within { border-color: var(--jt); box-shadow: 0 0 0 3px rgba(16,120,120,.12); }
+.ye-honor { margin-top: 18px; }
+.ye-check { display: flex; align-items: center; gap: 10px; font: 500 15.5px/1.4 var(--jsans); color: var(--ji); cursor: pointer; }
+.ye-check input { width: 20px; height: 20px; margin: 0; accent-color: var(--jt); flex: 0 0 auto; }
+.ye-list { margin-top: 20px; padding: 14px 16px; border-radius: 14px; background: var(--jts); color: var(--jtd); font-weight: 600; }
+.ye-secure { font-size: 13px; }
+.ye-pay { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+.ye-pm { display: flex; align-items: center; gap: 10px; border: 1.5px solid #d9d4c9; border-radius: 14px; padding: 14px 16px; background: #fff; font: 600 15.5px/1 var(--jsans); color: var(--ji); cursor: pointer; }
+.ye-pm input { width: 20px; height: 20px; margin: 0; accent-color: var(--jt); }
+.ye-pm.ye-on { border-color: var(--jt); background: #f4faf9; box-shadow: 0 0 0 3px rgba(16,120,120,.10); }
+.ye-brands { margin-left: auto; display: flex; gap: 4px; }
+.ye-brands b { font: 700 9.5px/1 var(--jsans); letter-spacing: .04em; border: 1px solid #e1ddd4; border-radius: 4px; padding: 4px 5px; color: #6b7573; background: #fff; }
+.ye-same { margin-top: 16px; color: var(--jtd); }
+.ye-preview-note { margin: 14px 0 0; font: 500 13px/1.4 var(--jsans); color: var(--jm); }
+.ye-summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; border-radius: 16px; background: linear-gradient(180deg, #fbf9f4, #f6f1e6); border: 1px solid #eadfc8; padding: 16px 20px; }
+.ye-k { font-size: 15px; color: var(--jm); }
+.ye-v { font-family: var(--jserif); font-size: 28px; color: var(--ji); }
+.ye-submit { text-align: center; margin-top: 22px; }
+.ye-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 320px; background: linear-gradient(135deg, #C4893A, #D9A353); color: #fff; font: 700 15px/1 var(--jsans); letter-spacing: .12em; text-transform: uppercase; padding: 19px 38px; border-radius: 999px; border: 0; box-shadow: 0 12px 26px rgba(0,0,0,.18); cursor: pointer; }
+.ye-chai-note { text-align: center; margin: 16px 0 0; font: 400 14.5px/1.5 var(--jsans); color: var(--jm); }
+.ye-chai-note a { color: var(--jt); font-weight: 600; }
+
+@media (max-width: 760px) {
+  html.jsc-cc .ye-stage { padding-bottom: 92px; }
+  html.jsc-cc .ye-stage .ye-eyebrow { font-size: 11.5px; letter-spacing: .2em; }
+  .ye-choices { grid-template-columns: 1fr; gap: 12px; margin-top: 22px; }
+  .ye-choice { padding: 16px 16px 15px; border-radius: 16px; }
+  .ye-choice-t { font-size: 24px; }
+  .ye-choice-d { font-size: 15px; }
+  html.jsc-cc #formContainer.ye-card { margin: -64px 10px 36px !important; width: calc(100% - 20px) !important; } /* v8.7: card is width:100% on phones; with 10px side margins it ran 10px past the right edge */
+  .ye-amts { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .ye-amt { height: 50px; font-size: 18px; }
+  .ye-other { grid-template-columns: 1fr; gap: 10px; padding: 12px; }
+  .ye-grid { grid-template-columns: 1fr; gap: 14px; }
+  .ye-pay { grid-template-columns: 1fr; }
+  .ye-btn { min-width: 0; width: 100%; }
+}
+
+
+/* ===== v8.7 Year-End Appeal form page (html.jsc-ye-built, added only after the green heading is built) ===== */
+html.jsc-ye-built form#\37 770749 #id_12,
+html.jsc-ye-built form[name="form_7770749"] #id_12,
+html.jsc-ye-built .breadcrumbs,
+html.jsc-ye-built h1.js-page-title { display: none !important; }
+/* Amount choices: the form's own radios, larger and easy to tap; Other amount with a wide box. */
+html.jsc-ye form[name="form_7770749"] #id_8 .form-radio-item { align-items: center !important; margin: 0 0 12px !important; font-size: 19px !important; font-weight: 600 !important; }
+html.jsc-ye form[name="form_7770749"] #id_8 .form-radio-item input[type="radio"] { width: 22px !important; height: 22px !important; margin: 0 !important; }
+html.jsc-ye form[name="form_7770749"] #id_8 .form-radio-item > span { display: flex; align-items: center; flex: 1 1 auto; min-width: 0; }
+html.jsc-ye form[name="form_7770749"] #id_8 input#input_8.form-radio-other-input { width: 100% !important; max-width: 420px !important; min-width: 0 !important; height: 48px !important; padding: 0 14px !important; font-size: 17px !important; border: 1.5px solid #d9d4c9 !important; border-radius: 12px !important; box-sizing: border-box !important; opacity: 1 !important; }
+html.jsc-ye form[name="form_7770749"] #id_8 .jsc-lvl { display: none !important; }

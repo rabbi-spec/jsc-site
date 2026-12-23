@@ -1,3 +1,4 @@
+/* jsc-site v8.7 (Dec 22, 2026): Year-End Appeal bar on every page through Dec 31, 2026 + year-end form page (/yearend, form 7770749). */
 /* jsc-site v5.9.0: post-Chanukah homepage. Featured card = Schnur Family Hebrew School of the Arts (no expiry); upcoming = BLT, Next Genesis, Pizza & Kabbalah, JWC Perfume Making, Teen Shabbaton (each auto-hides after its date). */
 (function () {
   try {
@@ -1822,7 +1823,24 @@ window.SJCC_CONFIG = {
   "use strict";
   try {
     var NEW_AID = "7762056", OLD_AID = "4249917";
+    /* v8.7: never on the Year-End Appeal form (7770749, /yearend or /7770749), even while that page
+       still lists the Chai Club form (7762056) among its parent scope-aid metas. Checked by the page's own ID. */
+    function isYearEndForm() {
+      var YE = "7770749";
+      try {
+        var p = (location.pathname || "").toLowerCase().replace(/\/+$/, "");
+        if (p === "/yearend" || p === "/" + YE || p.indexOf("/aid/" + YE + "/") > -1) return true;
+        if (document.querySelector('form[name="form_' + YE + '"], input[name="formID"][value="' + YE + '"]')) return true;
+        try { if (document.getElementById(YE) && document.getElementById(YE).tagName === "FORM") return true; } catch (e0) {}
+        var c = document.querySelector('link[rel="canonical"]');
+        if (c && (c.getAttribute("href") || "").indexOf("/aid/" + YE + "/") > -1) return true;
+        var sc = document.querySelectorAll('meta[name="scope-aid"]');
+        if (sc.length && String(sc[sc.length - 1].getAttribute("content") || "").trim() === YE) return true;
+      } catch (e1) {}
+      return false;
+    }
     function onNewForm() {
+      if (isYearEndForm()) return false;
       return location.pathname.indexOf("/aid/" + NEW_AID + "/") > -1 ||
         !!document.querySelector('meta[name="scope-aid"][content="' + NEW_AID + '"]');
     }
@@ -3604,4 +3622,330 @@ window.SJCC_CONFIG = {
   setTimeout(run, 800);
   setTimeout(run, 2500);
   setTimeout(run, 5000);
+})();
+
+
+/* =====================================================================
+   Year-End Appeal bar — Dec 22, 2026 revision: links to /yearend; names list empty.
+   Self-contained add-on: can be appended to the end of site.js
+   (load year-end-bar.css too). No dependencies.
+   - Slim bar fixed at the very top of every page, above the site header,
+     which is pushed down by the bar's height (no overlap).
+   - Whole bar is one link to the year-end giving page.
+   - Thank-you spot shows one name at a time from YEAR_END_THANKS.
+   - Removes itself after Dec 31, 2026, 11:59 PM New York time.
+   ===================================================================== */
+(function () {
+  "use strict";
+  if (window.__jscYearEndBar) return;
+  window.__jscYearEndBar = true;
+
+  /* ===== Settings ===== */
+  var PAGE_URL = "/yearend";           // where the bar goes: the year-end giving form (short link)
+  var BAR_HEIGHT = 68;                 // px, desktop, including the gold bottom line
+  var BAR_HEIGHT_SMALL = 60;           // px, screens up to 1000px wide
+  var END_AT = Date.UTC(2027, 0, 1, 5, 0, 0); // Jan 1, 2027 00:00 New York (EST, UTC-5)
+  var NAME_EVERY = 4000;               // ms each thank-you name stays
+  var ALT_EVERY = 4500;                // ms each turn when line and thank-you alternate (phone)
+
+  /* ===== Thank-you names =====
+     One simple list. Add a name here after a gift, only if the giver agreed
+     to be listed. Leave it empty ([]) to hide the thank-you part.
+     Empty on the site. Preview images add placeholders through window.JSC_YEAR_END_NAMES. */
+  var YEAR_END_THANKS = [
+    /* empty until real donors agree to be listed */
+  ];
+  if (Array.isArray(window.JSC_YEAR_END_NAMES)) YEAR_END_THANKS = window.JSC_YEAR_END_NAMES;
+
+  var d = document, root = d.documentElement;
+  var bar = null, timer = null, altTimer = null, idx = 0, ro = null;
+
+  function ended() { return Date.now() >= END_AT; }
+
+  function header() { return d.querySelector("#header"); }
+  function spacer() { return d.getElementById("sjcc-header-spacer"); }
+
+  function setBarHeight() { root.style.setProperty("--jsc-yeb-h", (window.innerWidth <= 1000 ? BAR_HEIGHT_SMALL : BAR_HEIGHT) + "px"); }
+
+  function barH() { return bar ? Math.round(bar.getBoundingClientRect().height) || BAR_HEIGHT : 0; }
+
+  /* The bar sits inside the fixed #header as its first child, so the header grows by
+     the bar height and site.js keeps sizing #sjcc-header-spacer to the whole header.
+     Make sure the spacer matches (site.js re-measures on resize; this covers the rest). */
+  function layout() {
+    if (!bar) return;
+    var hd = header(), sp = spacer();
+    if (sp && hd) {
+      var hh = Math.max(hd.offsetHeight || 0, hd.scrollHeight || 0, hd.getBoundingClientRect().height || 0, 48);
+      var want = hh + "px";
+      if (sp.style.height !== want) sp.style.height = want;
+    }
+  }
+
+  function remove() {
+    if (timer) clearInterval(timer);
+    if (altTimer) clearInterval(altTimer);
+    if (ro) try { ro.disconnect(); } catch (e) {}
+    if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+    bar = null;
+    root.classList.remove("jsc-yeb-on");
+    var hd = header();
+    var sp = spacer();
+    if (sp && hd) sp.style.height = Math.max(hd.offsetHeight || 0, 48) + "px";
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.8l2.35 6.05 6.45.3-5.05 4.05 1.75 6.2L12 14.9l-5.5 3.5 1.75-6.2L3.2 8.15l6.45-.3z"/></svg>';
+
+  function build() {
+    var a = d.createElement("a");
+    a.id = "jsc-yeb";
+    a.href = PAGE_URL;
+    a.setAttribute("aria-label", "Year-End Appeal: support Jewish life on the Seacoast. Donate");
+    var names = YEAR_END_THANKS.filter(function (n) { return String(n || "").trim(); });
+    a.innerHTML =
+      '<span class="jsc-yeb-in">' +
+        '<span class="jsc-yeb-msg">' +
+          '<span class="jsc-yeb-star">' + STAR + '</span>' +
+          '<span class="jsc-yeb-title">Year-End Appeal</span>' +
+          '<span class="jsc-yeb-dot" aria-hidden="true">&#10022;</span>' +
+          '<span class="jsc-yeb-text jsc-yeb-text-long">Support Jewish life on the Seacoast</span>' +
+        '</span>' +
+        '<span class="jsc-yeb-thanks"' + (names.length ? '' : ' hidden') + '>' +
+          '<span class="jsc-yeb-ty">Thank you,</span>' +
+          '<span class="jsc-yeb-roll"><span class="jsc-yeb-name jsc-yeb-cur">' + (names.length ? esc(names[0]) : '') + '</span></span>' +
+        '</span>' +
+        '<span class="jsc-yeb-btn" aria-hidden="true">Donate</span>' +
+      '</span>';
+    if (!names.length) a.classList.add("jsc-yeb-nonames");
+    /* On phones the Donate button sits on the right; on desktop it sits between the line and the thank-you.
+       Order is handled here so the markup stays simple. */
+    return { el: a, names: names };
+  }
+
+  function placeButton() {
+    if (!bar) return;
+    var btn = bar.querySelector(".jsc-yeb-btn"), ty = bar.querySelector(".jsc-yeb-thanks"), inn = bar.querySelector(".jsc-yeb-in");
+    if (window.innerWidth <= 1000) { if (btn !== inn.lastElementChild) inn.appendChild(btn); }
+    else if (ty && btn.nextElementSibling !== ty && !bar.classList.contains("jsc-yeb-nonames")) inn.insertBefore(btn, ty);
+    else if (bar.classList.contains("jsc-yeb-nonames") && btn !== inn.lastElementChild) inn.appendChild(btn);
+  }
+
+  /* Phone: if the appeal line and the thank-you can't both fit, take turns. */
+  function fit() {
+    if (!bar) return;
+    placeButton();
+    var phone = window.innerWidth <= 1000;
+    var wasAlt = bar.classList.contains("jsc-yeb-alt");
+    bar.classList.remove("jsc-yeb-alt", "jsc-yeb-show-msg", "jsc-yeb-show-ty");
+    if (altTimer) { clearInterval(altTimer); altTimer = null; }
+    if (!phone || bar.classList.contains("jsc-yeb-nonames")) return;
+    var inn = bar.querySelector(".jsc-yeb-in"), msg = bar.querySelector(".jsc-yeb-msg"), ty = bar.querySelector(".jsc-yeb-thanks"), btn = bar.querySelector(".jsc-yeb-btn");
+    var cs = getComputedStyle(inn);
+    var gap = parseFloat(cs.columnGap || cs.gap) || 0;
+    var need = msg.scrollWidth + ty.scrollWidth + btn.offsetWidth + gap * 2;
+    if (need > inn.clientWidth + 1) {
+      bar.classList.add("jsc-yeb-alt", "jsc-yeb-show-msg");
+      var showMsg = true;
+      altTimer = setInterval(function () {
+        if (!bar) return;
+        if (d.hidden) return;
+        showMsg = !showMsg;
+        bar.classList.toggle("jsc-yeb-show-msg", showMsg);
+        bar.classList.toggle("jsc-yeb-show-ty", !showMsg);
+      }, ALT_EVERY);
+    }
+  }
+
+  function roll(names) {
+    if (!bar || names.length < 2) return;
+    var rollEl = bar.querySelector(".jsc-yeb-roll");
+    var cur = rollEl.querySelector(".jsc-yeb-cur");
+    idx = (idx + 1) % names.length;
+    var nx = d.createElement("span");
+    nx.className = "jsc-yeb-name jsc-yeb-next";
+    nx.textContent = names[idx];
+    rollEl.appendChild(nx);
+    void rollEl.offsetHeight;
+    rollEl.classList.add("jsc-yeb-move");
+    setTimeout(function () {
+      rollEl.classList.remove("jsc-yeb-move");
+      if (cur && cur.parentNode) cur.parentNode.removeChild(cur);
+      nx.className = "jsc-yeb-name jsc-yeb-cur";
+    }, 750);
+  }
+
+  function start() {
+    if (ended()) return;
+    if (d.getElementById("jsc-yeb")) return;
+    var b = build();
+    bar = b.el;
+    root.classList.add("jsc-yeb-on");
+        setBarHeight();
+    var hd0 = header();
+    if (hd0) hd0.insertBefore(bar, hd0.firstChild); else { bar.classList.add("jsc-yeb-fixed"); d.body.insertBefore(bar, d.body.firstChild); }
+    layout();
+    fit();
+
+    if (b.names.length > 1) timer = setInterval(function () { if (!d.hidden) roll(b.names); }, NAME_EVERY);
+
+    var relayout = function () { setBarHeight(); layout(); fit(); };
+    window.addEventListener("resize", relayout);
+    window.addEventListener("orientationchange", function () { setTimeout(relayout, 150); });
+    window.addEventListener("load", relayout);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(relayout);
+    [100, 300, 800, 1500, 2500, 3500].forEach(function (t) { setTimeout(layout, t); });
+
+    /* site.js pinHeader() rewrites the spacer height on resize; put the bar's share back. */
+    try {
+      if (window.MutationObserver) {
+        ro = new MutationObserver(function () { layout(); });
+        var sp = spacer(); if (sp) ro.observe(sp, { attributes: true, attributeFilter: ["style"] });
+        var hd = header(); if (hd) ro.observe(hd, { attributes: true, attributeFilter: ["style"] });
+        if (!sp || !hd) { var tries = 0, w = setInterval(function () { tries++; var s2 = spacer(), h2 = header(); if (s2) ro.observe(s2, { attributes: true, attributeFilter: ["style"] }); if (h2) ro.observe(h2, { attributes: true, attributeFilter: ["style"] }); layout(); if ((s2 && h2) || tries > 20) clearInterval(w); }, 250); }
+      }
+    } catch (e) {}
+
+    /* Hide when the appeal ends, even if the page stays open. */
+    var left = END_AT - Date.now();
+    if (left < 2147483647) setTimeout(remove, Math.max(0, left));
+    d.addEventListener("visibilitychange", function () { if (!d.hidden && ended()) remove(); });
+  }
+
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", start); else start();
+})();
+
+
+/* =====================================================================
+   Year-End Appeal page heading + two choices (Dec 22, 2026).
+   Adds the green "Year-End Appeal" heading and the two choices
+   ("Give a one-time gift" / "Become a Chai Club partner") above the
+   ChabadOne year-end form, in the Chai Club form design (html.jsc-cc).
+   Only runs on the year-end page: the short link /yearend, or the form
+   whose ID is set in YEAR_END_FORM_ID below (fill it in once the form exists).
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  /* ===== Settings ===== */
+  var YEAR_END_FORM_ID = "7770749";  // ChabadOne form ID (aid) of the year-end form
+  var YEAR_END_PATHS = ["/yearend", "/7770749"]; // short link(s) of the year-end form
+  var CHAI_URL = "/chaiclub";       // monthly gifts: the existing Chai Club form
+
+  var d = document;
+
+  function onYearEndPage() {
+    var p = (location.pathname || "").toLowerCase().replace(/\/+$/, "");
+    for (var i = 0; i < YEAR_END_PATHS.length; i++) if (p === YEAR_END_PATHS[i]) return true;
+    var id = String(YEAR_END_FORM_ID || "").replace(/\D/g, "");
+    if (id) {
+      if (p.indexOf("/aid/" + id + "/") > -1 || p === "/" + id) return true;
+      if (d.querySelector('form[name="form_' + id + '"], input[name="formID"][value="' + id + '"]')) return true;
+      var c = d.querySelector('link[rel="canonical"]');
+      if (c && (c.getAttribute("href") || "").indexOf("/aid/" + id + "/") > -1) return true;
+      var sc = d.querySelectorAll('meta[name="scope-aid"]');
+      if (sc.length && String(sc[sc.length - 1].getAttribute("content") || "").trim() === id) return true;
+      try { if (d.querySelector('form[id="' + id + '"]')) return true; } catch (e) {}
+    }
+    return false;
+  }
+
+  function findForm() {
+    var id = String(YEAR_END_FORM_ID || "").replace(/\D/g, "");
+    if (id) {
+      var f = d.querySelector('form[name="form_' + id + '"]');
+      if (f) return f;
+      try { f = d.getElementById(id); if (f) return f; } catch (e) {}
+    }
+    return d.querySelector("#formContainer form.userform-form, form.userform-form, #formContainer form");
+  }
+
+  /* v8.7: amount choices stay the form's own radios (values untouched). Show $1,800 with a comma (label text only),
+     and remove any "/mo · Level" tag left over from an older script. $180 stays as the form's own default. */
+  function tidyAmounts(form) {
+    try {
+      [].forEach.call(form.querySelectorAll('input[type="radio"][name="q8_monthlyContribution"]'), function (r) {
+        var lab = r.id ? d.querySelector('label[for="' + r.id + '"]') : null;
+        if (!lab) return;
+        [].forEach.call(lab.querySelectorAll(".jsc-lvl"), function (t) { t.parentNode.removeChild(t); });
+        if (r.value === "1800") [].forEach.call(lab.querySelectorAll("span"), function (sp) { if (sp.textContent.trim() === "$1800") sp.textContent = "$1,800"; });
+      });
+    } catch (e) {}
+  }
+
+  function build() {
+    if (d.getElementById("jcc-stage")) return true;
+    var form = findForm();
+    if (!form) return false;
+    var root = d.documentElement;
+    root.classList.add("jsc-cc");
+    root.classList.add("jsc-ye");
+
+    var anchor = d.querySelector(".body_wrapper.no-hero-image") || d.querySelector("#co_content_container.local_content") || form.closest("article") || form.parentNode;
+    var st = d.createElement("div");
+    st.className = "jcc-stage jcc-stage-short ye-stage";
+    st.id = "jcc-stage";
+    st.innerHTML = '<div class="jcc-in"><div class="jcc-hero">' +
+      '<div class="jcc-eyebrow ye-eyebrow">Seacoast Jewish Community Center</div>' +
+      '<h1>Year-End <em>Appeal</em></h1>' +
+      '<p>As 2026 comes to a close, your gift helps Jewish life on the Seacoast keep growing. Thank you for being part of our community.</p>' +
+      '<div class="ye-choices" role="group" aria-label="Ways to give">' +
+        '<a class="ye-choice ye-choice-on" href="#formContainer" aria-current="true">' +
+          '<span class="ye-choice-k">One-time gift</span>' +
+          '<span class="ye-choice-t">Give a one-time gift</span>' +
+          '<span class="ye-choice-d">Make a single gift below.</span>' +
+        '</a>' +
+        '<a class="ye-choice" href="' + CHAI_URL + '">' +
+          '<span class="ye-choice-k">Monthly giving</span>' +
+          '<span class="ye-choice-t">Become a Chai Club partner</span>' +
+          '<span class="ye-choice-d">Give monthly and join our Chai Club partners.</span>' +
+        '</a>' +
+      '</div>' +
+    '</div></div>';
+    anchor.parentNode.insertBefore(st, anchor);
+
+    var card = form.closest("#formContainer") || form.parentNode;
+    card.classList.add("jcc-card");
+    card.classList.add("ye-card");
+    form.classList.add("jcc-form");
+
+    /* v8.7: the green heading with the two choices is now on the page, so hide the duplicates on this page only:
+       the form's own first text block (#id_12: heading, intro, Chai Club link), the page's "Year-End Appeal" title and the breadcrumb.
+       Done with a class added here, so if this add-on fails the originals stay visible. */
+    root.classList.add("jsc-ye-built");
+    tidyAmounts(form);
+
+    /* Pull the green heading up under the fixed site header, and let the form card overlap the bottom of the green, like the Chai Club page. */
+    function snug() {
+      st.style.marginTop = "0px";
+      var hb = 0, all = d.querySelectorAll("body *"), vw = window.innerWidth;
+      for (var i = 0; i < all.length; i++) {
+        var cs = getComputedStyle(all[i]);
+        if (cs.position !== "fixed" && cs.position !== "sticky") continue;
+        var r = all[i].getBoundingClientRect();
+        if (r.top <= 1 && r.width > vw * 0.8 && r.height < 320 && r.bottom > hb) hb = r.bottom;
+      }
+      var gap = st.getBoundingClientRect().top - hb;
+      if (!window.scrollY && gap > 0 && gap < 400) st.style.marginTop = (-gap) + "px";
+    }
+    snug(); setTimeout(snug, 600); setTimeout(snug, 2000);
+    var sw = window.innerWidth;
+    window.addEventListener("resize", function () { if (window.innerWidth !== sw) { sw = window.innerWidth; if (!window.scrollY) snug(); } });
+
+    var one = st.querySelector(".ye-choice-on");
+    one.addEventListener("click", function (e) {
+      e.preventDefault();
+      var top = card.getBoundingClientRect().top + (window.scrollY || 0) - ((d.getElementById("header") || {}).offsetHeight || 0) - 12;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    });
+    return true;
+  }
+
+  function start() {
+    if (!onYearEndPage()) return;
+    var n = 0;
+    (function wait() { if (build() || ++n > 40) return; setTimeout(wait, 150); })();
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", start); else start();
 })();
