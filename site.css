@@ -3055,6 +3055,9 @@ html.jsc-cc #formContainer.ye-card { margin: 24px auto 50px !important; } /* v8.
 }
 
 
+/* ===== v8.7.3: remove top cream gap & overflow clipping above green Year-End hero on iOS Safari ===== */
+html.jsc-ye #content, html.jsc-ye #BodyContainer, html.jsc-ye .body_wrapper.no-hero-image { overflow: visible !important; padding-top: 0 !important; margin-top: 0 !important; }
+
 /* ===== v8.7 Year-End Appeal form page (html.jsc-ye-built, added only after the green heading is built) ===== */
 html.jsc-ye-built form#\37 770749 #id_12,
 html.jsc-ye-built form[name="form_7770749"] #id_12,
