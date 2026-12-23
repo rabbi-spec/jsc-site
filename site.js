@@ -1,4 +1,4 @@
-/* jsc-site v8.7 (Dec 22, 2026): Year-End Appeal bar on every page through Dec 31, 2026 + year-end form page (/yearend, form 7770749). */
+/* jsc-site v8.7.2 (Dec 22, 2026): Year-End Appeal bar taller, with a continuously sliding thank-you ticker of names. v8.7.1 form fixes kept. */
 /* jsc-site v5.9.0: post-Chanukah homepage. Featured card = Schnur Family Hebrew School of the Arts (no expiry); upcoming = BLT, Next Genesis, Pizza & Kabbalah, JWC Perfume Making, Teen Shabbaton (each auto-hides after its date). */
 (function () {
   try {
@@ -3642,8 +3642,8 @@ window.SJCC_CONFIG = {
 
   /* ===== Settings ===== */
   var PAGE_URL = "/yearend";           // where the bar goes: the year-end giving form (short link)
-  var BAR_HEIGHT = 68;                 // px, desktop, including the gold bottom line
-  var BAR_HEIGHT_SMALL = 60;           // px, screens up to 1000px wide
+  var BAR_HEIGHT = 78;                 // px, desktop, including the gold bottom line (v8.7.2: taller for the sliding thank-you ticker)
+  var BAR_HEIGHT_SMALL = 76;           // px, screens up to 1000px wide (v8.7.2: two rows, ticker on the second)
   var END_AT = Date.UTC(2027, 0, 1, 5, 0, 0); // Jan 1, 2027 00:00 New York (EST, UTC-5)
   var NAME_EVERY = 4000;               // ms each thank-you name stays
   var ALT_EVERY = 4500;                // ms each turn when line and thank-you alternate (phone)
@@ -3653,7 +3653,15 @@ window.SJCC_CONFIG = {
      to be listed. Leave it empty ([]) to hide the thank-you part.
      Empty on the site. Preview images add placeholders through window.JSC_YEAR_END_NAMES. */
   var YEAR_END_THANKS = [
-    /* empty until real donors agree to be listed */
+    /* v8.7.2: names from the Chai Club partner list already shown on the site (spelled as there). */
+    "Fred & Fortunna Carreiro",
+    "Helena & Richard England",
+    "Steve & Leah Weinstock",
+    "Menachem & Mushky Goldberg",
+    "Pamela & Stephen Giguere",
+    "Akiva Silberstein",
+    "Ilana Sternberg",
+    "Anonymous"
   ];
   if (Array.isArray(window.JSC_YEAR_END_NAMES)) YEAR_END_THANKS = window.JSC_YEAR_END_NAMES;
 
@@ -3698,6 +3706,16 @@ window.SJCC_CONFIG = {
 
   var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.8l2.35 6.05 6.45.3-5.05 4.05 1.75 6.2L12 14.9l-5.5 3.5 1.75-6.2L3.2 8.15l6.45-.3z"/></svg>';
 
+  /* v8.7.2: one run of "Thank you, Name" items; repeated so a short list still fills the lane. */
+  function tickerHTML(names) {
+    if (!names.length) return "";
+    var reps = names.length < 4 ? 3 : (names.length < 8 ? 2 : 1), out = "";
+    for (var r = 0; r < reps; r++) names.forEach(function (n) {
+      out += '<span class="jsc-yeb-mq-item"><span class="jsc-yeb-ty">Thank you,</span> <span class="jsc-yeb-name">' + esc(n) + '</span></span><span class="jsc-yeb-mq-sep" aria-hidden="true">&#10022;</span>';
+    });
+    return out;
+  }
+
   function build() {
     var a = d.createElement("a");
     a.id = "jsc-yeb";
@@ -3713,8 +3731,7 @@ window.SJCC_CONFIG = {
           '<span class="jsc-yeb-text jsc-yeb-text-long">Support Jewish life on the Seacoast</span>' +
         '</span>' +
         '<span class="jsc-yeb-thanks"' + (names.length ? '' : ' hidden') + '>' +
-          '<span class="jsc-yeb-ty">Thank you,</span>' +
-          '<span class="jsc-yeb-roll"><span class="jsc-yeb-name jsc-yeb-cur">' + (names.length ? esc(names[0]) : '') + '</span></span>' +
+          '<span class="jsc-yeb-mq"><span class="jsc-yeb-mq-track">' + tickerHTML(names) + '</span><span class="jsc-yeb-mq-track" aria-hidden="true">' + tickerHTML(names) + '</span></span>' +
         '</span>' +
         '<span class="jsc-yeb-btn" aria-hidden="true">Donate</span>' +
       '</span>';
@@ -3740,7 +3757,7 @@ window.SJCC_CONFIG = {
     var wasAlt = bar.classList.contains("jsc-yeb-alt");
     bar.classList.remove("jsc-yeb-alt", "jsc-yeb-show-msg", "jsc-yeb-show-ty");
     if (altTimer) { clearInterval(altTimer); altTimer = null; }
-    if (!phone || bar.classList.contains("jsc-yeb-nonames")) return;
+    return; /* v8.7.2: the thank-you ticker has its own full-width row on phones; no alternating */
     var inn = bar.querySelector(".jsc-yeb-in"), msg = bar.querySelector(".jsc-yeb-msg"), ty = bar.querySelector(".jsc-yeb-thanks"), btn = bar.querySelector(".jsc-yeb-btn");
     var cs = getComputedStyle(inn);
     var gap = parseFloat(cs.columnGap || cs.gap) || 0;
@@ -3776,6 +3793,15 @@ window.SJCC_CONFIG = {
     }, 750);
   }
 
+  /* Keep the sliding speed steady (about 60px per second) whatever the list length. */
+  function speedTicker() {
+    if (!bar) return;
+    var t = bar.querySelector(".jsc-yeb-mq-track");
+    if (!t) return;
+    var w = t.getBoundingClientRect().width;
+    if (w > 0) bar.style.setProperty("--jsc-yeb-dur", Math.max(18, Math.round(w / 60)) + "s");
+  }
+
   function start() {
     if (ended()) return;
     if (d.getElementById("jsc-yeb")) return;
@@ -3788,9 +3814,9 @@ window.SJCC_CONFIG = {
     layout();
     fit();
 
-    if (b.names.length > 1) timer = setInterval(function () { if (!d.hidden) roll(b.names); }, NAME_EVERY);
+    speedTicker(); /* v8.7.2: continuous sliding ticker instead of one-name-at-a-time roll */
 
-    var relayout = function () { setBarHeight(); layout(); fit(); };
+    var relayout = function () { setBarHeight(); layout(); fit(); speedTicker(); };
     window.addEventListener("resize", relayout);
     window.addEventListener("orientationchange", function () { setTimeout(relayout, 150); });
     window.addEventListener("load", relayout);
@@ -3874,6 +3900,87 @@ window.SJCC_CONFIG = {
     } catch (e) {}
   }
 
+  /* ===== v8.7.1: year-end form (7770749) only: live Total above Donate + one Phone Number box ===== */
+  function isYEForm(form) {
+    if (!form) return false;
+    var fid = form.querySelector('input[name="formID"]');
+    return form.getAttribute("name") === "form_7770749" || form.id === "7770749" || !!(fid && String(fid.value) === "7770749");
+  }
+  function fireEv(elm, type) { var ev; try { ev = new Event(type, { bubbles: true }); } catch (e) { ev = d.createEvent("HTMLEvents"); ev.initEvent(type, true, false); } elm.dispatchEvent(ev); }
+  function setHidden(elm, v) {
+    if (!elm || elm.value === v) return;
+    elm.value = v; fireEv(elm, "input"); fireEv(elm, "change");
+    if (window.jQuery) { try { jQuery(elm).trigger("change"); } catch (e) {} }
+  }
+  function fmtMoney(n) {
+    if (!(n > 0)) return "";
+    var whole = Math.abs(n - Math.round(n)) < 0.005;
+    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 });
+  }
+  function addTotal(form) {
+    if (form.querySelector("#ye-total")) return;
+    var sub = form.querySelector("#id_2") || (form.querySelector('button[type="submit"]') || {}).closest && form.querySelector('button[type="submit"]').closest("li");
+    if (!sub || !sub.parentNode) return;
+    var li = d.createElement("li");
+    li.className = "form-line ye-total-li";
+    li.id = "ye-total";
+    li.innerHTML = '<div class="ye-summary ye-total-box"><span class="ye-k">Total</span><span class="ye-v" id="ye-total-v" aria-live="polite"></span></div>';
+    sub.parentNode.insertBefore(li, sub);
+    var out = li.querySelector("#ye-total-v");
+    function update() {
+      var sel = form.querySelector('input[type="radio"][name="q8_monthlyContribution"]:checked');
+      var txt = "";
+      if (sel) {
+        if (sel.id === "other_8") {
+          var o = form.querySelector("#input_8");
+          var raw = o ? String(o.value || "").replace(/[^0-9.]/g, "") : "";
+          var n = parseFloat(raw);
+          txt = raw && n > 0 ? fmtMoney(n) : "\u2014";
+        } else {
+          txt = fmtMoney(parseFloat(sel.value));
+        }
+      } else txt = "\u2014";
+      if (out.textContent !== txt) out.textContent = txt;
+    }
+    /* ChabadOne checks the radio a moment after the click, so update right away and again shortly after. */
+    ["change", "input", "click", "keyup"].forEach(function (t) { form.addEventListener(t, function () { update(); setTimeout(update, 0); setTimeout(update, 60); setTimeout(update, 250); }); });
+    update();
+    [300, 1000, 2500].forEach(function (t) { setTimeout(update, t); });
+  }
+  function onePhone(form) {
+    if (form.querySelector("#jsc_ye_phone")) return;
+    var a = form.querySelector("#input_6_area"), n = form.querySelector("#input_6_phone");
+    if (!a || !n) return;
+    var one = d.createElement("input");
+    one.type = "tel"; one.id = "jsc_ye_phone"; one.className = "form-textbox jsc-ye-phone";
+    one.setAttribute("autocomplete", "tel"); one.setAttribute("inputmode", "tel");
+    one.setAttribute("placeholder", "(603) 555-1234"); one.setAttribute("aria-label", "Phone Number");
+    var cid = form.querySelector("#cid_6") || a.parentNode.parentNode;
+    cid.insertBefore(one, cid.firstChild);
+    var li = a.closest("li.form-line"); if (li) li.classList.add("jsc-ye-phone-li");
+    if (a.value || n.value) one.value = (a.value || "") + (n.value || "");
+    function sync() {
+      var dg = String(one.value || "").replace(/\D/g, "");
+      if (dg.length === 11 && dg.charAt(0) === "1") dg = dg.slice(1);
+      setHidden(a, dg.slice(0, 3));
+      setHidden(n, dg.slice(3));
+    }
+    ["input", "change", "blur"].forEach(function (t) { one.addEventListener(t, sync); });
+    form.addEventListener("submit", sync, true);
+    /* If ChabadOne flags either hidden part, show it on the single box. */
+    try {
+      if (window.MutationObserver) new MutationObserver(function () {
+        var bad = /form-validation-error|errored/.test(a.className + " " + n.className);
+        one.classList.toggle("jsc-ye-invalid", bad && !(a.value && n.value));
+      }).observe(cid, { attributes: true, attributeFilter: ["class"], subtree: true });
+    } catch (e) {}
+  }
+  function extras(form) {
+    if (!isYEForm(form)) return;
+    addTotal(form);
+    onePhone(form);
+  }
+
   function build() {
     if (d.getElementById("jcc-stage")) return true;
     var form = findForm();
@@ -3932,6 +4039,8 @@ window.SJCC_CONFIG = {
     snug(); setTimeout(snug, 600); setTimeout(snug, 2000);
     var sw = window.innerWidth;
     window.addEventListener("resize", function () { if (window.innerWidth !== sw) { sw = window.innerWidth; if (!window.scrollY) snug(); } });
+
+    try { extras(form); } catch (eX) {}
 
     var one = st.querySelector(".ye-choice-on");
     one.addEventListener("click", function (e) {
