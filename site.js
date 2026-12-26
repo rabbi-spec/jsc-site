@@ -1,3 +1,4 @@
+/* jsc-site v8.7.5 (Dec 26, 2026): Chai Club Silver row adds Simon & Inna Raskin ($108/month). */
 /* jsc-site v8.7.4 (Dec 23, 2026): Chai Club Bronze row adds Margarita Shugol ($18/month). */
 /* jsc-site v8.7.1 (Dec 22, 2026): Year-End Appeal form (/yearend, form 7770749) phone fixes: card top no longer clipped, wide Other amount box, live Total above Donate, one Phone Number box. */
 /* jsc-site v5.9.0: post-Chanukah homepage. Featured card = Schnur Family Hebrew School of the Arts (no expiry); upcoming = BLT, Next Genesis, Pizza & Kabbalah, JWC Perfume Making, Teen Shabbaton (each auto-hides after its date). */
@@ -1696,7 +1697,7 @@ window.SJCC_CONFIG = {
     var DONORS = {
       platinum: ["Steve & Leah Weinstock"],
       gold:     ["Akiva Silberstein", "Eitan Hirsch", "Dalia Rubinfeld"],
-      silver:   ["Menachem & Mushky Goldberg", "David & Rena Kaplowitz", "Pamela & Stephen Giguere", "Ilana Sternberg", "Fred & Fortunna Carreiro"],
+      silver:   ["Menachem & Mushky Goldberg", "David & Rena Kaplowitz", "Pamela & Stephen Giguere", "Ilana Sternberg", "Fred & Fortunna Carreiro", "Simon & Inna Raskin"],
       bronze:   ["Lola Combs", "Kim Tremblay", "Yisroel Lerman", "Shmuel Tewel", "Helena & Richard England", "Margarita Shugol"]
     };
     var EMPTY = { platinum: "Be the first <b>Platinum</b> partner &mdash; your name could be here" };
@@ -1903,7 +1904,7 @@ window.SJCC_CONFIG = {
     var DONORS = {
       platinum: ["Steve & Leah Weinstock"],
       gold:     ["Akiva Silberstein", "Eitan Hirsch", "Dalia Rubinfeld"],
-      silver:   ["Menachem & Mushky Goldberg", "David & Rena Kaplowitz", "Pamela & Stephen Giguere", "Ilana Sternberg", "Fred & Fortunna Carreiro"],
+      silver:   ["Menachem & Mushky Goldberg", "David & Rena Kaplowitz", "Pamela & Stephen Giguere", "Ilana Sternberg", "Fred & Fortunna Carreiro", "Simon & Inna Raskin"],
       bronze:   ["Lola Combs", "Kim Tremblay", "Yisroel Lerman", "Shmuel Tewel", "Helena & Richard England", "Margarita Shugol"]
     };
     var LEVELS = [["platinum", "Platinum", "P"], ["gold", "Gold", "G"], ["silver", "Silver", "S"], ["bronze", "Bronze", "B"]];
@@ -2098,7 +2099,7 @@ window.SJCC_CONFIG = {
     var DONORS = {
       platinum: ["Steve & Leah Weinstock"],
       gold:     ["Akiva Silberstein", "Eitan Hirsch", "Dalia Rubinfeld", "Talia Rosenberg"],
-      silver:   ["Menachem & Mushky Goldberg", "David & Rena Kaplowitz", "Pamela & Stephen Giguere", "Ilana Sternberg", "Fred & Fortunna Carreiro"],
+      silver:   ["Menachem & Mushky Goldberg", "David & Rena Kaplowitz", "Pamela & Stephen Giguere", "Ilana Sternberg", "Fred & Fortunna Carreiro", "Simon & Inna Raskin"],
       bronze:   ["Lola Combs", "Kim Tremblay", "Yisroel Lerman", "Shmuel Tewel", "Helena & Richard England", "Margarita Shugol"]
     };
     var LEVELS = [["platinum", "Platinum", "P"], ["gold", "Gold", "G"], ["silver", "Silver", "S"], ["bronze", "Bronze", "B"]];
