@@ -3090,3 +3090,25 @@ html.jsc-ye form[name="form_7770749"] li.jsc-ye-phone-li #cid_6 > .dir_ltr { pos
 html.jsc-ye form[name="form_7770749"] li.jsc-ye-phone-li #cid_6 { position: relative; }
 html.jsc-ye form[name="form_7770749"] #jsc_ye_phone { display: block !important; width: 100% !important; max-width: 100% !important; }
 html.jsc-ye form[name="form_7770749"] #jsc_ye_phone.jsc-ye-invalid { border-color: #c0392b !important; }
+
+/* ===== v8.7.4: widen Teen Shabbaton (7625464) custom registration amount box ===== */
+html.jsc-fs form.userform-form[name="form_7625464"] #id_68 .form-radio-item.simple-mode input#input_68.form-textbox,
+form.userform-form[name="form_7625464"] #id_68 .form-radio-item.simple-mode input#input_68.form-textbox {
+  display: inline-block !important;
+  width: 220px !important;
+  min-width: 160px !important;
+  max-width: 90% !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 6px 12px !important;
+  margin: 0 0 0 6px !important;
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+  border: 1.5px solid #d9d4c9 !important;
+  border-radius: 8px !important;
+  box-sizing: border-box !important;
+  flex: 0 1 220px !important;
+  opacity: 1 !important;
+}
+
+form.userform-form[name="form_7625464"] #id_68 .form-radio-item.simple-mode { display: flex !important; align-items: center !important; }
