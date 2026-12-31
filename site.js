@@ -1,3 +1,4 @@
+/* jsc-site v8.7.9 (Dec 30, 2026): Chai Club goal bar simplified: amount, goal, bar with % on the fill; no Join Now or extra lines. */
 /* jsc-site v8.7.8 (Dec 30, 2026): Chai Club page monthly goal progress bar ($3,816 of $10,000). */
 /* jsc-site v8.7.7 (Dec 29, 2026): Pizza & Kabbalah skips Wed Dec 30 (no class); homepage shows Jan 6. */
 /* jsc-site v8.7.6 (Dec 27, 2026): Chai Club Silver row adds Linda McGrath. */
@@ -4105,13 +4106,8 @@ window.SJCC_CONFIG = {
           '<div class="jsc-cg-goal">Goal: <strong>' + money(goal) + '</strong> a month</div>' +
         '</div>' +
         '<div class="jsc-cg-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + fill + '" aria-valuetext="' + money(raised) + ' of ' + money(goal) + ' monthly, ' + pct + '% of our goal">' +
-          '<div class="jsc-cg-fill" style="width:' + fill + '%"><span class="jsc-cg-shine" aria-hidden="true"></span></div>' +
-        '</div>' +
-        '<div class="jsc-cg-foot">' +
-          '<div class="jsc-cg-meta"><span class="jsc-cg-pct">' + pct + '% of our goal</span><span class="jsc-cg-line">Join our monthly Chai Club partners</span></div>' +
-          '<button type="button" class="jsc-cg-btn">Join Now <span aria-hidden="true">&darr;</span></button>' +
+          '<div class="jsc-cg-fill" style="width:' + fill + '%"><span class="jsc-cg-shine" aria-hidden="true"></span><span class="jsc-cg-in">' + pct + '%</span></div>' +
         '</div>';
-      box.querySelector(".jsc-cg-btn").addEventListener("click", function (e) { e.preventDefault(); scrollToAmounts(); });
       host.appendChild(box);
       st.classList.add("jsc-cg-stage");
 
