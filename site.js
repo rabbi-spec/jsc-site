@@ -1,3 +1,4 @@
+/* jsc-site v8.7.8 (Dec 30, 2026): Chai Club page monthly goal progress bar ($3,816 of $10,000). */
 /* jsc-site v8.7.7 (Dec 29, 2026): Pizza & Kabbalah skips Wed Dec 30 (no class); homepage shows Jan 6. */
 /* jsc-site v8.7.6 (Dec 27, 2026): Chai Club Silver row adds Linda McGrath. */
 /* jsc-site v8.7.5 (Dec 26, 2026): Chai Club Silver row adds Simon & Inna Raskin ($108/month). */
@@ -4035,4 +4036,98 @@ window.SJCC_CONFIG = {
     (function wait() { if (build() || ++n > 40) return; setTimeout(wait, 150); })();
   }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", start); else start();
+})();
+
+/* ===== v8.7.8 (Dec 30, 2026) — Chai Club form page (aid 7762056, /chaiclub): monthly goal progress bar =====
+   Berel, Dec 30 2026: show how much of the monthly goal our Chai Club partners have reached, near the top of the form page,
+   inside the green banner under the "View our current monthly partners" button, above the form.
+   Display only: no form fields, payment or CRM behavior is touched. Shows only on the Chai Club form page, and only once. */
+(function () {
+  "use strict";
+  try {
+    /* ---- EDIT THESE NUMBERS ----
+       raised = total monthly giving of all current Chai Club partners (base $3,816 on Dec 30, 2026).
+       When a new partner joins, add that partner's monthly amount to raised.
+       goal = monthly goal. */
+    var CHAI_GOAL = { raised: 3816, goal: 10000 };
+    /* --------------------------- */
+
+    var AID = "7762056", ID = "jsc-chai-goal";
+
+    /* Year-End Appeal form (7770749) is never the Chai Club page, even while it lists 7762056 among its parent scope-aid metas. */
+    function isYearEndForm() {
+      var YE = "7770749";
+      try {
+        var p = (location.pathname || "").toLowerCase().replace(/\/+$/, "");
+        if (p === "/yearend" || p === "/" + YE || p.indexOf("/aid/" + YE + "/") > -1) return true;
+        if (document.querySelector('form[name="form_' + YE + '"], input[name="formID"][value="' + YE + '"]')) return true;
+        var c = document.querySelector('link[rel="canonical"]');
+        if (c && (c.getAttribute("href") || "").indexOf("/aid/" + YE + "/") > -1) return true;
+        var sc = document.querySelectorAll('meta[name="scope-aid"]');
+        if (sc.length && String(sc[sc.length - 1].getAttribute("content") || "").trim() === YE) return true;
+      } catch (e0) {}
+      return false;
+    }
+    function onChaiForm() {
+      if (isYearEndForm()) return false;
+      var p = (location.pathname || "").toLowerCase();
+      return p.indexOf("/aid/" + AID + "/") > -1 || /(^|\/)(chaiclub|7762056)\/?$/.test(p) ||
+        !!document.querySelector('form[name="form_' + AID + '"], form.jcc-form');
+    }
+    function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+
+    function scrollToAmounts() {
+      var t = document.querySelector(".jcc-form .jcc-step-li") || document.querySelector(".jcc-form #id_8") ||
+        document.querySelector('form[name="form_' + AID + '"] #id_8') || document.querySelector(".jcc-card");
+      if (!t) return;
+      var hb = 0, all = document.querySelectorAll("body *"), vw = window.innerWidth;
+      for (var i = 0; i < all.length; i++) { var cs = getComputedStyle(all[i]); if (cs.position !== "fixed" && cs.position !== "sticky") continue; var r = all[i].getBoundingClientRect(); if (r.top <= 1 && r.width > vw * 0.8 && r.height < 260 && r.bottom > hb) hb = r.bottom; }
+      var y = t.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - hb - 14;
+      try { window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+    }
+
+    function build() {
+      if (document.getElementById(ID)) return true;
+      var st = document.getElementById("jcc-stage");
+      if (!st || !document.documentElement.classList.contains("jsc-cc")) return false;
+      var host = st.querySelector(".jcc-in") || st;
+      var raised = Math.max(0, Number(CHAI_GOAL.raised) || 0), goal = Math.max(0, Number(CHAI_GOAL.goal) || 0);
+      var pct = goal > 0 ? Math.floor(raised / goal * 100) : 0;
+      var fill = Math.max(0, Math.min(100, pct));
+
+      var box = document.createElement("section");
+      box.id = ID;
+      box.className = "jsc-chai-goal";
+      box.setAttribute("aria-label", "Chai Club monthly goal");
+      box.innerHTML =
+        '<div class="jsc-cg-head">' +
+          '<div class="jsc-cg-amt"><span class="jsc-cg-num">' + money(raised) + '</span><span class="jsc-cg-per">monthly</span></div>' +
+          '<div class="jsc-cg-goal">Goal: <strong>' + money(goal) + '</strong> a month</div>' +
+        '</div>' +
+        '<div class="jsc-cg-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + fill + '" aria-valuetext="' + money(raised) + ' of ' + money(goal) + ' monthly, ' + pct + '% of our goal">' +
+          '<div class="jsc-cg-fill" style="width:' + fill + '%"><span class="jsc-cg-shine" aria-hidden="true"></span></div>' +
+        '</div>' +
+        '<div class="jsc-cg-foot">' +
+          '<div class="jsc-cg-meta"><span class="jsc-cg-pct">' + pct + '% of our goal</span><span class="jsc-cg-line">Join our monthly Chai Club partners</span></div>' +
+          '<button type="button" class="jsc-cg-btn">Join Now <span aria-hidden="true">&darr;</span></button>' +
+        '</div>';
+      box.querySelector(".jsc-cg-btn").addEventListener("click", function (e) { e.preventDefault(); scrollToAmounts(); });
+      host.appendChild(box);
+      st.classList.add("jsc-cg-stage");
+
+      /* grow the fill in from 0 */
+      var f = box.querySelector(".jsc-cg-fill");
+      f.style.width = "0%";
+      var go = function () { f.style.width = fill + "%"; box.classList.add("jsc-cg-on"); };
+      if (window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(go); }); else setTimeout(go, 30);
+      return true;
+    }
+    function start() {
+      if (!onChaiForm()) return;
+      var n = 0;
+      (function wait() { if (build() || ++n > 80) return; setTimeout(wait, 150); })();
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+    window.addEventListener("load", function () { if (onChaiForm()) build(); });
+  } catch (e) {}
 })();
