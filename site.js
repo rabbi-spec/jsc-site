@@ -1,3 +1,4 @@
+/* jsc-site v8.8.0 (Jan 1, 2027): Upcoming Programs adds Navigating Grief, Sun Jan 10 10 AM (/grief). */
 /* jsc-site v8.7.9 (Dec 30, 2026): Chai Club goal bar simplified: amount, goal, bar with % on the fill; no Join Now or extra lines. */
 /* jsc-site v8.7.8 (Dec 30, 2026): Chai Club page monthly goal progress bar ($3,816 of $10,000). */
 /* jsc-site v8.7.7 (Dec 29, 2026): Pizza & Kabbalah skips Wed Dec 30 (no class); homepage shows Jan 6. */
@@ -1093,6 +1094,8 @@ window.SJCC_CONFIG = {
     /* v7.4 Dec 16 2026 (Berel): Pizza & Kabbalah is weekly. iso/dateLabel are filled in by sortedEvents(): the next Wednesday 7:00 PM New York time, kept until 9:00 PM that Wednesday, then the following Wednesday. pizzaSkip = cancelled Wednesdays (YYYY-MM-DD) to skip over. */
     { title: "Pizza & Kabbalah", line: "Delicious pizza, meaningful conversations. Every Wednesday, live on Facebook.", pizzaWeekly: true, pizzaSkip: ["2026-12-16", "2026-12-23", "2026-12-30"], square: true, iso: "", dateLabel: "", href: "/templates/articlecco_cdo/aid/4199187/jewish/Pizza-Kabbalah.htm", image: "https://www.jewishseacoast.com/media/images/1367/VIOu13676032.jpeg", cta: "Learn more" },
     { title: "JWC \u2013 Perfume Making", line: "Craft your own signature scent with the Jewish Women\u2019s Circle. $36 per woman.", iso: "2027-01-07", dateLabel: "Thu, Jan 7 \u00b7 6:00 PM", href: "/JWC", image: "https://www.jewishseacoast.com/media/images/1401/Rvhv14010887.jpg", cta: "Register" },
+    /* CHA-164 Jan 1 2027: Navigating Grief (Berel approved Jan 10 flyer). */
+    { title: "Navigating Grief with Pamela Sollenberger", line: "Presented by Pamela Sollenberger, MS, GC-C, at The Brooklyn Caf\u00e9, Newington. Free.", iso: "2027-01-10", dateLabel: "Sun, Jan 10 \u00b7 10:00 AM", href: "/grief", image: "https://cdn.jsdelivr.net/gh/rabbi-spec/jsc-site@v8.4-billing-fix/flyer-navigating-grief-jan10.jpg", cta: "Register" },
     /* CHA-99 Dec 16 2026: L’Chaim Social for Jewish Singles 45+ (Berel asked to add it to Upcoming Programs). Flyer = final approved v5. */
     { title: "L’Chaim Social for Jewish Singles 45+", line: "Fine wine, great conversation & new friends. Free open bar, kosher hors d’oeuvres & light bites. $18 per person.", iso: "2027-01-10", dateLabel: "Sun, Jan 10 · 6:00 PM", href: "/Social", image: "flyer-lchaim-social-45plus-v5.png", cta: "RSVP" },
     /* CHA-125 Dec 21 2026: Tu B'Shevat Family Farmhouse & Grandparents Day (standing rule + Social Media & Design ask-iftcoo). */
